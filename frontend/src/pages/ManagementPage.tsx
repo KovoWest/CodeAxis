@@ -1,0 +1,103 @@
+import { GraduationCap, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getJson } from "../api/client";
+import { PageHeading } from "../components/ui";
+import { useAppState } from "../services/AppState";
+import type { Role } from "../types";
+export default function ManagementPage({
+  page,
+  role,
+}: {
+  page: string;
+  role: Role;
+}) {
+  const { serverMode } = useAppState();
+  const [status, setStatus] = useState("");
+  const [selection, setSelection] = useState("");
+  const allowed = page === "admin" ? role === "ADMIN" : role !== "STUDENT";
+  useEffect(() => {
+    setStatus("");
+    if (serverMode)
+      getJson<{ users?: number; message?: string }>(`/${page}/overview`)
+        .then((v) =>
+          setStatus(
+            v.users !== undefined
+              ? `등록 회원 ${v.users}명`
+              : (v.message ?? "권한 확인 완료"),
+          ),
+        )
+        .catch((e) => setStatus(e instanceof Error ? e.message : "조회 실패"));
+  }, [page, serverMode]);
+  return (
+    <div className="page">
+      <PageHeading
+        eyebrow={page === "admin" ? "ADMINISTRATION" : "TEACHING SPACE"}
+        title={
+          page === "admin"
+            ? "건강한 캠퍼스를 만드는 공간"
+            : "학생의 성장을 함께 설계하세요"
+        }
+        description="서버에서 역할을 검사하며 관리 기능 카드는 화면 미리보기입니다."
+      />
+      {status && (
+        <p className="simulation-banner" role="status">
+          {status}
+        </p>
+      )}
+      {!allowed ? (
+        <div className="panel empty">
+          <ShieldCheck />
+          <h2>
+            {serverMode
+              ? "접근 권한이 없습니다."
+              : `${page === "admin" ? "관리자" : "교수자"} 체험 역할을 선택하세요`}
+          </h2>
+          <p>역할 변경은 서버 운영자가 승인해야 합니다.</p>
+        </div>
+      ) : (
+        <>
+          <div className="subject-grid section">
+            {(page === "admin"
+              ? [
+                  "회원 관리",
+                  "문제 관리",
+                  "교과목 관리",
+                  "게시판 관리",
+                  "신고 관리",
+                  "공지사항 관리",
+                  "서비스 이용 통계",
+                ]
+              : [
+                  "교과목 관리",
+                  "문제 출제 및 수정",
+                  "실습 과제 등록",
+                  "학습 그룹 관리",
+                  "학생별 학습 현황",
+                  "모의시험 관리",
+                  "학습 결과 통계",
+                ]
+            ).map((label) => (
+              <button
+                className="panel subject-card"
+                key={label}
+                onClick={() => setSelection(label)}
+              >
+                {page === "admin" ? <ShieldCheck /> : <GraduationCap />}
+                <h3>{label}</h3>
+                <span className="muted small">
+                  기본 레이아웃 · 관리 작업 준비 중
+                </span>
+              </button>
+            ))}
+          </div>
+          {selection && (
+            <div className="panel section" role="status">
+              <h3>{selection}</h3>
+              <p>운영 변경 기능은 아직 연결되지 않았습니다.</p>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

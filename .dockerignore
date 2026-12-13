@@ -1,0 +1,10 @@
+**/node_modules
+**/.npm-cache
+**/dist
+**/target
+**/.tools
+**/data
+**/.env*
+.git
+*.log
+**/test-results

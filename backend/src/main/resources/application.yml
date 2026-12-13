@@ -1,0 +1,26 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  config:
+    import: optional:file:./.env.mysql.local[.properties]
+  profiles:
+    default: mysql
+  application:
+    name: campuscode-api
+  jackson:
+    time-zone: UTC
+server.servlet.session:
+  timeout: 30m
+  cookie:
+    http-only: true
+    same-site: lax
+    secure: ${COOKIE_SECURE:false}
+campuscode:
+  judge:
+    mode: ${JUDGE_MODE:simulation}
+    url: ${JUDGE0_URL:}
+    token: ${JUDGE0_TOKEN:}
+    languages: ${JUDGE0_LANGUAGES:Python=71,Java=62,C++=54,C=50,JavaScript=63,TypeScript=74,Kotlin=78}

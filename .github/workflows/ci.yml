@@ -1,0 +1,48 @@
+name: CampusCode checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - run: mvn -B -f backend/pom.xml verify
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:e2e
+        working-directory: frontend
+        env:
+          CI: true
+      - run: SPRING_PROFILES_ACTIVE=local java -jar backend/target/campuscode-api-0.1.0.jar > /tmp/api.log 2>&1 &
+      - run: for i in $(seq 1 30); do curl -sf http://localhost:8080/api/v1/health && break; sleep 2; done
+      - run: npm run test:e2e:server
+        working-directory: frontend
+        env:
+          CI: true
+      - name: Docker and MySQL integration
+        run: |
+          umask 077
+          printf 'MYSQL_PASSWORD=%s\nMYSQL_ROOT_PASSWORD=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > .env
+          docker compose up --build --wait --wait-timeout 180
+          curl --fail http://localhost:8088/api/v1/health
+          curl --fail http://localhost:8088/problems/1001
+          API_SMOKE_URL=http://localhost:8088 python tools/smoke_api.py
+          set -a
+          . ./.env
+          set +a
+          docker compose exec -T -e MYSQL_PWD="$MYSQL_PASSWORD" db mysql -ucampuscode campuscode -e 'SHOW TABLES;'
+      - if: always()
+        run: docker compose logs --tail=80 && docker compose down -v

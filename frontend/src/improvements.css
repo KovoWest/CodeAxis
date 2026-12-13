@@ -1,0 +1,201 @@
+:root {
+  --muted: #66758b;
+}
+main:focus {outline:none;}
+.dark {
+  --muted: #a4b3ca;
+}
+.global-notice {
+  margin: 12px 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.error-text {
+  color: #bd3b3b;
+}
+.dark .error-text {
+  color: #ffabab;
+}
+.auth-page {
+  max-width: 680px;
+}
+.auth-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 22px 0;
+}
+.auth-page form > p {
+  font-size: 13px;
+}
+.auth-page input {
+  font-size: 15px;
+}
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  font-size: 12px;
+}
+.editor-fallback {
+  padding: 20px;
+}
+.editor-fallback textarea {
+  height: 350px;
+  font:
+    15px/1.7 Consolas,
+    monospace;
+  white-space: pre;
+  tab-size: 4;
+}
+.draft-status {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  font-size: 11px;
+  background: var(--soft);
+  color: var(--muted);
+}
+.confirm-reset {
+  padding: 18px;
+  border: 2px solid #7596d4;
+  background: var(--soft);
+}
+.confirm-reset p {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.confirm-reset button {
+  margin-right: 12px;
+}
+.example-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.example-pair pre {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.statement p,
+.statement li {
+  font-size: 14px;
+  color: var(--muted);
+}
+.statement .button {
+  margin: 10px 0;
+}
+.profile-preview ~ p,
+.settings-grid .panel > p {
+  margin: 16px 0;
+  line-height: 1.8;
+}
+.settings-grid .panel > .button {
+  margin-top: 20px;
+}
+.section-description,
+.challenge-card p,
+.course-body p,
+.greeting p {
+  color: var(--muted);
+}
+.page-heading p {
+  font-size: 14px;
+}
+.button {
+  min-height: 38px;
+  font-size: 12px;
+}
+.text-button {
+  min-height: 32px;
+}
+.nav-item {
+  font-size: 13px;
+}
+.course-body h3 {
+  font-size: 15px;
+}
+.course-body p,
+.challenge-card p {
+  font-size: 12px;
+}
+.section-description {
+  font-size: 12px;
+}
+.dark .draft-status {
+  color: #bccbe0;
+}
+@media (max-width: 700px) {
+  .button,
+  .icon-btn {
+    min-height: 40px;
+  }
+  .editor-toolbar {
+    flex-wrap: wrap;
+  }
+  .editor-toolbar select {
+    font-size: 12px;
+  }
+  .example-pair {
+    grid-template-columns: 1fr;
+  }
+  .date-filter {
+    width: 100%;
+    margin-left: 0;
+  }
+  .tabs:has(.date-filter) {
+    flex-wrap: wrap;
+  }
+  .global-notice {
+    margin: 10px 12px;
+  }
+  .workspace-title .badge {
+    font-size: 11px;
+  }
+  .course-body h3 {
+    font-size: 13px;
+  }
+  .course-body p,
+  .challenge-card p {
+    font-size: 11px;
+  }
+  .section-description {
+    font-size: 11px;
+  }
+  .statement {
+    max-height: none;
+  }
+  .statement p,
+  .statement li {
+    font-size: 14px;
+  }
+  .draft-status {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+  .auth-actions {
+    flex-wrap: wrap;
+  }
+  .auth-page input {
+    font-size: 16px;
+  }
+  .subject-card .muted {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

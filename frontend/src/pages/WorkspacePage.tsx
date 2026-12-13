@@ -1,0 +1,504 @@
+import { ArrowLeft, Play, RotateCcw, Send } from "lucide-react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getJson } from "../api/client";
+import EditorBoundary from "../components/EditorBoundary";
+import { useAppState } from "../services/AppState";
+import { problems, simulate } from "../services/data";
+import type { Problem, Submission } from "../types";
+import { readLocal, removeLocal, writeLocal } from "../utils/storage";
+const CodeEditor = lazy(() => import("../components/CodeEditor"));
+const editorLanguages: Record<string, string> = {
+  Python: "python",
+  Java: "java",
+  JavaScript: "javascript",
+  TypeScript: "typescript",
+  SQL: "sql",
+  "HTML/CSS": "html",
+  Kotlin: "kotlin",
+  C: "c",
+  "C++": "cpp",
+  Arduino: "cpp",
+};
+export default function WorkspacePage({ dark }: { dark: boolean }) {
+  const { id } = useParams();
+  const { scope, serverMode } = useAppState();
+  const [problem, setProblem] = useState<Problem | null>(null);
+  const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const abort = new AbortController();
+    setProblem(null);
+    setError("");
+    (serverMode
+      ? getJson<Problem>(`/problems/${id}`, abort.signal)
+      : Promise.resolve(problems.find((p) => p.id === Number(id)) ?? null)
+    )
+      .then((p) => {
+        if (!abort.signal.aborted) {
+          if (!p) setError("문제를 찾을 수 없습니다.");
+          else setProblem(p);
+        }
+      })
+      .catch((e) => {
+        if (!abort.signal.aborted)
+          setError(e instanceof Error ? e.message : "불러오기 실패");
+      });
+    return () => abort.abort();
+  }, [id, retry, serverMode]);
+  if (error)
+    return (
+      <div className="empty" role="alert">
+        <p>{error}</p>
+        <button
+          className="button secondary"
+          onClick={() => setRetry((n) => n + 1)}
+        >
+          다시 시도
+        </button>
+        <Link to="/problems">목록으로</Link>
+      </div>
+    );
+  if (!problem)
+    return (
+      <div className="empty" role="status">
+        문제를 불러오는 중…
+      </div>
+    );
+  return (
+    <WorkspaceContent key={`${scope}:${id}`} problem={problem} dark={dark} />
+  );
+}
+function WorkspaceContent({
+  problem,
+  dark,
+}: {
+  problem: Problem;
+  dark: boolean;
+}) {
+  const app = useAppState();
+  const id = problem.id;
+  const [language, setLanguage] = useState(problem.languages[0]);
+  const [code, setCode] = useState("");
+  const [font, setFont] = useState(16);
+  const [theme, setTheme] = useState(dark ? "vs-dark" : "light");
+  const [split, setSplit] = useState(43);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [tab, setTab] = useState("테스트케이스");
+  const [note, setNote] = useState(app.state.notes[id] ?? "");
+  const [noteDirty, setNoteDirty] = useState(false);
+  const [restored, setRestored] = useState(false);
+  const [saved, setSaved] = useState(true);
+  const [reset, setReset] = useState(false);
+  const [result, setResult] = useState<Submission | null>(null);
+  const [plain, setPlain] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [editorKey, setEditorKey] = useState(0);
+  const container = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const draftKey = `draft:${app.scope}:${id}:${language}`;
+  useEffect(() => {
+    const draft = readLocal<{ source: string; updatedAt: string } | null>(
+      draftKey,
+      null,
+    );
+    setCode(draft?.source ?? problem.starters[language] ?? "");
+    setRestored(Boolean(draft));
+    setReset(false);
+  }, [draftKey, language, problem]);
+  useEffect(() => {
+    if (!noteDirty) setNote(app.state.notes[id] ?? "");
+  }, [app.state.notes, id, noteDirty]);
+  useEffect(() => {
+    if (ready || plain) return;
+    const timeout = window.setTimeout(() => setPlain(true), 15000);
+    return () => clearTimeout(timeout);
+  }, [ready, plain, editorKey]);
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      if (dragging.current && container.current) {
+        const r = container.current.getBoundingClientRect();
+        setSplit(
+          Math.min(65, Math.max(28, ((e.clientX - r.left) / r.width) * 100)),
+        );
+      }
+    };
+    const stop = () => {
+      dragging.current = false;
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", stop);
+    };
+  }, []);
+  function change(value: string) {
+    setCode(value);
+    setSaved(
+      writeLocal(draftKey, {
+        source: value,
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+  }
+  async function run(submit: boolean) {
+    setBusy(true);
+    setMessage("");
+    setTab("실행 결과");
+    try {
+      if (submit) setResult(await app.submit(id, language, code));
+      else {
+        const response = await simulate(code, false);
+        setResult({
+          id: "preview",
+          problemId: id,
+          source: code,
+          language,
+          status: "SIMULATED",
+          message: response.message,
+          simulated: true,
+          runtimeMs: 0,
+          memoryKb: 0,
+          createdAt: new Date().toISOString(),
+        });
+      }
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "처리 실패");
+    } finally {
+      setBusy(false);
+    }
+  }
+  const current =
+    app.state.submissions.find((s) => s.id === result?.id) ?? result;
+  const fallback = (
+    <div className="editor-fallback">
+      <p className="muted small">
+        기본 코드 입력기 · 고급 에디터를 불러오지 못해도 작성할 수 있습니다.
+      </p>
+      <textarea
+        aria-label="기본 코드 입력기"
+        spellCheck={false}
+        value={code}
+        onChange={(e) => change(e.target.value)}
+      />
+      <button
+        className="text-button"
+        onClick={() => {
+          setPlain(false);
+          setReady(false);
+          setEditorKey((n) => n + 1);
+        }}
+      >
+        고급 에디터 다시 시도
+      </button>
+    </div>
+  );
+  return (
+    <div className="workspace-page">
+      <div className="workspace-title">
+        <Link to="/problems" className="icon-btn" aria-label="문제 목록으로">
+          <ArrowLeft size={19} />
+        </Link>
+        <span className={`badge difficulty-${problem.difficulty}`}>
+          {problem.difficulty}
+        </span>
+        <h1>{problem.title}</h1>
+        <span className="muted">#{id}</span>
+      </div>
+      <div className="simulation-banner">
+        실행 버튼은 항상 시뮬레이션입니다. 제출은 서버 설정에 따라 모의 기록
+        또는 격리된 Judge0에서 평가됩니다.{" "}
+        {problem.execution === "MANUAL" ? "이 문제는 수동 실습입니다." : ""}
+      </div>
+      {message && (
+        <p
+          className={`global-notice ${message === "메모를 저장했습니다." ? "success" : "error-text"}`}
+          role={message === "메모를 저장했습니다." ? "status" : "alert"}
+        >
+          {message}
+        </p>
+      )}
+      <div className="workspace-split" ref={container}>
+        <article className="statement" style={{ flexBasis: `${split}%` }}>
+          <div className="eyebrow">PROBLEM DESCRIPTION</div>
+          <h2>문제 설명</h2>
+          <p>{problem.statement}</p>
+          <h3>제한사항</h3>
+          <ul>
+            {problem.constraints.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+          <h3>입력 형식</h3>
+          <p>{problem.inputFormat}</p>
+          <h3>출력 형식</h3>
+          <p>{problem.outputFormat}</p>
+          <h3>작성 규칙</h3>
+          <p>{problem.contract}</p>
+          <h3>입출력 예제</h3>
+          {problem.examples.map((example, i) => (
+            <div key={i}>
+              <strong>예제 {i + 1}</strong>
+              <div className="example-pair">
+                <div>
+                  <span className="muted small">입력</span>
+                  <pre>{example.input}</pre>
+                </div>
+                <div>
+                  <span className="muted small">출력</span>
+                  <pre>{example.output}</pre>
+                </div>
+              </div>
+            </div>
+          ))}
+          <h3>나의 풀이 메모</h3>
+          <textarea
+            aria-label="문제별 메모"
+            maxLength={10000}
+            value={note}
+            onChange={(e) => {
+              setNote(e.target.value);
+              setNoteDirty(true);
+            }}
+          />
+          <button
+            className="button secondary"
+            disabled={busy}
+            onClick={async () => {
+              try {
+                await app.note(id, note);
+                setNoteDirty(false);
+                setMessage("메모를 저장했습니다.");
+              } catch (e) {
+                setMessage(e instanceof Error ? e.message : "저장 실패");
+              }
+            }}
+          >
+            메모 저장
+          </button>
+          <p className="muted small">
+            {noteDirty
+              ? "저장하지 않은 변경이 있습니다."
+              : app.serverMode
+                ? "계정에 메모 저장"
+                : "이 브라우저의 체험 기록에 저장"}
+          </p>
+        </article>
+        <div
+          className="resize-handle"
+          role="separator"
+          aria-label="문제와 에디터 너비 조절"
+          aria-orientation="vertical"
+          aria-valuenow={Math.round(split)}
+          aria-valuemin={28}
+          aria-valuemax={65}
+          tabIndex={0}
+          onPointerDown={(e) => {
+            dragging.current = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onKeyDown={(e) => {
+            if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+              e.preventDefault();
+              setSplit((s) =>
+                Math.min(
+                  65,
+                  Math.max(28, s + (e.key === "ArrowLeft" ? -2 : 2)),
+                ),
+              );
+            }
+          }}
+        >
+          <span />
+        </div>
+        <section className="editor-pane">
+          <div className="editor-toolbar">
+            <select
+              aria-label="프로그래밍 언어"
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+            >
+              {problem.languages.map((l) => (
+                <option key={l}>{l}</option>
+              ))}
+            </select>
+            <select
+              aria-label="에디터 테마"
+              value={theme}
+              onChange={(e) => setTheme(e.target.value)}
+            >
+              <option value="light">라이트</option>
+              <option value="vs-dark">다크</option>
+            </select>
+            <select
+              aria-label="글자 크기"
+              value={font}
+              onChange={(e) => setFont(Number(e.target.value))}
+            >
+              {[14, 16, 18, 20].map((n) => (
+                <option key={n} value={n}>
+                  {n}px
+                </option>
+              ))}
+            </select>
+            <button
+              className="icon-btn push"
+              aria-label="코드 초기화"
+              onClick={() => setReset(true)}
+            >
+              <RotateCcw size={16} />
+            </button>
+          </div>
+          {restored && (
+            <div className="draft-status" role="status">
+              미제출 초안을 복원했습니다.
+              <button
+                className="text-button"
+                onClick={() => setRestored(false)}
+              >
+                확인
+              </button>
+            </div>
+          )}
+          {reset && (
+            <div className="confirm-reset" role="alert">
+              <p>현재 초안을 지우고 시작 코드로 초기화할까요?</p>
+              <button
+                className="button secondary"
+                onClick={() => setReset(false)}
+              >
+                취소
+              </button>
+              <button
+                className="button primary"
+                onClick={() => {
+                  removeLocal(draftKey);
+                  setCode(problem.starters[language] ?? "");
+                  setRestored(false);
+                  setReset(false);
+                }}
+              >
+                초기화 확인
+              </button>
+            </div>
+          )}
+          {plain ? (
+            fallback
+          ) : (
+            <EditorBoundary key={editorKey} fallback={fallback}>
+              <Suspense
+                fallback={
+                  <div className="empty">
+                    에디터를 불러오는 중…
+                    <button
+                      className="text-button"
+                      onClick={() => setPlain(true)}
+                    >
+                      기본 입력기 사용
+                    </button>
+                  </div>
+                }
+              >
+                <CodeEditor
+                  value={code}
+                  language={editorLanguages[language]}
+                  theme={theme}
+                  fontSize={font}
+                  onChange={change}
+                  onReady={() => setReady(true)}
+                />
+              </Suspense>
+            </EditorBoundary>
+          )}
+          <div className="draft-status" role="status">
+            {saved
+              ? "현재 사용자 초안 자동 저장"
+              : "초안 저장 실패 · 코드를 복사해 보관하세요."}
+            <button className="text-button" onClick={() => setPlain((v) => !v)}>
+              {plain ? "Monaco 사용" : "기본 입력기 사용"}
+            </button>
+          </div>
+          <div className="run-toolbar">
+            <button
+              className="button secondary"
+              disabled={busy}
+              onClick={() => run(false)}
+            >
+              <Play size={15} />
+              모의 실행
+            </button>
+            <button
+              className="button primary"
+              disabled={busy}
+              onClick={() => run(true)}
+            >
+              <Send size={15} />
+              {busy ? "처리 중…" : app.serverMode ? "제출" : "모의 제출"}
+            </button>
+          </div>
+          <div className="result-tabs" role="tablist">
+            {["테스트케이스", "실행 결과", "컴파일 오류"].map((t) => (
+              <button
+                key={t}
+                role="tab"
+                id={`tab-${t}`}
+                aria-controls="result-panel"
+                aria-selected={tab === t}
+                className={tab === t ? "selected" : ""}
+                onClick={() => setTab(t)}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <div
+            className="result-body"
+            id="result-panel"
+            role="tabpanel"
+            aria-labelledby={`tab-${tab}`}
+            aria-live="polite"
+          >
+            {tab === "테스트케이스" ? (
+              <pre>
+                {problem.examples
+                  .map(
+                    (ex, i) =>
+                      `예제 ${i + 1}\n${ex.input}\n예상 출력: ${ex.output}`,
+                  )
+                  .join("\n\n")}
+              </pre>
+            ) : tab === "컴파일 오류" ? (
+              <p>
+                {current?.status === "COMPILE_ERROR"
+                  ? current.message
+                  : "실제 평가가 수행된 경우에만 컴파일 오류 상태가 표시됩니다."}
+              </p>
+            ) : busy ? (
+              <p>처리 중…</p>
+            ) : current ? (
+              <>
+                <span className="badge blue">
+                  {current.simulated ? "시뮬레이션" : "격리 채점"}
+                </span>
+                <h3>
+                  {current.simulated ? "시뮬레이션 완료" : current.status}
+                </h3>
+                <p>{current.message}</p>
+                {!current.simulated && (
+                  <p className="muted small">
+                    실행 시간 {current.runtimeMs}ms · 메모리 {current.memoryKb}
+                    KB
+                  </p>
+                )}
+              </>
+            ) : (
+              <p>실행 또는 제출 결과가 여기에 표시됩니다.</p>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

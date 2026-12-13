@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/campuscode?connectionTimeZone=UTC&characterEncoding=UTF-8}
+    username: ${MYSQL_USER:campuscode}
+    password: ${MYSQL_PASSWORD}
