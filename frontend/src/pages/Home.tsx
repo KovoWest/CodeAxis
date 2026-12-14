@@ -21,7 +21,7 @@ import {
 import { Link } from "react-router-dom";
 import { CourseCards, SectionTitle } from "../components/ui";
 import { useAppState } from "../services/AppState";
-import { languages, problems } from "../services/data";
+import { languages, problems, subjects } from "../services/data";
 export default function Home() {
   const { user } = useAppState();
   return (
@@ -56,7 +56,7 @@ export default function Home() {
           </p>
           <div className="hero-buttons">
             <Link className="button white" to="/languages">
-              지금 학습 시작하기 <ArrowRight size={17} />
+              코딩 첫걸음 시작하기 <ArrowRight size={17} />
             </Link>
             <Link className="hero-secondary" to="/problems">
               문제 둘러보기 <ChevronRight size={17} />
@@ -159,7 +159,8 @@ export default function Home() {
             <p>단계별 코딩 문제</p>
           </div>
           <span className="stat-number">
-            320<span>+</span>
+            {problems.length}
+            <span>개</span>
           </span>
         </div>
         <div>
@@ -171,7 +172,8 @@ export default function Home() {
             <p>전공 맞춤 학습 과정</p>
           </div>
           <span className="stat-number">
-            24<span>개</span>
+            {subjects.length}
+            <span>개</span>
           </span>
         </div>
         <div>

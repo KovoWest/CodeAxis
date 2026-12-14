@@ -1,70 +1,180 @@
-/**
- * 역할: 전공 교과목 카드와 주차별 학습 미리보기를 구성한다.
- * 수정 위치: 교과목 이름은 services/data.ts의 subjects, 주차 선택·내용 배치는 여기에서 수정한다.
- * 연결 흐름: 교과목 선택 → 1~15주 선택 → 관련 문제 탐색
- * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
- */
-import { ArrowRight, BookOpen } from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { PageHeading, SectionTitle } from "../../components/ui";
+﻿import { Link, useSearchParams } from "react-router-dom";
+import { PageHeading } from "../../components/ui";
+import LessonPanel from "../../components/LessonPanel";
 import { subjects } from "../../services/data";
+import {
+  environment,
+  practiceProblems,
+  practiceUrl,
+} from "../../services/curriculum";
+import { subjectCourses } from "../../services/subjectCurriculum";
+import { useCurriculumProgress } from "../../services/useCurriculumProgress";
 import type { Role } from "../../types";
 
-import { exploreMeta } from "./metadata";
 export default function Subjects(_props: { role: Role }) {
-  const page = "subjects";
-  const [subject, setSubject] = useState(subjects[0]);
-  const [week, setWeek] = useState(1);
-  const [eyebrow, title, description] = exploreMeta[page];
+  const [params, setParams] = useSearchParams();
+  const subject = subjects.includes(params.get("subject") ?? "")
+    ? params.get("subject")!
+    : subjects[0];
+  const course = subjectCourses[subject];
+  const language = course.languages.includes(params.get("language") ?? "")
+    ? params.get("language")!
+    : course.languages[0];
+  const requested = Number(params.get("step"));
+  const step =
+    Number.isInteger(requested) &&
+    requested >= 1 &&
+    requested <= course.units.length
+      ? requested
+      : 1;
+  const { entries, save, scope } = useCurriculumProgress();
+  // 같은 교과목도 언어별 실습 진도를 구분한다. 언어를 바꿔도 기존 진도는 보존한다.
+  const prefix = `subject:${subject}:${language}:`;
+  const id = `${prefix}${step}`;
+  const entry = entries[id];
+  const count = course.units.filter(
+    (_, i) => entries[`${prefix}${i + 1}`]?.completed,
+  ).length;
+  function select(s: string, l: string, n: number) {
+    setParams({ subject: s, language: l, step: String(n) });
+  }
   return (
     <div className="page">
-      <PageHeading eyebrow={eyebrow} title={title} description={description} />
-      <>
-        <div className="subject-grid">
-          {subjects.map((s, i) => (
+      <PageHeading
+        eyebrow="CAMPUS CURRICULUM"
+        title="강의실의 배움을, 나의 실력으로"
+        description="교과목의 핵심 개념을 배우고, 지원 언어를 선택해 실습과 복습을 이어가세요."
+      />
+      <div className="tabs wrap" aria-label="교과목 선택">
+        {subjects.map((s) => (
+          <button
+            key={s}
+            aria-pressed={s === subject}
+            className={s === subject ? "selected" : ""}
+            onClick={() =>
+              select(
+                s,
+                subjectCourses[s].languages.includes(language)
+                  ? language
+                  : subjectCourses[s].languages[0],
+                1,
+              )
+            }
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+      <section className="panel learning-summary">
+        <h2>{subject}</h2>
+        <label>
+          실습 언어{" "}
+          <select
+            aria-label="교과목 실습 언어"
+            value={language}
+            onChange={(e) => select(subject, e.target.value, 1)}
+          >
+            {course.languages.map((l) => (
+              <option key={l}>{l}</option>
+            ))}
+          </select>
+        </label>
+        <p>
+          이 교과목에 적합한 언어만 선택할 수 있습니다. 플랫폼의 전체 언어는
+          언어별 학습에서 배울 수 있습니다.
+        </p>
+        <p>{environment(language)}</p>
+        <p>
+          {language} 실습 · {count}/{course.units.length}개 단원 완료
+        </p>
+        <progress
+          aria-label="교과목 학습 진도"
+          value={count}
+          max={course.units.length}
+        />
+        <p className="muted small">
+          진도는 자가 점검 기록이며 실제 평가 점수가 아닙니다. 현재 계정 범위로
+          이 브라우저에만 저장됩니다.
+        </p>
+      </section>
+      <div className="learning-layout">
+        <nav className="panel learning-nav" aria-label="교과목 학습 단계">
+          {course.units.map((unit, i) => (
             <button
-              key={s}
-              onClick={() => {
-                setSubject(s);
-                setWeek(1);
-              }}
-              className={`panel subject-card ${subject === s ? "selected" : ""}`}
+              key={unit.title}
+              className={step === i + 1 ? "selected" : ""}
+              aria-current={step === i + 1 ? "step" : undefined}
+              onClick={() => select(subject, language, i + 1)}
             >
-              <BookOpen size={23} />
-              <span className="muted small">
-                {i < 4 ? "전공 기초" : "전공 심화"} · 15주 과정
-              </span>
-              <h3>{s}</h3>
-              <span className="text-link">
-                주차별 과정 보기 <ArrowRight size={14} />
+              <small>단원 {i + 1}</small>
+              <strong>{unit.title}</strong>
+              <span>
+                {entries[`${prefix}${i + 1}`]?.completed
+                  ? "✓ 완료"
+                  : "학습하기"}
               </span>
             </button>
           ))}
-        </div>
-        <section className="panel section">
-          <SectionTitle title={`${subject} · 주차별 학습`} />
-          <div className="tabs wrap">
-            {Array.from({ length: 15 }, (_, i) => (
-              <button
-                className={week === i + 1 ? "selected" : ""}
-                onClick={() => setWeek(i + 1)}
-                key={i}
-              >
-                {i + 1}주
-              </button>
-            ))}
-          </div>
-          <h3>
-            {week}주차 ·{" "}
-            {week === 1 ? "교과목 소개와 개발 환경" : "핵심 개념과 실습"}
-          </h3>
-          <p className="muted">강의 요약과 과제 콘텐츠는 준비 중입니다.</p>
-          <Link className="button secondary" to="/problems">
-            관련 연습 문제 탐색 <ArrowRight size={15} />
+        </nav>
+        <LessonPanel
+          key={`${scope}:${id}`}
+          {...course.units[step - 1]}
+          note={entry?.note ?? ""}
+          completed={entry?.completed ?? false}
+          onSave={(completed, note) => save(id, { completed, note })}
+        />
+      </div>
+      <div className="learning-actions">
+        <button
+          className="button secondary"
+          disabled={step === 1}
+          onClick={() => select(subject, language, step - 1)}
+        >
+          이전 단원
+        </button>
+        <button
+          className="button primary"
+          disabled={step === course.units.length}
+          onClick={() => select(subject, language, step + 1)}
+        >
+          다음 단원
+        </button>
+      </div>
+      <section className="panel learning-summary">
+        <h2>실습을 이어가기</h2>
+        <div className="learning-links">
+          <Link
+            className="button primary"
+            to={`/languages?language=${encodeURIComponent(language)}`}
+          >
+            {language} 문법·예제 학습 →
           </Link>
-        </section>
-      </>
+          <Link
+            className="button secondary"
+            to={`/problems?language=${encodeURIComponent(language)}`}
+          >
+            {language} 연습 문제 탐색 →
+          </Link>
+        </div>
+        <h3>언어 연습 문제</h3>
+        <p className="muted">
+          아래 문제는 언어 기초 연습용입니다. 교과목 과제는 위의 직접 해보기를
+          이용하세요.
+        </p>
+        <div className="learning-links">
+          {practiceProblems(language)
+            .slice(0, 3)
+            .map((p) => (
+              <Link
+                key={p.id}
+                className="text-link"
+                to={practiceUrl(p.id, language)}
+              >
+                {p.title} →
+              </Link>
+            ))}
+        </div>
+      </section>
     </div>
   );
 }

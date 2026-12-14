@@ -6,7 +6,7 @@
  */
 import { ArrowLeft, Play, RotateCcw, Send } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getJson } from "../api/client";
 import EditorBoundary from "../components/EditorBoundary";
 import { useAppState } from "../services/AppState";
@@ -27,9 +27,11 @@ const editorLanguages: Record<string, string> = {
   C: "c",
   "C++": "cpp",
   Arduino: "cpp",
+  JSP: "html",
 };
 export default function WorkspacePage({ dark }: { dark: boolean }) {
   const { id } = useParams();
+  const [params] = useSearchParams();
   const { scope, serverMode } = useAppState();
   const [problem, setProblem] = useState<Problem | null>(null);
   const [error, setError] = useState("");
@@ -76,7 +78,11 @@ export default function WorkspacePage({ dark }: { dark: boolean }) {
     );
   return (
     // key가 사용자/문제 변경 시 편집 상태를 다시 만들어 다른 계정의 코드가 남지 않게 한다.
-    <WorkspaceContent key={`${scope}:${id}`} problem={problem} dark={dark} />
+    <WorkspaceContent
+      key={`${scope}:${id}:${params.get("language") ?? ""}`}
+      problem={problem}
+      dark={dark}
+    />
   );
 }
 function WorkspaceContent({
@@ -88,7 +94,14 @@ function WorkspaceContent({
 }) {
   const app = useAppState();
   const id = problem.id;
-  const [language, setLanguage] = useState(problem.languages[0]);
+  const [params] = useSearchParams();
+  // URL 언어도 문제의 지원 목록으로 검증하고, 지원하지 않으면 기본 언어로 복구한다.
+  const requestedLanguage = params.get("language") ?? "";
+  const [language, setLanguage] = useState(
+    problem.languages.includes(requestedLanguage)
+      ? requestedLanguage
+      : problem.languages[0],
+  );
   const [code, setCode] = useState("");
   const [font, setFont] = useState(16);
   const [theme, setTheme] = useState(dark ? "vs-dark" : "light");

@@ -22,7 +22,7 @@ export const languages = [
   "Arduino",
 ];
 export const problems = catalog as unknown as Problem[];
-// 홈/학습 추천 카드의 예시 콘텐츠다. 실제 사용자의 수강 진도는 아직 연결하지 않았다.
+// 추천 과정 카드의 소개다. 실제 학습 콘텐츠와 진도는 curriculum 및 useCurriculumProgress에서 관리한다.
 export const courses = [
   {
     title: "Python으로 시작하는 프로그래밍",
@@ -30,7 +30,7 @@ export const courses = [
     lang: "Py",
     color: "blue",
     level: "입문",
-    lessons: 24,
+    lessons: 4,
     progress: 38,
   },
   {
@@ -39,7 +39,7 @@ export const courses = [
     lang: "{ }",
     color: "purple",
     level: "중급",
-    lessons: 18,
+    lessons: 4,
     progress: 22,
   },
   {
@@ -48,11 +48,11 @@ export const courses = [
     lang: "J",
     color: "orange",
     level: "초급",
-    lessons: 32,
+    lessons: 4,
     progress: 0,
   },
 ];
-// 교과목 카드 이름. 주차별 내용과 선택 UI는 pages/explore/Subjects.tsx에 있다.
+// 교과목 목록. 단원 내용·지원 언어는 subjectCurriculum.ts, 화면은 Subjects.tsx에서 관리한다.
 export const subjects = [
   "C 프로그래밍",
   "객체지향 프로그래밍",

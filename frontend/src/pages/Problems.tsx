@@ -14,12 +14,13 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Empty, PageHeading } from "../components/ui";
 import { useAppState } from "../services/AppState";
 import { languages, listProblems } from "../services/data";
 import type { Problem } from "../types";
 export default function Problems() {
+  const [params, setParams] = useSearchParams();
   const [data, setData] = useState<Problem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -27,7 +28,12 @@ export default function Problems() {
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState("");
   const [type, setType] = useState("");
-  const [lang, setLang] = useState("");
+  const lang = languages.includes(params.get("language") ?? "")
+    ? params.get("language")!
+    : "";
+  // 학습 화면의 언어를 이어받고 뒤로 가기에서도 필터를 복원한다.
+  const setLang = (value: string) =>
+    setParams(value ? { language: value } : {});
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
   const { state, bookmark: saveBookmark, solved } = useAppState();
@@ -50,8 +56,8 @@ export default function Problems() {
         if (!abort.signal.aborted) setLoading(false);
       });
     // 아래 JSX: 소개 → 검색/필터 → 목록/오류/빈 상태 → 페이지 번호.
-  // 페이지 크기 8을 바꾸려면 slice 범위와 Math.ceil 계산을 모두 바꿔야 한다.
-  return () => abort.abort();
+    // 페이지 크기 8을 바꾸려면 slice 범위와 Math.ceil 계산을 모두 바꿔야 한다.
+    return () => abort.abort();
   }, [retry]);
   useEffect(() => {
     setPage(1);
@@ -107,6 +113,51 @@ export default function Problems() {
           실전처럼 연습하기 <ArrowRight size={16} />
         </Link>
       </div>
+      <section
+        className="panel learning-summary"
+        aria-label="코딩테스트 학습 순서"
+      >
+        <h2>{lang || "언어를 선택하고"} 단계별로 도전하세요</h2>
+        <p>
+          입출력과 배열 → 자료구조 → 탐색과 최적화 → 복합 문제 순서로
+          연습하세요. 단계 선택 시 난이도 필터를 적용합니다.
+        </p>
+        <div className="learning-links">
+          {["입문", "초급", "중급", "고급"].map((difficulty, index) => (
+            <button
+              key={difficulty}
+              className={`button ${level === difficulty ? "primary" : "secondary"}`}
+              aria-pressed={level === difficulty}
+              onClick={() => {
+                setLevel(difficulty);
+                setQuery("");
+                setType("");
+                setStatus("");
+              }}
+            >
+              {index + 1}. {difficulty} ·{" "}
+              {
+                data.filter(
+                  (problem) =>
+                    problem.difficulty === difficulty &&
+                    (!lang || problem.languages.includes(lang)),
+                ).length
+              }
+              문제
+            </button>
+          ))}
+          <Link
+            className="text-link"
+            to={`/languages${lang ? `?language=${encodeURIComponent(lang)}` : ""}`}
+          >
+            언어 기초부터 복습하기 →
+          </Link>
+        </div>
+        <p className="muted small">
+          실제 정답은 격리된 채점 환경의 결과로만 집계합니다. 수동 실습 언어는
+          난이도별 문제가 없는 단계도 있습니다.
+        </p>
+      </section>
       <div className="panel filters">
         <label className="search-input">
           <Search size={18} />
@@ -222,7 +273,10 @@ export default function Problems() {
                     </td>
                     <td className="muted">{p.id}</td>
                     <td>
-                      <Link className="problem-title" to={`/problems/${p.id}`}>
+                      <Link
+                        className="problem-title"
+                        to={`/problems/${p.id}${lang ? `?language=${encodeURIComponent(lang)}` : ""}`}
+                      >
                         {p.title}
                         <span>{p.tag}</span>
                       </Link>

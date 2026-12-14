@@ -5,6 +5,18 @@
 
 ## 1. 처음 읽을 순서
 
+### 언어·교과목 학습 시스템
+
+- `frontend/src/services/curriculum.ts`: 11개 언어의 기초·활용 단원 44개, 개념·예제·예상 결과·실습 과제와 실행 환경 안내.
+- `frontend/src/services/languageExamples.ts`: 단원별 추가 예제 44개. 기본 예제와 합쳐 언어당 8개, 전체 88개 예제를 제공합니다. 코드·해설·예상 결과·직접 바꿔볼 과제를 함께 수정하세요.
+- `frontend/src/services/beginnerGuide.ts`와 `components/BeginnerGuide.tsx`: 언어별 사용 목적과 실행 준비, 초보자 시작·이어서 학습하기 안내. `components/ExampleReader.tsx`는 예제 선택 후 확인 문제·힌트·복사를 담당합니다. 예제 전환 시 답안은 초기화하고 복습 메모는 유지합니다.
+- `frontend/src/services/subjectCurriculum.ts`: 11개 교과목의 핵심 단원 33개와 과목별 지원 언어. 언어를 추가하면 `data.ts` 목록과 함께 갱신합니다.
+- `frontend/src/components/LessonPanel.tsx`: 예제 결과 확인, 교과목 실습 자가 점검, 완료 취소와 복습 메모.
+- `frontend/src/services/useCurriculumProgress.ts`: 계정 범위별 브라우저 진도 저장. 키는 `campuscode:curriculum:v1:<scope>`이며 교과목 진도는 언어별로도 구분합니다. 서버 DB 동기화는 지원하지 않습니다.
+- `/languages?language=Python&step=2`, `/subjects?subject=자료구조&language=Python&step=2`처럼 단원 링크를 공유할 수 있습니다. 지원하지 않는 값은 기본 선택으로 복구합니다.
+- 학습 → 문제 목록 → 편집기는 `language` URL 파라미터를 전달합니다. 문제의 지원 언어와 일치할 때만 적용합니다. SQL·웹·보드 실습 및 학습 완료 기록을 자동 채점 결과로 취급하지 않습니다.
+- `frontend/tests/curriculum.spec.ts`: 전체 언어·교과목 접근, 진도 복원·언어별 분리, 확인 문제와 언어 전달, 손상 데이터·모바일 검증.
+
 1. `frontend/src/main.tsx`: 앱 시작과 공통 상태/라우터 연결
 2. `frontend/src/App.tsx`: 로고·메뉴·상단바·페이지 경로·푸터
 3. `frontend/src/pages/Home.tsx`: 홈페이지 본문

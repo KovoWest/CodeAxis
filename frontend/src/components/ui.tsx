@@ -56,7 +56,11 @@ export function CourseCards() {
     <div className="course-grid">
       {courses.map((c, i) => (
         <Link
-          to={`/languages?language=${encodeURIComponent(["Python", "C++", "Java"][i])}`}
+          to={
+            i === 1
+              ? `/subjects?subject=${encodeURIComponent("자료구조")}&language=${encodeURIComponent("C++")}`
+              : `/languages?language=${encodeURIComponent(["Python", "C++", "Java"][i])}`
+          }
           className="course-card"
           key={c.title}
         >
@@ -76,7 +80,7 @@ export function CourseCards() {
             <h3>{c.title}</h3>
             <p>{c.desc}</p>
             <div className="muted small">
-              <BookOpen size={14} /> {c.lessons}개 수업{" "}
+              <BookOpen size={14} /> {i === 1 ? 3 : c.lessons}개 단원{" "}
               <span className="push">무료</span>
             </div>
           </div>
