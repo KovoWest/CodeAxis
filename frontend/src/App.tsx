@@ -1,3 +1,9 @@
+/**
+ * 역할: 모든 페이지를 감싸는 로고·사이드바·상단 메뉴·푸터와 라우팅을 구성한다.
+ * 수정 위치: 브랜드와 공통 메뉴는 JSX, 새 메뉴는 groups와 Routes 양쪽에 추가한다. 개별 본문은 pages 폴더에서 수정한다.
+ * 연결 흐름: URL → Routes → 각 페이지. 계정·오류 상태는 services/AppState.tsx에서 받는다.
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import type { LucideIcon } from "lucide-react";
 import {
   BookOpen,
@@ -30,8 +36,10 @@ import Problems from "./pages/Problems";
 import { useAppState } from "./services/AppState";
 import type { Role } from "./types";
 import { readLocal, writeLocal } from "./utils/storage";
+// 무거운 차트·에디터는 해당 화면에 들어갈 때만 내려받아 첫 화면 로딩을 줄인다.
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Workspace = lazy(() => import("./pages/Workspace"));
+// 메뉴 이름·순서·아이콘을 수정하는 곳. 새 주소는 아래 Routes에도 등록해야 실제 화면이 열린다.
 const groups: { label: string; items: [string, string, LucideIcon][] }[] = [
   {
     label: "학습 공간",
@@ -61,12 +69,16 @@ export default function App() {
     () => window.matchMedia("(max-width:700px)").matches,
   );
   useEffect(() => {
+    // JS 메뉴 동작의 모바일 기준. CSS의 700px 기준과 함께 맞춰야 한다.
     const media = window.matchMedia("(max-width:700px)");
     const update = () => setMobile(media.matches);
     media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    // 아래 JSX의 순서: 접근성 링크 → 사이드바/로고 → 상단바 → 오류 안내/라우팅 → 푸터.
+  // 화면의 서비스명은 이 공통 레이아웃과 index.html의 title을 함께 확인한다.
+  return () => media.removeEventListener("change", update);
   }, []);
   useEffect(() => {
+    // 모바일 메뉴를 열면 Tab 초점을 메뉴 안에 유지한다. 닫힌 메뉴는 JSX의 inert로 접근을 막는다.
     if (!open || !mobile) return;
     const sidebar = document.getElementById("navigation");
     const items = () =>
@@ -101,13 +113,16 @@ export default function App() {
     error,
     loading,
   } = useAppState();
+  // 실제 모드는 서버가 발급한 역할만 쓴다. demoRole 변경으로 서버 권한을 얻을 수는 없다.
   const role = serverMode ? (user?.role ?? "STUDENT") : demoRole;
   const location = useLocation();
   useEffect(() => {
+    // 테마는 html.dark와 CSS 변수를 연결한다. 사용자 선택은 새로고침 후에도 유지한다.
     document.documentElement.classList.toggle("dark", dark);
     writeLocal("dark", dark);
   }, [dark]);
   useEffect(() => {
+    // 페이지 이동 뒤 모바일 메뉴를 닫고 본문으로 초점을 옮겨 키보드 탐색을 이어 간다.
     setOpen(false);
     document.getElementById("main")?.focus();
   }, [location.pathname]);

@@ -1,3 +1,9 @@
+/**
+ * 역할: 게시판 탭·샘플 게시글 목록·본문 펼치기를 구성한다.
+ * 수정 위치: 게시글 미리보기 문구는 여기. 실제 작성·댓글·신고는 인증된 서버 API에 연결한다.
+ * 연결 흐름: 게시판 선택 → 샘플 글 필터 → 본문 펼치기
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { ArrowRight, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { Empty, PageHeading } from "../../components/ui";

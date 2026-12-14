@@ -1,6 +1,13 @@
+/**
+ * 역할: 공개 문제 카탈로그, 추천 과정·교과목 예시와 모의 실행 서비스를 제공한다.
+ * 수정 위치: 문제는 tools/generate_catalog.py와 shared/problems.json, 추천 카드·교과목은 이 파일의 courses/subjects에서 수정한다.
+ * 연결 흐름: 문제 목록·홈·학습 화면이 참조한다. simulate는 실제 코드 실행이나 정답 판정이 아니다.
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import catalog from "../../../shared/problems.json";
 import { getJson } from "../api/client";
 import type { Problem, SimulationResult } from "../types";
+// 플랫폼이 소개하는 언어 목록이다. 실제 문제별 지원 언어와 Judge0 언어 ID는 별도로 맞춰야 한다.
 export const languages = [
   "C",
   "C++",
@@ -15,6 +22,7 @@ export const languages = [
   "Arduino",
 ];
 export const problems = catalog as unknown as Problem[];
+// 홈/학습 추천 카드의 예시 콘텐츠다. 실제 사용자의 수강 진도는 아직 연결하지 않았다.
 export const courses = [
   {
     title: "Python으로 시작하는 프로그래밍",
@@ -44,6 +52,7 @@ export const courses = [
     progress: 0,
   },
 ];
+// 교과목 카드 이름. 주차별 내용과 선택 UI는 pages/explore/Subjects.tsx에 있다.
 export const subjects = [
   "C 프로그래밍",
   "객체지향 프로그래밍",
@@ -58,6 +67,7 @@ export const subjects = [
   "센서활용 프로그래밍",
 ];
 export async function listProblems(signal?: AbortSignal) {
+  // server에서도 상세 카탈로그와 같은 DTO를 반환하므로 화면은 데이터 출처를 몰라도 된다.
   if (import.meta.env.VITE_API_MODE === "server")
     return getJson<Problem[]>("/problems", signal);
   return problems;

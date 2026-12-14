@@ -1,3 +1,8 @@
+# 역할: 명시적으로 local 프로필을 선택할 때만 쓰는 H2 파일 DB 설정이다.
+# 수정 위치: 로컬 MySQL을 쓰려면 이 파일이 아니라 mysql 프로필을 사용한다. H2와 MySQL의 회원 데이터는 별개다.
+# 연결 흐름: SPRING_PROFILES_ACTIVE=local → H2. 연결 실패 시 자동 대체하는 설정이 아니다.
+# 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+
 # H2는 명시적으로 local 프로필을 선택한 경우에만 사용한다.
 spring:
   datasource:

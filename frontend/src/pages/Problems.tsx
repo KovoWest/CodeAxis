@@ -1,3 +1,9 @@
+/**
+ * 역할: 문제 목록·검색·필터·페이지·북마크 버튼을 구성한다.
+ * 수정 위치: 검색 조건은 filtered, 목록 UI는 table JSX, 페이지 크기를 바꾸면 slice와 페이지 수 계산을 함께 맞춘다.
+ * 연결 흐름: listProblems → 목록 필터 → 8개 단위 표시. 북마크는 AppState를 통해 저장한다.
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import {
   ArrowRight,
   Bookmark,
@@ -28,6 +34,7 @@ export default function Problems() {
   const bookmarks = state.bookmarks;
   const [saveError, setSaveError] = useState("");
   useEffect(() => {
+    // 페이지 이동/재시도 중 이전 요청을 취소해 늦은 응답이 현재 목록을 덮어쓰지 않도록 한다.
     const abort = new AbortController();
     setLoading(true);
     setError("");
@@ -42,11 +49,14 @@ export default function Problems() {
       .finally(() => {
         if (!abort.signal.aborted) setLoading(false);
       });
-    return () => abort.abort();
+    // 아래 JSX: 소개 → 검색/필터 → 목록/오류/빈 상태 → 페이지 번호.
+  // 페이지 크기 8을 바꾸려면 slice 범위와 Math.ceil 계산을 모두 바꿔야 한다.
+  return () => abort.abort();
   }, [retry]);
   useEffect(() => {
     setPage(1);
   }, [query, level, type, lang, status]);
+  // 검색어와 난이도·유형·언어·해결/북마크 조건을 모두 만족하는 문제만 남긴다.
   const filtered = useMemo(
     () =>
       data.filter(
@@ -64,6 +74,7 @@ export default function Problems() {
       ),
     [data, query, level, type, lang, status, bookmarks, solved],
   );
+  // 북마크 데이터는 공통 상태에 저장하므로 이 화면과 오답노트가 같은 목록을 보게 된다.
   async function bookmark(id: number) {
     setSaveError("");
     try {

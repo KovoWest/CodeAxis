@@ -1,3 +1,9 @@
+/**
+ * 역할: 회원 인증·CSRF·비밀번호 해싱·계정 간 데이터 분리·역할을 검증한다.
+ * 수정 위치: 인증/개인 저장 정책을 바꾸면 해당 시나리오를 보강한다. 테스트 DB의 테이블을 초기화한다.
+ * 연결 흐름: MockMvc → Security/Controller → 테스트 JDBC DB
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 package kr.campuscode;
 
 import org.junit.jupiter.api.*;

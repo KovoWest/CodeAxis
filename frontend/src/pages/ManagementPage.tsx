@@ -1,3 +1,9 @@
+/**
+ * 역할: 교수자·관리자 공간의 서버 권한 확인과 관리 카드 미리보기다.
+ * 수정 위치: 카드 배치는 여기. 실제 운영 CRUD는 별도 백엔드 API와 인가를 구현한 뒤 연결한다.
+ * 연결 흐름: 역할별 overview API → 권한 결과. UI 역할만으로 서버 권한을 부여하지 않는다.
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { GraduationCap, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getJson } from "../api/client";

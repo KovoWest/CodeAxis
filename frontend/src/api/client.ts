@@ -1,3 +1,10 @@
+/**
+ * 역할: 브라우저에서 Spring API를 호출하는 공통 HTTP 통신 계층이다.
+ * 수정 위치: API 기본 주소·요청 형식·오류 처리는 여기, 개발 프록시는 vite.config.ts, 로그인 상태는 AppState.tsx에서 수정한다.
+ * 연결 흐름: 페이지 → AppState 또는 getJson → /api/v1 → Vite/Nginx 프록시 → Spring
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
+// server는 계정/DB 연동, 그 외 값은 로컬 체험 모드다. .env.local 수정 후 Vite를 재시작한다.
 export const serverMode = import.meta.env.VITE_API_MODE === "server";
 export class ApiError extends Error {
   constructor(
@@ -7,11 +14,14 @@ export class ApiError extends Error {
     super(message);
   }
 }
+// 기본 값이 비어 있으면 같은 사이트의 /api/v1을 호출한다. 개발 시 vite.config.ts가 8080으로 전달한다.
 const base = `${import.meta.env.VITE_API_BASE_URL ?? ""}/api/v1`;
 let csrf: { token: string; headerName: string } | null = null;
+// 로그인·로그아웃·세션 만료로 보안 토큰이 바뀔 수 있으므로 이전 토큰을 재사용하지 않는다.
 export function resetCsrf() {
   csrf = null;
 }
+// 모든 API 요청의 공통 진입점. 개별 페이지에서 fetch를 반복 구현하지 않고 이 함수를 이용한다.
 export async function request<T>(
   path: string,
   method = "GET",
@@ -19,6 +29,7 @@ export async function request<T>(
   signal?: AbortSignal,
 ): Promise<T> {
   const headers: Record<string, string> = {};
+  // 서버 데이터를 바꾸는 요청은 세션 CSRF 토큰을 먼저 받아 헤더에 포함한다.
   if (method !== "GET") {
     if (!csrf) {
       const r = await fetch(`${base}/auth/csrf`, {
@@ -32,6 +43,7 @@ export async function request<T>(
     if (csrf) headers[csrf.headerName] = csrf.token;
   }
   let payload: BodyInit | undefined;
+  // 로그인은 Spring formLogin 규약에 맞춘 폼 형식, 일반 저장 요청은 JSON 형식이다.
   if (body instanceof URLSearchParams) {
     payload = body;
     headers["Content-Type"] = "application/x-www-form-urlencoded";
@@ -39,6 +51,7 @@ export async function request<T>(
     headers["Content-Type"] = "application/json";
     payload = JSON.stringify(body);
   }
+  // credentials가 있어야 로그인 세션 쿠키가 전달된다. 제거하면 로그인 후 저장 요청도 익명으로 처리된다.
   const response = await fetch(`${base}${path}`, {
     method,
     headers,
@@ -46,6 +59,7 @@ export async function request<T>(
     signal,
     credentials: "include",
   });
+  // 상태 코드에 따라 계정 상태를 정리하고 사용자 안내를 만든다. 401은 로그인 전에도 정상적으로 나올 수 있다.
   if (!response.ok) {
     if (response.status === 401)
       window.dispatchEvent(new Event("campuscode:session-expired"));
@@ -69,6 +83,7 @@ export async function request<T>(
     );
   }
   if (response.status === 204) return undefined as T;
+  // 여기서 HTML을 받으면 JSON 변환이 실패한다. API 주소와 Vite/Nginx 프록시 적용 상태를 먼저 확인한다.
   return response.json() as Promise<T>;
 }
 export function getJson<T>(path: string, signal?: AbortSignal) {

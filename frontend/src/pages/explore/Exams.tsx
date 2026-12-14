@@ -1,3 +1,9 @@
+/**
+ * 역할: 모의시험 목록과 브라우저 타이머를 보여주는 데모다.
+ * 수정 위치: 시험 구성·타이머 UI는 여기. 실제 시험 저장·만료·점수는 서버 API를 별도로 구현한다.
+ * 연결 흐름: 응시 시작 → 로컬 마감 시각 기준 남은 시간 → 데모 종료. 실제 채점 점수가 아니다.
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { ArrowRight, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PageHeading } from "../../components/ui";

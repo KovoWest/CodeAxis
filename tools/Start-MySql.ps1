@@ -1,4 +1,9 @@
-﻿param(
+﻿# 역할: 기존 Windows 서비스를 건드리지 않고 프로젝트 전용 MySQL을 시작한다.
+# 수정 위치: 설치 경로·빈 포트는 매개변수, 로컬 연결 값은 생성된 backend/.env.mysql.local에서 확인한다.
+# 연결 흐름: 최초 초기화/암호 설정 → server_uuid 확인 → 재사용 또는 별도 프로세스 기동
+# 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+
+param(
     [string]$MySqlBin = 'C:\Program Files\MySQL\MySQL Server 8.0\bin',
     [ValidateRange(1024,65535)][int]$Port = 3308
 )
@@ -22,6 +27,7 @@ function Get-HexSecret {
     return ([BitConverter]::ToString($bytes)).Replace('-','').ToLowerInvariant()
 }
 
+# 최초 설치 분기다. 기존 DB/설정이 발견되면 보호 조건을 먼저 검사하며 자동 삭제하지 않는다.
 if (!(Test-Path -LiteralPath $clientPath)) {
     # 기존 데이터 디렉터리가 있으면 초기화나 비밀번호 재설정을 하지 않는다.
     if ((Test-Path -LiteralPath $dataPath) -and !(Test-Path -LiteralPath $pendingPath)) { throw '기존 MySQL 데이터가 있습니다. 자동 재초기화하지 않습니다. 로컬 연결 설정을 복구하세요.' }
@@ -70,6 +76,7 @@ GRANT ALL PRIVILEGES ON campuscode_test.* TO 'campuscode'@'127.0.0.1';
     [IO.File]::WriteAllText($configPath,"DB_URL=jdbc:mysql://127.0.0.1:$Port/campuscode?connectionTimeZone=UTC&characterEncoding=UTF-8`nMYSQL_USER=campuscode`nMYSQL_PASSWORD=$appSecret`n",$utf8)
 }
 
+# 연결 가능한 포트만 보고 재사용하지 않고, 데이터 디렉터리의 UUID와 같은 서버인지 확인한다.
 function Get-ServerId {
     $ErrorActionPreference='Continue'
     Push-Location $runtime
@@ -94,6 +101,7 @@ if (Test-Path -LiteralPath $bootstrapPath) {
     $ini=($ini -split "`r?`n" | Where-Object {$_ -notmatch '^init-file='}) -join "`n"
     [IO.File]::WriteAllText($iniPath,$ini+"`ninit-file="+$bootstrapPath.Replace('\','/')+"`n",[Text.Encoding]::Default)
 }
+# 별도 창을 띄우지 않고 이 프로젝트 설정으로만 시작한다. 소스·비밀번호를 프로세스 인수에 넣지 않는다.
 $process = Start-Process -FilePath $daemon -WorkingDirectory $runtime -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtime 'server-output.log') -RedirectStandardError (Join-Path $runtime 'server-error.log')
 for ($attempt=0; $attempt -lt 60; $attempt++) {
     Start-Sleep -Milliseconds 500

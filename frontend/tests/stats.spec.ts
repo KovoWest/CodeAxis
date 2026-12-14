@@ -1,3 +1,9 @@
+/**
+ * 역할: 모의 제출·대기 작업이 실제 정답 통계를 부풀리지 않는지 검증한다.
+ * 수정 위치: 정답률 분모·상태 분류를 바꿀 때 계산 정책에 맞는 기대값을 유지한다.
+ * 연결 흐름: 제출 샘플 → learningStats → 수치 검증
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { test, expect } from "@playwright/test";
 import { learningStats } from "../src/services/learningStats";
 import type { Submission } from "../src/types";

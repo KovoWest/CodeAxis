@@ -1,3 +1,8 @@
+# 역할: Compose의 루트 빌드 컨텍스트에서 비밀·캐시·기존 결과물을 제외한다.
+# 수정 위치: 현재 Compose는 각 하위 .dockerignore가 아닌 이 파일을 적용한다. 필요한 소스/공유 JSON은 제외하지 않는다.
+# 연결 흐름: 루트 컨텍스트 → 이 규칙 → frontend/backend Dockerfile COPY
+# 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+
 **/node_modules
 **/.npm-cache
 **/dist

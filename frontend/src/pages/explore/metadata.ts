@@ -1,3 +1,9 @@
+/**
+ * 역할: 탐색 메뉴별 영문 소제목·한국어 제목·설명을 모아 둔다.
+ * 수정 위치: 탐색 화면 상단 문구를 바꾸려면 해당 메뉴 키의 배열을 수정한다. 본문은 각 페이지 파일이다.
+ * 연결 흐름: 메뉴 키 → PageHeading에 전달할 세 가지 문구
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 export const exploreMeta: Record<string, [string, string, string]> = {
   languages: [
     "LEARNING PATH",

@@ -1,3 +1,9 @@
+/**
+ * 역할: 전공 교과목 카드와 주차별 학습 미리보기를 구성한다.
+ * 수정 위치: 교과목 이름은 services/data.ts의 subjects, 주차 선택·내용 배치는 여기에서 수정한다.
+ * 연결 흐름: 교과목 선택 → 1~15주 선택 → 관련 문제 탐색
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { ArrowRight, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";

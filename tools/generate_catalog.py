@@ -1,3 +1,8 @@
+# 역할: 공개 문제 명세·언어별 시작 코드와 비공개 평가 케이스를 생성한다.
+# 수정 위치: rows는 알고리즘, base는 언어별 템플릿, specials는 수동 실습, edges는 비공개 경계 케이스다.
+# 연결 흐름: 이 파일 실행 → shared/problems.json 및 backend private-cases.json 재생성
+# 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+
 """공개 문제 명세를 생성한다. 정답 검증 케이스는 별도 백엔드 리소스에 저장한다."""
 from pathlib import Path
 import json

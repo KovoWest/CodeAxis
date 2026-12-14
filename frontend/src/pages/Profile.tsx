@@ -1,3 +1,9 @@
+/**
+ * 역할: 현재 계정·저장 범위·로그아웃과 데이터 보호 안내를 보여준다.
+ * 수정 위치: 프로필 화면은 여기, 실제 계정 응답은 AuthController, 로그아웃·초안 삭제는 AppState에서 수정한다.
+ * 연결 흐름: 현재 계정 → 프로필 표시 → 로그아웃 후 /auth 이동
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { PageHeading, SectionTitle } from "../components/ui";

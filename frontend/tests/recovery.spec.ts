@@ -1,3 +1,9 @@
+/**
+ * 역할: 초안 복구·초기화 취소·기록 연결·저장 실패·Escape 메뉴를 검증한다.
+ * 수정 위치: 사용자 데이터 보존 동작을 바꿀 때 회귀 검증을 보강한다.
+ * 연결 흐름: 독립 브라우저 저장소 → 풀이·기록·대시보드
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { test, expect } from "@playwright/test";
 test("초안 복구, 초기화 취소, 기록과 대시보드 연결", async ({ page }) => {
   await page.goto("/problems/1001");

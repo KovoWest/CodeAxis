@@ -1,4 +1,9 @@
-﻿$ErrorActionPreference='Stop'
+﻿# 역할: 앱 DB 대신 campuscode_test에서 백엔드 테스트를 실행한다.
+# 수정 위치: 테스트 대상 검증과 환경변수 연결은 여기, 검증 코드는 backend/src/test에 있다.
+# 연결 흐름: 전용 MySQL 확인 → 테스트 DB 설정 → Maven test → 테스트 환경변수 정리
+# 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+
+$ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 & (Join-Path $PSScriptRoot 'Start-MySql.ps1')
 $settings=@{}

@@ -1,3 +1,9 @@
+/**
+ * 역할: 실제 API로 가입부터 새 세션의 학습 기록 복원까지 검증한다.
+ * 수정 위치: API 인증·저장 계약을 바꿀 때 여기의 통합 흐름을 함께 확인한다. 검증 계정이 DB에 남는다.
+ * 연결 흐름: server 모드 5187 → 실제 8080 API/DB
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { test, expect } from "@playwright/test";
 test("실제 가입 → 로그인 → 저장 → 로그아웃 → 재로그인 복원", async ({
   page,

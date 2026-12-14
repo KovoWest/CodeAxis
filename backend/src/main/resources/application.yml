@@ -1,24 +1,33 @@
+# 역할: 포트·기본 MySQL 프로필·로컬 설정 파일·세션·채점 모드의 공통 설정이다.
+# 수정 위치: 값은 환경변수 또는 backend/.env.mysql.local에서 지정한다. 실제 암호를 이 파일에 적지 않는다.
+# 연결 흐름: 백엔드 작업 폴더 기준 로컬 설정 읽기 → 프로필 설정 적용 → 서버 기동
+# 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+
 server:
   port: ${SERVER_PORT:8080}
   error:
     include-message: never
     include-stacktrace: never
 spring:
+  # Start-Backend.ps1이 backend 폴더에서 실행하므로 이 상대 경로가 로컬 DB 설정을 가리킨다.
   config:
     import: optional:file:./.env.mysql.local[.properties]
   profiles:
+    # DB 연결 실패를 H2로 숨기지 않는다. H2는 local 프로필을 직접 선택할 때만 사용한다.
     default: mysql
   application:
     name: campuscode-api
   jackson:
     time-zone: UTC
 server.servlet.session:
+  # 운영 HTTPS에서 COOKIE_SECURE=true로 설정한다. 비밀번호가 아니라 세션 쿠키의 전송 정책이다.
   timeout: 30m
   cookie:
     http-only: true
     same-site: lax
     secure: ${COOKIE_SECURE:false}
 campuscode:
+  # simulation은 기록만 저장한다. judge0는 별도 격리 서버와 검증된 언어 ID 매핑이 필요하다.
   judge:
     mode: ${JUDGE_MODE:simulation}
     url: ${JUDGE0_URL:}

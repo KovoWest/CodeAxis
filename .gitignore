@@ -1,3 +1,8 @@
+# 역할: Git에 포함하지 않을 의존성·캐시·실제 환경설정·DB·빌드 결과를 지정한다.
+# 수정 위치: 새 생성물은 해당 패턴을 추가한다. 소스·테스트·package-lock·.env.example은 유지한다.
+# 연결 흐름: 이 파일이 있는 브랜치의 공통 규칙. 모든 로컬 브랜치의 보완 제외는 .git/info/exclude에 있다.
+# 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+
 node_modules/
 dist/
 target/

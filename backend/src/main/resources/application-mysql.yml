@@ -1,3 +1,8 @@
+# 역할: MySQL JDBC 연결 주소·계정·비밀번호의 환경변수 매핑이다.
+# 수정 위치: 로컬 실제 값은 .env.mysql.local, Docker는 compose.yml과 루트 .env에서 전달한다.
+# 연결 흐름: mysql 프로필 → DataSource → Flyway → 회원/학습 JDBC 저장
+# 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+
 spring:
   datasource:
     url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/campuscode?connectionTimeZone=UTC&characterEncoding=UTF-8}

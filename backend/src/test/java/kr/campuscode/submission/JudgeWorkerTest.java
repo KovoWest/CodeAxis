@@ -1,3 +1,9 @@
+/**
+ * 역할: 작업 큐의 케이스 평가·결과 저장과 문제 명세 완결성을 검증한다.
+ * 수정 위치: 선점·상태·케이스 개수가 바뀌면 실제 계약에 맞는 검증을 유지한다.
+ * 연결 흐름: 테스트 DB QUEUED → 가짜 게이트웨이 → 최종 결과
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 package kr.campuscode.submission;
 import kr.campuscode.problem.ProblemService;
 import com.fasterxml.jackson.databind.ObjectMapper;

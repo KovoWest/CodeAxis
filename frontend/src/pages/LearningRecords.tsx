@@ -1,3 +1,9 @@
+/**
+ * 역할: 학습 기록·오답 필터·제출 코드 상세·메모·북마크 목록을 보여준다.
+ * 수정 위치: 목록·날짜 필터·메모 UI는 여기, 계정 데이터와 저장은 AppState, 원문 소유권 검사는 백엔드에서 수정한다.
+ * 연결 흐름: 최근 제출 요약 → 펼치기 → 소유권 검증된 상세 코드 API
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getJson } from "../api/client";
@@ -18,6 +24,7 @@ export default function LearningRecords({
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [details, setDetails] = useState<Record<string, string>>({});
+  // 오답노트는 저장 메모/북마크 문제, 학습 기록은 날짜·실제 오답 필터를 적용한 제출 목록을 쓴다.
   const rows = notes
     ? problems.filter((p) =>
         tab === "북마크"
@@ -37,6 +44,7 @@ export default function LearningRecords({
                 "TIME_LIMIT",
               ].includes(s.status))),
       );
+  // 제출 코드 원문은 펼치기 버튼에서 별도 요청한다. 목록 전체에 코드 원문을 싣지 않아 응답 크기를 줄인다.
   return (
     <div className="page">
       <PageHeading

@@ -1,3 +1,9 @@
+/**
+ * 역할: 가독성·접근성·폼·초안 안내·모바일 개선 규칙을 덮어쓴다.
+ * 수정 위치: 기본 스타일은 styles.css, 보완만 여기에서 수정한다. main.tsx의 두 CSS import 순서를 바꾸지 않는다.
+ * 연결 흐름: 기본 CSS → 이 파일의 후순위 규칙 → 최종 화면
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 :root {
   --muted: #66758b;
 }
@@ -5,6 +11,7 @@ main:focus {outline:none;}
 .dark {
   --muted: #a4b3ca;
 }
+/* 서버/저장 오류 등 앱 전체 안내 배너. */
 .global-notice {
   margin: 12px 24px;
   padding: 14px 18px;
@@ -20,6 +27,7 @@ main:focus {outline:none;}
 .dark .error-text {
   color: #ffabab;
 }
+/* 회원가입·로그인 화면의 폼 너비와 입력 요소. */
 .auth-page {
   max-width: 680px;
 }
@@ -42,6 +50,7 @@ main:focus {outline:none;}
   margin-left: auto;
   font-size: 12px;
 }
+/* 고급 에디터 실패 시 사용하는 기본 코드 입력기. */
 .editor-fallback {
   padding: 20px;
 }
@@ -53,6 +62,7 @@ main:focus {outline:none;}
   white-space: pre;
   tab-size: 4;
 }
+/* 초안 복원·자동 저장 결과 안내. */
 .draft-status {
   display: flex;
   gap: 10px;
@@ -63,6 +73,7 @@ main:focus {outline:none;}
   background: var(--soft);
   color: var(--muted);
 }
+/* 코드를 지우기 전 확인 영역. 클릭 동작은 WorkspacePage.tsx에서 처리한다. */
 .confirm-reset {
   padding: 18px;
   border: 2px solid #7596d4;
@@ -75,6 +86,7 @@ main:focus {outline:none;}
 .confirm-reset button {
   margin-right: 12px;
 }
+/* 문제 예제의 입력/출력 비교 패널. */
 .example-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -133,6 +145,7 @@ main:focus {outline:none;}
 .dark .draft-status {
   color: #bccbe0;
 }
+/* 모바일 가독성·버튼 크기·문제 설명 높이의 최종 보완. */
 @media (max-width: 700px) {
   .button,
   .icon-btn {
@@ -191,6 +204,7 @@ main:focus {outline:none;}
     font-size: 10px;
   }
 }
+/* 사용자가 움직임 감소를 요청한 환경에서는 불필요한 전환 효과를 끈다. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

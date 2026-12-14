@@ -1,3 +1,9 @@
+/**
+ * 역할: 기본 색상·레이아웃·버튼·카드·각 페이지와 반응형 스타일이다.
+ * 수정 위치: 전역 토큰은 :root, 화면별 클래스는 해당 섹션, 모바일은 하단 @media를 수정한다. 개선 CSS의 덮어쓰기도 확인한다.
+ * 연결 흐름: main.tsx에서 먼저 로딩 → improvements.css가 필요한 규칙을 나중에 보완
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
@@ -5,6 +11,7 @@
     "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
 }
+/* 공통 디자인 토큰: 색·배경·테두리. 후순위 improvements.css의 재정의도 확인한다. */
 :root {
   font-family: var(--font-sans);
   color: #27344b;
@@ -151,6 +158,7 @@ small {
 .skip-link:focus {
   top: 10px;
 }
+/* 전체 메뉴/로고가 들어가는 고정 사이드바. 실제 메뉴 목록은 App.tsx의 groups이다. */
 .sidebar {
   width: 238px;
   position: fixed;
@@ -309,6 +317,7 @@ small {
   margin-left: 238px;
   min-height: 100vh;
 }
+/* 공통 상단바: 경로 표시·로그인·테마 버튼. 페이지 본문과 분리된 영역이다. */
 .topbar {
   height: 72px;
   border-bottom: 1px solid var(--line);
@@ -361,6 +370,7 @@ small {
 .mobile-close {
   display: none;
 }
+/* 일반 페이지 본문의 최대 너비와 바깥 간격. */
 .page {
   max-width: 1320px;
   margin: auto;
@@ -403,6 +413,7 @@ small {
 .text-link:hover {
   color: var(--blue);
 }
+/* 홈 소개 배너와 코드 일러스트. 문구·링크·구조는 Home.tsx에서 수정한다. */
 .hero {
   background: #152d51;
   border: 1px solid #233c62;
@@ -705,6 +716,7 @@ small {
   color: #d4ac60;
   margin-left: 16px;
 }
+/* 홈 요약 카드 묶음. 대시보드의 실제 계정 통계 계산과는 별개다. */
 .quick-stats {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -777,6 +789,7 @@ small {
   margin-left: auto;
   color: #87a3cb;
 }
+/* 홈 지원 언어 링크 행. 작은 화면에서는 아이콘 중심으로 표시한다. */
 .language-strip {
   display: flex;
   align-items: center;
@@ -884,6 +897,7 @@ small {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 17px;
 }
+/* 추천 문제 카드. 제목·난이도·태그 데이터는 공유 카탈로그에서 온다. */
 .challenge-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -964,6 +978,7 @@ small {
   color: #687e9a;
   margin-left: 4px;
 }
+/* 추천 학습 과정 카드. 콘텐츠는 services/data.ts의 courses를 수정한다. */
 .course-card {
   border: 1px solid var(--line);
   background: var(--surface);
@@ -1175,6 +1190,7 @@ footer span:first-child {
   color: var(--muted);
   margin-top: 10px;
 }
+/* 여러 화면이 공통으로 쓰는 흰색/다크 패널의 테두리·패딩·모서리. */
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1205,6 +1221,7 @@ footer span:first-child {
   color: #7d9bb3;
   font-size: 10px;
 }
+/* 대시보드의 그래프/언어 현황 배치. 수치는 learningStats.ts에서 계산한다. */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
@@ -1245,6 +1262,7 @@ progress::-webkit-progress-value {
 progress::-moz-progress-bar {
   background: #6d94e5;
 }
+/* 학습 활동 달력 셀 배치. 날짜/활동 값은 DashboardContent의 집계 결과를 사용한다. */
 .heatmap {
   display: grid;
   grid-auto-flow: column;
@@ -1347,6 +1365,7 @@ progress::-moz-progress-bar {
 .problem-banner > .text-link {
   margin-left: auto;
 }
+/* 문제 검색·선택 필터 패널. 실제 필터 조건은 Problems.tsx이다. */
 .filters {
   padding: 20px;
 }
@@ -1387,6 +1406,7 @@ progress::-moz-progress-bar {
 .results-count strong {
   color: var(--blue);
 }
+/* 문제 목록의 가로 스크롤 컨테이너. 모바일 전체 화면이 옆으로 넘치지 않게 한다. */
 .table-wrap {
   padding: 0;
   overflow-x: auto;
@@ -1460,6 +1480,7 @@ tbody tr:hover {
   font-size: 13px;
   text-align: center;
 }
+/* 학습·기록·커뮤니티가 공유하는 탭 버튼 스타일. */
 .tabs {
   display: flex;
   gap: 7px;
@@ -1664,6 +1685,7 @@ pre {
   color: var(--muted);
   margin-top: 15px;
 }
+/* 프로필과 설정 화면의 패널 배치. */
 .settings-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1721,6 +1743,7 @@ pre {
   border-radius: 6px;
   line-height: 1.7;
 }
+/* 문제 풀이 전용 레이아웃. 설명·분할선·에디터·결과를 한 화면에 배치한다. */
 .workspace-page {
   padding: 24px;
   max-width: 1700px;
@@ -1747,6 +1770,7 @@ pre {
   background: var(--surface);
   min-width: 0;
 }
+/* 문제 설명 영역. 모바일에서 전체 내용이 보이도록 improvements.css의 높이 규칙도 확인한다. */
 .statement {
   padding: 30px;
   min-width: 0;
@@ -1783,6 +1807,7 @@ pre {
   padding: 10px;
   font-size: 10px;
 }
+/* 문제 설명/에디터 너비 조절선. 드래그·키보드 처리는 WorkspacePage.tsx에 있다. */
 .resize-handle {
   width: 9px;
   flex-shrink: 0;
@@ -1799,6 +1824,7 @@ pre {
   background: #c7d2e1;
   border-radius: 5px;
 }
+/* 언어 선택·Monaco·실행 버튼·결과 탭이 들어가는 영역. */
 .editor-pane {
   flex: 1;
   min-width: 0;
@@ -1862,6 +1888,7 @@ pre {
 .result-body pre {
   font-size: 11px;
 }
+/* 다크 모드 토큰 및 보완 규칙. html의 dark 클래스는 App.tsx가 관리한다. */
 .dark {
   --surface: #162133;
   --bg: #101927;
@@ -1927,6 +1954,7 @@ pre {
 .dark footer {
   color: #64758e;
 }
+/* 큰 PC 화면 보완. 동일한 클래스의 기본 규칙과 함께 확인한다. */
 @media (min-width: 1600px) {
   .hero {
     min-height: 390px;
@@ -1980,6 +2008,7 @@ pre {
     padding-top: 38px;
   }
 }
+/* 작은 노트북/넓은 태블릿: 사이드바와 카드 간격을 줄인다. */
 @media (max-width: 1200px) {
   .sidebar {
     width: 210px;
@@ -2125,6 +2154,7 @@ pre {
     display: none;
   }
 }
+/* 태블릿: 그래프·설정·문제 풀이를 한 열로 전환한다. */
 @media (max-width: 960px) {
   .sidebar {
     width: 190px;
@@ -2337,6 +2367,7 @@ pre {
     font-size: 14px;
   }
 }
+/* 모바일: 메뉴를 서랍으로 바꾸고 카드·폼을 세로로 배치한다. JS의 모바일 기준도 700px이다. */
 @media (max-width: 700px) {
   .sidebar {
     transform: translateX(-100%);

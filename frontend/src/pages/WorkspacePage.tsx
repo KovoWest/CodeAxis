@@ -1,3 +1,9 @@
+/**
+ * 역할: 문제 상세·코드 초안·메모·언어 설정·너비 조절·실행/제출 화면이다.
+ * 수정 위치: 문제 콘텐츠는 카탈로그, Monaco 내부 옵션은 CodeEditor, 제출 저장은 AppState, 백엔드 평가는 submission 패키지를 수정한다.
+ * 연결 흐름: 문제 조회 → 사용자/문제별 WorkspaceContent → 초안 저장 및 제출 → 결과 폴링
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { ArrowLeft, Play, RotateCcw, Send } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -7,7 +13,9 @@ import { useAppState } from "../services/AppState";
 import { problems, simulate } from "../services/data";
 import type { Problem, Submission } from "../types";
 import { readLocal, removeLocal, writeLocal } from "../utils/storage";
+// Monaco 코드는 문제 화면에 진입한 뒤 추가 로딩한다. 기본 홈페이지 번들에 넣지 않는다.
 const CodeEditor = lazy(() => import("../components/CodeEditor"));
+// 사용자에게 보이는 언어 이름을 Monaco 내부 언어 ID로 바꾼다. 새 언어는 문법 모듈/카탈로그도 추가한다.
 const editorLanguages: Record<string, string> = {
   Python: "python",
   Java: "java",
@@ -27,6 +35,7 @@ export default function WorkspacePage({ dark }: { dark: boolean }) {
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
   useEffect(() => {
+    // URL의 문제 ID가 바뀌면 이전 상세 요청을 취소하고 새 문제를 읽는다.
     const abort = new AbortController();
     setProblem(null);
     setError("");
@@ -66,6 +75,7 @@ export default function WorkspacePage({ dark }: { dark: boolean }) {
       </div>
     );
   return (
+    // key가 사용자/문제 변경 시 편집 상태를 다시 만들어 다른 계정의 코드가 남지 않게 한다.
     <WorkspaceContent key={`${scope}:${id}`} problem={problem} dark={dark} />
   );
 }
@@ -97,8 +107,10 @@ function WorkspaceContent({
   const [editorKey, setEditorKey] = useState(0);
   const container = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  // 초안 저장 키는 사용자·문제·언어별로 분리한다. 서비스명 변경만으로 이 키를 바꾸면 기존 초안을 못 찾는다.
   const draftKey = `draft:${app.scope}:${id}:${language}`;
   useEffect(() => {
+    // 저장된 미제출 초안이 있으면 복원하고 없을 때만 해당 문제/언어의 시작 코드를 표시한다.
     const draft = readLocal<{ source: string; updatedAt: string } | null>(
       draftKey,
       null,
@@ -108,14 +120,17 @@ function WorkspaceContent({
     setReset(false);
   }, [draftKey, language, problem]);
   useEffect(() => {
+    // 서버 요약을 다시 받아도 사용자가 아직 저장하지 않은 메모 입력은 유지한다.
     if (!noteDirty) setNote(app.state.notes[id] ?? "");
   }, [app.state.notes, id, noteDirty]);
   useEffect(() => {
+    // 에디터 준비가 오래 걸리면 기본 textarea로 전환해 코드 입력 자체는 계속 가능하게 한다.
     if (ready || plain) return;
     const timeout = window.setTimeout(() => setPlain(true), 15000);
     return () => clearTimeout(timeout);
   }, [ready, plain, editorKey]);
   useEffect(() => {
+    // PC 문제/에디터 분할선을 드래그하는 처리다. 키보드 방향키 조절은 아래 separator JSX에 있다.
     const move = (e: PointerEvent) => {
       if (dragging.current && container.current) {
         const r = container.current.getBoundingClientRect();
@@ -134,6 +149,7 @@ function WorkspaceContent({
       window.removeEventListener("pointerup", stop);
     };
   }, []);
+  // 코드 편집 내용은 먼저 화면에 반영하고 사용자별 초안으로 저장한다. 실패 시 복사 보관 안내를 띄운다.
   function change(value: string) {
     setCode(value);
     setSaved(
@@ -143,6 +159,7 @@ function WorkspaceContent({
       }),
     );
   }
+  // 실행 버튼은 항상 모의 실행이다. 제출 버튼은 AppState를 거쳐 서버 모드 또는 모의 기록으로 분기한다.
   async function run(submit: boolean) {
     setBusy(true);
     setMessage("");
@@ -170,8 +187,10 @@ function WorkspaceContent({
       setBusy(false);
     }
   }
+  // 실제 채점은 비동기이므로 처음 받은 결과보다 폴링으로 갱신된 공유 상태를 우선 표시한다.
   const current =
     app.state.submissions.find((s) => s.id === result?.id) ?? result;
+  // Monaco 로딩 실패 시에도 동일한 code 상태를 편집하는 기본 입력기다. 별도 복사본을 만들지 않는다.
   const fallback = (
     <div className="editor-fallback">
       <p className="muted small">

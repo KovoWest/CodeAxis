@@ -1,3 +1,9 @@
+/**
+ * 역할: 전체·학년·언어·기간 탭과 샘플 순위를 보여준다.
+ * 수정 위치: 샘플 순위와 탭은 여기. 실제 순위는 서버 집계 API를 구현한 후 교체한다.
+ * 연결 흐름: 선택 탭 → 샘플 데이터 표시. 대시보드의 실제 사용자 통계와 구분한다.
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { Trophy } from "lucide-react";
 import { useState } from "react";
 import { PageHeading, SectionTitle } from "../../components/ui";

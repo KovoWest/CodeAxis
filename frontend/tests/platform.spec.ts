@@ -1,3 +1,9 @@
+/**
+ * 역할: 문제 탐색·Monaco·메모·역할 메뉴·모바일·다크 모드의 기본 흐름을 검증한다.
+ * 수정 위치: 사용자 동작이나 접근 가능한 이름이 바뀌면 해당 시나리오를 맞춘다.
+ * 연결 흐름: mock Vite 서버 → Chrome/CI Chromium → 화면 동작 확인
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { test, expect } from "@playwright/test";
 test("문제 탐색, 북마크, Monaco 모의 제출과 메모 저장", async ({ page }) => {
   const errors: string[] = [];

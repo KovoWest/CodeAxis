@@ -1,3 +1,9 @@
+/**
+ * 역할: 언어 탭·학습 단계 선택·예제·추천 과정을 구성한다.
+ * 수정 위치: 단계별 UI·개념 예시는 여기, 언어 목록과 추천 데이터는 services/data.ts에서 수정한다.
+ * 연결 흐름: URL language 파라미터 → 선택 언어 → 학습 미리보기. 전체 강의는 아직 미연동이다.
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";

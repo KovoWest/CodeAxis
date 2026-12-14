@@ -1,3 +1,9 @@
+/**
+ * 역할: 실제 사용자 코드 실행 없이 가짜 HTTP 서버로 Judge0 어댑터를 검증한다.
+ * 수정 위치: 자원 제한 요청·출력 비교 규칙을 바꿀 때 여기의 기대값도 검토한다.
+ * 연결 흐름: 가짜 Judge0 응답 → HTTP 어댑터 → Verdict
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 package kr.campuscode.submission;
 import com.sun.net.httpserver.HttpServer;
 import com.fasterxml.jackson.databind.ObjectMapper;

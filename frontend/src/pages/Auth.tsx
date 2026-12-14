@@ -1,3 +1,9 @@
+/**
+ * 역할: 회원가입·로그인 폼, 입력 상태와 요청 결과 안내를 담당한다.
+ * 수정 위치: 폼과 사용자 안내는 여기, 요청은 AppState, 비밀번호 검증·회원 저장은 백엔드 AuthController에서 수정한다.
+ * 연결 흐름: 사용자 입력 → register/login → Spring Security 및 MySQL
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { PageHeading } from "../components/ui";
@@ -12,6 +18,8 @@ export default function Auth() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
+  // 폼 제출은 AppState의 register/login으로 전달한다. 비밀번호는 입력 상태에만 두고 localStorage에 쓰지 않는다.
+  // 가입 역할은 입력받지 않는다. 실제 STUDENT 강제는 백엔드가 수행한다.
   return (
     <div className="page auth-page">
       <PageHeading

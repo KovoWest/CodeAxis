@@ -1,3 +1,9 @@
+/**
+ * 역할: 학습 지표·주간 그래프·언어 현황·달력·최근 제출을 보여준다.
+ * 수정 위치: 배치·차트 옵션은 여기, 수치 계산은 learningStats, 원본 제출은 AppState에서 수정한다.
+ * 연결 흐름: AppState 제출 → learningStats → Recharts 및 지표 카드
+ * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ */
 import { Link } from "react-router-dom";
 import {
   Area,
