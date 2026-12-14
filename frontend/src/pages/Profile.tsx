@@ -26,7 +26,9 @@ export default function Profile() {
           <h2>{user?.displayName ?? "방문자"}</h2>
           <p>
             {user?.email ??
-              (serverMode ? "로그인이 필요합니다." : "로컬 체험 사용자")}
+              (serverMode
+                ? "회원가입 없이 학습 중 · 이 브라우저에 저장"
+                : "로컬 체험 사용자")}
           </p>
           <p className="muted">{user?.role ?? "GUEST"}</p>
           {user ? (

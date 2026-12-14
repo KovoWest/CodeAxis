@@ -4,12 +4,18 @@
  * 연결 흐름: 개발 화면의 /api 요청 → localhost:8080. 배포 프록시는 nginx.conf이다.
  * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
  */
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
   // 개발 중 /api가 HTML을 반환하면 이 설정이 로드됐는지 확인하고 해당 Vite 프로세스를 재시작한다.
   // 실제 API 포트가 바뀌면 이 목적지와 백엔드 SERVER_PORT를 함께 맞춘다.
-  server: { proxy: { "/api": "http://localhost:8080" } },
-});
+  server: {
+    proxy: {
+      "/api":
+        loadEnv(mode, ".", "API_PROXY_").API_PROXY_TARGET ||
+        "http://localhost:8080",
+    },
+  },
+}));

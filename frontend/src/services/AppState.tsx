@@ -35,9 +35,7 @@ function localState(): LearningState {
 }
 function useStore() {
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [state, setState] = useState<LearningState>(
-    serverMode ? empty : localState,
-  );
+  const [state, setState] = useState<LearningState>(localState);
   const [loading, setLoading] = useState(serverMode);
   const [error, setError] = useState("");
   const [storageError, setStorageError] = useState(false);
@@ -67,7 +65,7 @@ function useStore() {
       generation.current++;
       resetCsrf();
       setUser(null);
-      setState(empty());
+      setState(localState());
     };
     window.addEventListener("campuscode:session-expired", expired);
     return () => {
@@ -100,9 +98,9 @@ function useStore() {
     };
   }, [refresh]);
   useEffect(() => {
-    // 체험 모드만 로컬 전체 기록을 저장한다. 실제 계정 데이터는 서버 DB를 기준으로 한다.
-    if (!serverMode) writeLocal("guest-learning", state);
-  }, [state]);
+    // 서버 모드에서도 비회원 기록은 브라우저에 저장한다. 계정 기록과 자동 병합하지 않는다.
+    if (!user && !loading) writeLocal("guest-learning", state);
+  }, [state, user, loading]);
   // 실제 채점이 대기/실행 중인 동안만 2초마다 조회한다. 종료되거나 로그아웃하면 타이머를 해제한다.
   const pending = state.submissions.some((s) =>
     ["QUEUED", "RUNNING"].includes(s.status),
@@ -141,18 +139,14 @@ function useStore() {
     generation.current++;
     resetCsrf();
     setUser(null);
-    setState(empty());
+    setState(localState());
     setError("");
-  }
-  // server 모드의 개인 저장은 로그인 후에만 허용한다. 최종 접근 통제는 서버에서도 수행한다.
-  function requireUser() {
-    if (serverMode && !user) throw new Error("로그인 후 저장할 수 있습니다.");
   }
   // 서버 저장이 성공해야 공유 상태를 갱신한다. 실패한 요청을 저장 완료처럼 표시하지 않는다.
   async function bookmark(id: number, saved: boolean) {
-    requireUser();
     const g = generation.current;
-    if (serverMode) await request(`/me/bookmarks/${id}`, "PUT", { saved });
+    if (serverMode && user)
+      await request(`/me/bookmarks/${id}`, "PUT", { saved });
     if (g === generation.current)
       setState((s) => ({
         ...s,
@@ -163,9 +157,9 @@ function useStore() {
   }
   // 메모 저장 버튼에서 호출한다. 서버와 로컬 체험의 저장 위치가 다르므로 UI에서 구분해 안내한다.
   async function note(id: number, content: string) {
-    requireUser();
     const g = generation.current;
-    if (serverMode) await request(`/me/notes/${id}`, "PUT", { content });
+    if (serverMode && user)
+      await request(`/me/notes/${id}`, "PUT", { content });
     if (g === generation.current)
       setState((s) => ({ ...s, notes: { ...s.notes, [id]: content } }));
   }
@@ -175,9 +169,8 @@ function useStore() {
     language: string,
     source: string,
   ): Promise<Submission> {
-    requireUser();
     if (!source.trim()) throw new Error("코드를 입력해 주세요.");
-    if (serverMode) {
+    if (serverMode && user) {
       const value = await request<{ id: string }>("/submissions", "POST", {
         problemId,
         language,

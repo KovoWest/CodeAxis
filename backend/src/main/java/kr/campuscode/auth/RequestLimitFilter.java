@@ -17,15 +17,23 @@ public class RequestLimitFilter extends OncePerRequestFilter {
     private record Window(long minute, int count) {}
     private final ConcurrentHashMap<String,Window> windows=new ConcurrentHashMap<>();
     @Override protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain) throws ServletException,IOException {
-        // 인증/제출의 POST만 제한한다. 조회 요청이나 다른 경로는 이 분기에서 차단하지 않는다.
-        if(req.getMethod().equals("POST") && (req.getRequestURI().contains("/auth/") || req.getRequestURI().endsWith("/submissions"))) {
+        // 인증·제출·문의의 POST를 제한한다. 조회 요청은 이 분기에서 차단하지 않는다.
+        if(req.getMethod().equals("POST") && (req.getRequestURI().contains("/auth/") || req.getRequestURI().endsWith("/submissions") || req.getRequestURI().equals("/api/v1/support/inquiries"))) {
             // 고정된 1분 창과 경로별 원격 주소를 기준으로 센다. 여러 서버로 확장하면 분산 저장소가 필요하다.
             long minute=System.currentTimeMillis()/60000;
             if(windows.size()>10000)windows.entrySet().removeIf(e->e.getValue().minute()<minute);
             String key=req.getRemoteAddr()+":"+req.getRequestURI();
             Window value=windows.compute(key,(k,w)->w==null||w.minute()!=minute?new Window(minute,1):new Window(minute,w.count()+1));
             // 분당 허용 횟수와 Retry-After를 함께 검토한다. 프록시 뒤에서는 원격 주소 처리 정책도 확인한다.
-            if(value.count()>20){res.setHeader("Retry-After","60");res.sendError(429);return;}
+            boolean inquiry = req.getRequestURI().equals("/api/v1/support/inquiries");
+            // 프록시를 공유하는 이용자가 모두 5회 제한을 공유하지 않도록 문의는 세션별 제한을 추가한다.
+            int maximum = inquiry ? 60 : 20;
+            if(value.count()>maximum){res.setHeader("Retry-After","60");res.sendError(429);return;}
+            if (inquiry) {
+                String sessionKey = "inquiry-session:" + req.getSession().getId();
+                Window sessionValue = windows.compute(sessionKey, (k,w) -> w == null || w.minute() != minute ? new Window(minute,1) : new Window(minute,w.count()+1));
+                if(sessionValue.count()>5){res.setHeader("Retry-After","60");res.sendError(429);return;}
+            }
         }
         chain.doFilter(req,res);
     }

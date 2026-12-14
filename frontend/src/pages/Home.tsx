@@ -30,7 +30,7 @@ export default function Home() {
         <div>
           <span className="eyebrow">YOUR NEXT CHAPTER</span>
           <h1>
-            반가워요, {user?.displayName ?? "김코딩"}님{" "}
+            반가워요, {user?.displayName ?? "게스트"}님{" "}
             <span className="wave">✦</span>
           </h1>
           <p>오늘의 한 줄이 내일의 실력이 됩니다.</p>

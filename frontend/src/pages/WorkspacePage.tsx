@@ -313,7 +313,7 @@ function WorkspaceContent({
           <p className="muted small">
             {noteDirty
               ? "저장하지 않은 변경이 있습니다."
-              : app.serverMode
+              : app.serverMode && app.user
                 ? "계정에 메모 저장"
                 : "이 브라우저의 체험 기록에 저장"}
           </p>
@@ -467,7 +467,11 @@ function WorkspaceContent({
               onClick={() => run(true)}
             >
               <Send size={15} />
-              {busy ? "처리 중…" : app.serverMode ? "제출" : "모의 제출"}
+              {busy
+                ? "처리 중…"
+                : app.serverMode && app.user
+                  ? "제출"
+                  : "모의 제출"}
             </button>
           </div>
           <div className="result-tabs" role="tablist">

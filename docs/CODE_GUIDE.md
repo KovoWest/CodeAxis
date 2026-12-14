@@ -5,6 +5,8 @@
 
 ## 1. 처음 읽을 순서
 
+게스트 이용과 관리자 문의 접수·답변 흐름은 [문의 운영 안내](SUPPORT.md)를 참고하세요. 전역 문의 UI는 `components/SupportWidget.tsx`, 관리자 화면은 `components/InquiryManager.tsx`, 실제 저장은 backend `support/SupportController.java` 및 Flyway V2에 있습니다.
+
 ### 언어·교과목 학습 시스템
 
 - `frontend/src/services/curriculum.ts`: 11개 언어의 기초·활용 단원 44개, 개념·예제·예상 결과·실습 과제와 실행 환경 안내.

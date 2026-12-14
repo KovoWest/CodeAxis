@@ -35,6 +35,7 @@ import Home from "./pages/Home";
 import Problems from "./pages/Problems";
 import { useAppState } from "./services/AppState";
 import type { Role } from "./types";
+import SupportWidget from "./components/SupportWidget";
 import { readLocal, writeLocal } from "./utils/storage";
 // 무거운 차트·에디터는 해당 화면에 들어갈 때만 내려받아 첫 화면 로딩을 줄인다.
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -74,8 +75,8 @@ export default function App() {
     const update = () => setMobile(media.matches);
     media.addEventListener("change", update);
     // 아래 JSX의 순서: 접근성 링크 → 사이드바/로고 → 상단바 → 오류 안내/라우팅 → 푸터.
-  // 화면의 서비스명은 이 공통 레이아웃과 index.html의 title을 함께 확인한다.
-  return () => media.removeEventListener("change", update);
+    // 화면의 서비스명은 이 공통 레이아웃과 index.html의 title을 함께 확인한다.
+    return () => media.removeEventListener("change", update);
   }, []);
   useEffect(() => {
     // 모바일 메뉴를 열면 Tab 초점을 메뉴 안에 유지한다. 닫힌 메뉴는 JSX의 inert로 접근을 막는다.
@@ -216,12 +217,17 @@ export default function App() {
             </div>
           </div>
           <Link to="/profile" className="profile">
-            <span className="avatar">김</span>
+            <span className="avatar">
+              {user?.displayName.slice(0, 1) ?? "G"}
+            </span>
             <div>
               <strong>
-                김코딩 <span className="badge neutral">학생</span>
+                {user?.displayName ?? "게스트"}{" "}
+                <span className="badge neutral">
+                  {user ? "회원" : "비회원"}
+                </span>
               </strong>
-              <p>컴퓨터공학과 · 2학년</p>
+              <p>{user ? "나의 학습 계정" : "가입 없이 바로 학습하세요"}</p>
             </div>
             <ChevronRight size={16} />
           </Link>
@@ -255,7 +261,7 @@ export default function App() {
           </div>
           <div className="top-actions">
             <span className="demo-label">
-              {serverMode ? "계정 저장 모드" : "로컬 체험 · 모의 채점"}
+              {user ? "계정 저장 모드" : "게스트 · 이 브라우저에 저장"}
             </span>
             {!serverMode && (
               <select
@@ -284,11 +290,23 @@ export default function App() {
               {dark ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <Link className="top-avatar avatar" to="/profile">
-              김
+              {user?.displayName.slice(0, 1) ?? "G"}
             </Link>
           </div>
         </header>
         <main id="main" tabIndex={-1}>
+          {!user && (
+            <div className="guest-notice">
+              <span>
+                <strong>게스트로 이용 중이에요.</strong> 학습·북마크·메모는 가입
+                없이 이용할 수 있고 이 브라우저에 저장됩니다. 실제 채점 제출과
+                계정 동기화는 로그인 후 이용하세요.
+              </span>
+              <Link to="/languages" className="text-link">
+                바로 학습하기 →
+              </Link>
+            </div>
+          )}
           {loading && (
             <p role="status" className="global-notice">
               학습 공간을 준비하고 있습니다…
@@ -350,6 +368,7 @@ export default function App() {
             </Routes>
           </Suspense>
         </main>
+        <SupportWidget key={user?.id ?? "guest"} />
         <footer>
           <span>
             <Code2 size={15} /> CodeAxis

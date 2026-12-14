@@ -58,7 +58,9 @@ export default function LearningRecords({
       />
       {serverMode && !user && (
         <p className="simulation-banner">
-          <Link to="/auth">로그인</Link> 후 계정 기록을 확인하세요.
+          게스트 학습 기록은 이 브라우저에 저장됩니다.{" "}
+          <Link to="/auth">로그인</Link>하면 별도의 계정 기록을 확인할 수
+          있습니다.
         </p>
       )}
       <div className="tabs">
@@ -127,7 +129,7 @@ export default function LearningRecords({
                   aria-expanded={open === key}
                   onClick={async () => {
                     setOpen(open === key ? null : key);
-                    if (serverMode && submission && open !== key) {
+                    if (serverMode && user && submission && open !== key) {
                       try {
                         const detail = await getJson<Submission>(
                           `/me/submissions/${key}`,
@@ -154,7 +156,7 @@ export default function LearningRecords({
                         {submission.language} · {submission.message}
                       </p>
                       <pre>
-                        {serverMode
+                        {serverMode && user
                           ? (details[key] ?? "코드를 불러오는 중…")
                           : submission.source}
                       </pre>

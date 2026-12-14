@@ -10,6 +10,7 @@ import { getJson } from "../api/client";
 import { PageHeading } from "../components/ui";
 import { useAppState } from "../services/AppState";
 import type { Role } from "../types";
+import InquiryManager from "../components/InquiryManager";
 export default function ManagementPage({
   page,
   role,
@@ -43,7 +44,11 @@ export default function ManagementPage({
             ? "건강한 캠퍼스를 만드는 공간"
             : "학생의 성장을 함께 설계하세요"
         }
-        description="서버에서 역할을 검사하며 관리 기능 카드는 화면 미리보기입니다."
+        description={
+          page === "admin"
+            ? "사용자 문의를 확인하고 답변하세요. 아래의 기타 관리 카드는 미리보기입니다."
+            : "서버에서 역할을 검사하며 관리 기능 카드는 화면 미리보기입니다."
+        }
       />
       {status && (
         <p className="simulation-banner" role="status">
@@ -62,6 +67,7 @@ export default function ManagementPage({
         </div>
       ) : (
         <>
+          {page === "admin" && <InquiryManager serverMode={serverMode} />}
           <div className="subject-grid section">
             {(page === "admin"
               ? [

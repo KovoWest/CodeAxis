@@ -10,7 +10,7 @@ test("문제 탐색, 북마크, Monaco 모의 제출과 메모 저장", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "반가워요, 김코딩님" }),
+    page.getByRole("heading", { name: "반가워요, 게스트님" }),
   ).toBeVisible();
   await page.goto("/problems");
   await page.getByRole("textbox", { name: "문제 검색" }).fill("두 수의 합");

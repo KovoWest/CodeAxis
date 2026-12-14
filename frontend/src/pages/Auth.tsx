@@ -27,6 +27,17 @@ export default function Auth() {
         title={signup ? "회원가입" : "로그인"}
         description="북마크, 메모, 제출 기록을 계정에 안전하게 보관하세요."
       />
+      <section className="panel learning-summary">
+        <h2>가입 없이 먼저 배워보세요</h2>
+        <p>
+          언어·교과목 학습과 문제 연습, 북마크·메모는 게스트도 이용할 수
+          있습니다. 게스트 기록은 이 브라우저에만 저장되며 계정으로 자동
+          이전되지 않습니다.
+        </p>
+        <Link className="button primary" to="/languages">
+          게스트로 바로 시작하기 →
+        </Link>
+      </section>
       {!serverMode ? (
         <div className="panel">
           <p>
