@@ -1,3 +1,8 @@
+/**
+ * 역할: 백엔드·프론트엔드의 다섯 과목과 각 세 단원을 정의한다.
+ * 수정 위치: 과목·개념·예제·실습은 여기, 화면은 Development에서 수정한다.
+ * 연결 흐름: 트랙 ID → 과목·단원 → 초보자 단계별 학습
+ */
 export type TrackId = "backend" | "frontend";
 export interface DevelopmentLesson {
   title: string;

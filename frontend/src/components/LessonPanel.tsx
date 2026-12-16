@@ -1,4 +1,9 @@
-﻿import { useState } from "react";
+/**
+ * 역할: 언어·교과목 단원의 예제와 실습 자가 점검을 표시한다.
+ * 수정 위치: 완료 조건·메모 입력·예제 전환은 여기에서 수정한다.
+ * 연결 흐름: 단원 데이터 → 예제 또는 실습 → 진도 저장 콜백
+ */
+import { useState } from "react";
 import ExampleReader from "./ExampleReader";
 import type { LearningExample } from "../services/languageExamples";
 interface Props {

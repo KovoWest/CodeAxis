@@ -1,3 +1,8 @@
+/**
+ * 역할: 언어·교과목 학습의 진도 분리와 복원·모바일 접근을 검증한다.
+ * 수정 위치: 학습 동선이나 접근 가능한 이름이 바뀌면 시나리오를 수정한다.
+ * 연결 흐름: 브라우저 학습 화면 → 사용자 입력 → 진도·메모 복원 확인
+ */
 import { test, expect } from "@playwright/test";
 import { subjectCourses } from "../src/services/subjectCurriculum";
 import { languageExamples } from "../src/services/languageExamples";

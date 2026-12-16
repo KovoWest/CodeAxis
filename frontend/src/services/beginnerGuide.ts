@@ -1,3 +1,8 @@
+/**
+ * 역할: 언어별 사용 목적·파일 이름·로컬 실행 준비를 정의한다.
+ * 수정 위치: 언어의 설치와 실행 안내 문구는 이 데이터에서 수정한다.
+ * 연결 흐름: 언어 선택 → BeginnerGuide → 준비·실행 단계 안내
+ */
 interface Guide {
   purpose: string;
   file: string;

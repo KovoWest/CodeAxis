@@ -1,4 +1,9 @@
-﻿import { Link, useSearchParams } from "react-router-dom";
+/**
+ * 역할: 선택 언어의 기초 학습·예제·복습 진도를 표시한다.
+ * 수정 위치: 언어 선택과 단원 이동은 여기, 본문은 curriculum에서 수정한다.
+ * 연결 흐름: 언어 URL → 단원 → LessonPanel → 진도·메모
+ */
+import { Link, useSearchParams } from "react-router-dom";
 import { PageHeading } from "../../components/ui";
 import LessonPanel from "../../components/LessonPanel";
 import BeginnerGuide from "../../components/BeginnerGuide";

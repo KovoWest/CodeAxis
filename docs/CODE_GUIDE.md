@@ -5,6 +5,15 @@
 
 ## 1. 처음 읽을 순서
 
+### 자유 코딩·홈페이지 실행
+
+- `components/FreeCoding.tsx`, `services/practicePrograms.ts`: 11개 언어 선택·파일 이름·시작 코드. `pages/Practice.tsx`는 예제/자유 코딩 모드를 전환합니다.
+- `components/PracticeEditor.tsx`: 사용자·언어별 코드와 입력 초안, 출력·오류·초기화·다운로드.
+- `components/HomePractice.tsx`: 홈에서도 같은 자유 코딩 컴포넌트를 사용해 언어 선택과 결과를 일치시킵니다.
+- `components/WebPlayground.tsx`, `services/webPractice.ts`, `services/webPracticeWorker.js`: HTML/CSS/JS 편집, Worker DOM 모델, 미리보기, 이벤트 전달과 시간 제한.
+- `services/nativePractice.ts`, backend `submission/PracticeController.java`: 인증·CSRF가 보호하는 격리 컴파일 실행. Judge0 연결이 없으면 실패 안내를 반환합니다.
+- `python tools/audit_comments.py`: 직접 관리하는 소스의 파일 역할 주석을 검사합니다. 외부 라이브러리·생성물·비밀 파일은 제외하고 기존 Flyway SQL은 동반 README로 설명합니다.
+
 게스트 이용과 관리자 문의 접수·답변 흐름은 [문의 운영 안내](SUPPORT.md)를 참고하세요. 전역 문의 UI는 `components/SupportWidget.tsx`, 관리자 화면은 `components/InquiryManager.tsx`, 실제 저장은 backend `support/SupportController.java` 및 Flyway V2에 있습니다.
 
 ### 언어·교과목 학습 시스템

@@ -1,3 +1,8 @@
+/**
+ * 역할: 공통 문의 위젯에서 문의 접수와 내 문의 조회를 제공한다.
+ * 수정 위치: 문의 폼·접기·오류 안내는 여기에서 수정한다.
+ * 연결 흐름: 앱 공통 위젯 → support 서비스 → 문의 저장·목록
+ */
 import { MessageCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAppState } from "../services/AppState";

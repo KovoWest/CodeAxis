@@ -22,6 +22,7 @@ public class SecurityConfig {
         // 아래 순서: 공개 API → 관리자 전용 → 교수자/관리자 → 나머지 로그인 필수. 새 API의 공개 범위를 먼저 결정한다.
         return http.authorizeHttpRequests(a->a
             .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/support/inquiries").permitAll()
+            .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/practice/capabilities").permitAll()
             .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/support/inquiries").permitAll()
             .requestMatchers("/api/v1/auth/csrf","/api/v1/auth/register","/api/v1/auth/login","/api/v1/health","/api/v1/problems/**","/error").permitAll()
             .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")

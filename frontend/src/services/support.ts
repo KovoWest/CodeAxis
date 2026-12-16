@@ -1,3 +1,8 @@
+/**
+ * 역할: 문의 API와 체험 모드 저장소를 공통 데이터 계약으로 연결한다.
+ * 수정 위치: 문의 DTO·상태·저장 분기는 여기에서 수정한다.
+ * 연결 흐름: 위젯 또는 관리자 → 서버 요청/브라우저 저장 → 문의 목록
+ */
 import { request, serverMode } from "../api/client";
 import { readLocal, writeLocal } from "../utils/storage";
 

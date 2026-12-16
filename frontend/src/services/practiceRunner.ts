@@ -1,3 +1,8 @@
+/**
+ * 역할: 브라우저 코드 실행을 opaque iframe과 Worker로 격리한다.
+ * 수정 위치: 시간 제한·메시지 검증·실행 취소는 여기에서 수정한다.
+ * 연결 흐름: 코드·입력 → 일회용 Worker → 출력·오류 → 실행 공간 폐기
+ */
 import workerSource from "./practiceWorker.js?raw";
 export type BrowserLanguage =
   "Python" | "JavaScript" | "TypeScript" | "SQL" | "HTML/CSS";

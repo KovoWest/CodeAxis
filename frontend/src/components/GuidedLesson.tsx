@@ -1,3 +1,8 @@
+/**
+ * 역할: 초보자 단원을 개념·예시·실습 단계로 나누어 표시한다.
+ * 수정 위치: 단계 이동·자가 점검·복습 메모는 여기에서 수정한다.
+ * 연결 흐름: 개념 읽기 → 예제 확인 → 코딩 연습실 → 자가 점검 저장
+ */
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { DevelopmentLesson } from "../services/developmentCurriculum";

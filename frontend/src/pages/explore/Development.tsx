@@ -1,3 +1,8 @@
+/**
+ * 역할: 백엔드·프론트엔드의 과목 순서와 초보자 학습 화면을 구성한다.
+ * 수정 위치: 준비물·과목 선택·이어하기는 여기, 본문은 developmentCurriculum에서 수정한다.
+ * 연결 흐름: 트랙 URL → 과목·단원 선택 → GuidedLesson → 계정별 진도
+ */
 import { Link, useSearchParams } from "react-router-dom";
 import { PageHeading } from "../../components/ui";
 import GuidedLesson from "../../components/GuidedLesson";

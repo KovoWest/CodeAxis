@@ -1,3 +1,8 @@
+/**
+ * 역할: 실제 브라우저 실행·오류·중지와 전체 예제 출력을 검증한다.
+ * 수정 위치: 실행 범위와 예제 데이터가 바뀌면 출력 기대값을 검토한다.
+ * 연결 흐름: 코드·입력 편집 → 실제 런타임 → 출력 비교·초안 복원
+ */
 import { test, expect } from "@playwright/test";
 import { practiceExercises } from "../src/services/practiceExercises";
 test.setTimeout(90000);

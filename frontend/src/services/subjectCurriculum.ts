@@ -1,3 +1,8 @@
+/**
+ * 역할: 교과목별 지원 언어와 핵심 개념·직접 실습을 정의한다.
+ * 수정 위치: 과목 단원을 추가하면 subjects 목록과 연결도 확인한다.
+ * 연결 흐름: 교과목 선택 → 단원 데이터 → LessonPanel
+ */
 export interface SubjectUnit {
   title: string;
   concept: string;

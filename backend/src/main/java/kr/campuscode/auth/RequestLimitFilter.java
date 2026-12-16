@@ -18,7 +18,7 @@ public class RequestLimitFilter extends OncePerRequestFilter {
     private final ConcurrentHashMap<String,Window> windows=new ConcurrentHashMap<>();
     @Override protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain) throws ServletException,IOException {
         // 인증·제출·문의의 POST를 제한한다. 조회 요청은 이 분기에서 차단하지 않는다.
-        if(req.getMethod().equals("POST") && (req.getRequestURI().contains("/auth/") || req.getRequestURI().endsWith("/submissions") || req.getRequestURI().equals("/api/v1/support/inquiries"))) {
+        if(req.getMethod().equals("POST") && (req.getRequestURI().contains("/auth/") || req.getRequestURI().endsWith("/submissions") || req.getRequestURI().equals("/api/v1/practice/run") || req.getRequestURI().equals("/api/v1/support/inquiries"))) {
             // 고정된 1분 창과 경로별 원격 주소를 기준으로 센다. 여러 서버로 확장하면 분산 저장소가 필요하다.
             long minute=System.currentTimeMillis()/60000;
             if(windows.size()>10000)windows.entrySet().removeIf(e->e.getValue().minute()<minute);

@@ -1,3 +1,8 @@
+/**
+ * 역할: 진도와 메모를 계정별 브라우저 저장소에 보관한다.
+ * 수정 위치: 저장 키·손상 데이터 검사·계정 전환은 여기에서 수정한다.
+ * 연결 흐름: 단원 완료 → 계정 범위 검사 → localStorage → 학습 화면
+ */
 import { useState } from "react";
 import { useAppState } from "./AppState";
 import { readLocal, writeLocal } from "../utils/storage";

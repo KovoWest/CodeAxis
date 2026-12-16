@@ -1,3 +1,8 @@
+/**
+ * 역할: 회원·게스트 문의 접수와 관리자 답변을 처리한다.
+ * 수정 위치: 쿠키 소유권·입력 검증·버전 충돌 처리는 이 파일에서 수정한다.
+ * 연결 흐름: 문의 API → 사용자 또는 게스트 키 확인 → JDBC 저장·응답
+ */
 package kr.campuscode.support;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -45,6 +50,7 @@ public class SupportController {
     }
     // 게스트 접수증은 HttpOnly 쿠키로 30일 유지하고 DB에는 토큰 해시만 보관한다.
     // 계정 문의는 이 쿠키만으로 읽을 수 없으며 언제나 사용자 ID도 검증한다.
+    // 게스트 문의는 무작위 쿠키의 해시로 구분하며 다른 브라우저의 문의를 노출하지 않는다.
     private String guestKey(HttpServletRequest request, HttpServletResponse response) {
         var session = request.getSession();
         synchronized (session) {
@@ -63,6 +69,7 @@ public class SupportController {
             catch (java.security.NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
         }
     }
+    // 동의·입력 검증을 통과한 문의만 저장한다. 사용자 소유권은 서버에서 결정한다.
     @PostMapping("/support/inquiries") @ResponseStatus(HttpStatus.CREATED)
     public Inquiry create(@Valid @RequestBody Create body, HttpServletRequest request, HttpServletResponse response, Principal principal) {
         String id = UUID.randomUUID().toString();
@@ -86,6 +93,7 @@ public class SupportController {
             ? db.query("SELECT * FROM support_inquiries ORDER BY created_at DESC,id DESC LIMIT 30 OFFSET ?", this::map, page * 30)
             : db.query("SELECT * FROM support_inquiries WHERE status=? ORDER BY created_at DESC,id DESC LIMIT 30 OFFSET ?", this::map, status, page * 30);
     }
+    // 관리자 권한은 보안 필터에서 검사하고 version 비교로 동시 답변 덮어쓰기를 방지한다.
     @PutMapping("/admin/inquiries/{id}")
     public Inquiry update(@PathVariable String id, @Valid @RequestBody Update body) {
         if (body.status().equals("RESOLVED") && body.reply().isBlank())

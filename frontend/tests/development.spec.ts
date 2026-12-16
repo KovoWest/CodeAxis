@@ -1,3 +1,8 @@
+/**
+ * 역할: 개발 커리큘럼 단계 이동·이어하기·저장 복원·모바일을 검증한다.
+ * 수정 위치: 학습 단계와 선택 동작이 바뀌면 사용자 시나리오를 수정한다.
+ * 연결 흐름: 백엔드/프론트엔드 메뉴 → 단계별 학습 → 저장·복원
+ */
 import { test, expect } from "@playwright/test";
 
 test("development navigation, lesson persistence and separate progress", async ({

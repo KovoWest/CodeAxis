@@ -22,6 +22,7 @@ import { Link } from "react-router-dom";
 import { CourseCards, SectionTitle } from "../components/ui";
 import { useAppState } from "../services/AppState";
 import { languages, problems, subjects } from "../services/data";
+import HomePractice from "../components/HomePractice";
 export default function Home() {
   const { user } = useAppState();
   return (
@@ -149,6 +150,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <HomePractice />
       <section className="quick-stats">
         <div>
           <span className="stat-icon blue">

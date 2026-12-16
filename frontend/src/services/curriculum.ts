@@ -1,3 +1,8 @@
+/**
+ * 역할: 언어별 학습 단계와 예제·실습·문제 연결을 정의한다.
+ * 수정 위치: 개념·코드·예상 결과·지원 환경은 여기에서 수정한다.
+ * 연결 흐름: 언어 선택 → 단원 조회 → 예제·확인 질문 → 연습 문제
+ */
 import { languages, problems } from "./data";
 import { languageExamples, type LearningExample } from "./languageExamples";
 

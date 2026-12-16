@@ -1,9 +1,15 @@
+/**
+ * 역할: 과목별 실행 예제의 소스·입력·예상 출력·DB 초기화를 정의한다.
+ * 수정 위치: 예제를 바꿀 때 실제 실행 테스트의 출력도 함께 검증한다.
+ * 연결 흐름: 과목·단원 링크 → 실행 예제 → PracticeEditor
+ */
 import type { BrowserLanguage } from "./practiceRunner";
+import type { ProgramLanguage } from "./practicePrograms";
 export interface PracticeExercise {
   id: string;
   title: string;
   subject: string;
-  language: BrowserLanguage;
+  language: ProgramLanguage;
   task: string;
   source: string;
   stdin: string;

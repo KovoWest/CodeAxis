@@ -17,9 +17,9 @@ export class ApiError extends Error {
 // 기본 값이 비어 있으면 같은 사이트의 /api/v1을 호출한다. 개발 시 vite.config.ts가 8080으로 전달한다.
 const base = `${(import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "")}/api/v1`;
 // 네트워크 단절과 프록시의 HTML 응답도 사용자가 이해할 수 있는 오류로 바꾼다.
-async function apiFetch(url: string, options: RequestInit): Promise<Response> {
+async function apiFetch(url: string, options: RequestInit, timeoutMs = 15000): Promise<Response> {
   try {
-    const timeout = AbortSignal.timeout(15000);
+    const timeout = AbortSignal.timeout(timeoutMs);
     const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
     return await fetch(url, { ...options, signal });
   } catch (error) {
@@ -42,6 +42,7 @@ export async function request<T>(
   method = "GET",
   body?: unknown,
   signal?: AbortSignal,
+  timeoutMs = 15000,
 ): Promise<T> {
   const headers: Record<string, string> = {};
   // 서버 데이터를 바꾸는 요청은 세션 CSRF 토큰을 먼저 받아 헤더에 포함한다.
@@ -73,7 +74,7 @@ export async function request<T>(
     body: payload,
     signal,
     credentials: "include",
-  });
+  }, timeoutMs);
   // 상태 코드에 따라 계정 상태를 정리하고 사용자 안내를 만든다. 401은 로그인 전에도 정상적으로 나올 수 있다.
   if (!response.ok) {
     if (response.status === 401)

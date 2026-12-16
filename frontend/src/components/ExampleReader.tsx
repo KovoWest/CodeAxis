@@ -1,3 +1,8 @@
+/**
+ * 역할: 코드 예제·예상 결과·확인 질문을 순서대로 제공한다.
+ * 수정 위치: 예제 표시와 정답 확인 동작은 여기에서 수정한다.
+ * 연결 흐름: 학습 예제 → 읽기·복사·질문 답변 → 단원 완료 조건
+ */
 import { useState } from "react";
 import type { LearningExample } from "../services/languageExamples";
 

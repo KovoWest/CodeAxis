@@ -1,3 +1,8 @@
+/**
+ * 역할: 언어 기초 단원의 추가 응용 예제를 제공한다.
+ * 수정 위치: 추가 예제의 설명·코드·예상 결과는 여기에서 수정한다.
+ * 연결 흐름: 언어·단원 → 응용 예제 → ExampleReader
+ */
 export interface LearningExample {
   title: string;
   concept: string;

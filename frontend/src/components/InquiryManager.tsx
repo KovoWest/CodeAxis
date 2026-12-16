@@ -1,4 +1,9 @@
-﻿import { useEffect, useState } from "react";
+/**
+ * 역할: 관리자의 문의 목록 조회와 답변 편집 화면을 구성한다.
+ * 수정 위치: 필터·답변 입력·충돌 안내는 여기에서 수정한다.
+ * 연결 흐름: 관리자 화면 → support 서비스 → 답변 API
+ */
+import { useEffect, useState } from "react";
 import {
   adminInquiries,
   categories,

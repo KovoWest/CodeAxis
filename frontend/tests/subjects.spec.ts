@@ -1,3 +1,8 @@
+/**
+ * 역할: 문제 목록의 과목·언어·난이도 필터 결합을 검증한다.
+ * 수정 위치: 필터 동작과 URL 계약 변경 시 기대값을 수정한다.
+ * 연결 흐름: 과목 URL → 필터 변경 → 목록·초기화 확인
+ */
 import { test, expect } from "@playwright/test";
 
 test("subject and language filters survive navigation and reset", async ({ page }) => {

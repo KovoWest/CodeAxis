@@ -1,3 +1,8 @@
+/**
+ * 역할: 문의 접수·조회·관리자 답변의 서버 계약을 검증한다.
+ * 수정 위치: 문의 DTO·상태·소유권 규칙이 바뀌면 기대값을 함께 검토한다.
+ * 연결 흐름: MockMvc → 인증·CSRF → 문의 API → 테스트 DB
+ */
 package kr.campuscode;
 
 import com.fasterxml.jackson.databind.ObjectMapper;

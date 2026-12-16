@@ -1,3 +1,8 @@
+/**
+ * 역할: Python·SQLite·JavaScript·TypeScript 코드를 실제 실행한다.
+ * 수정 위치: 런타임 로딩·표준 입력·출력 제한은 이 Worker에서 수정한다.
+ * 연결 흐름: 격리 실행 요청 → 로컬 런타임 → 실제 출력·실행 오류
+ */
 /* 이 코드는 opaque origin iframe의 일회용 Worker 안에서만 실행한다. */
 self.onmessage = async ({ data }) => {
   const { language, source, stdin, setup, runtime } = data;
@@ -12,6 +17,7 @@ self.onmessage = async ({ data }) => {
   };
   try {
     if (language === "Python") {
+      // 실행마다 새 CPython을 준비하고 input()이 편집기의 표준 입력을 읽도록 연결한다.
       importScripts(runtime + "pyodide.js");
       const python = await self.loadPyodide({ indexURL: runtime });
       send({ type: "ready" });
@@ -23,6 +29,7 @@ self.onmessage = async ({ data }) => {
       );
       await python.runPythonAsync(source);
     } else if (language === "SQL") {
+      // 새 DB에서 초기화 SQL부터 실행해 이전 실습의 변경이 다음 실행에 섞이지 않게 한다.
       importScripts(runtime + "sql-wasm.js");
       const SQL = await self.initSqlJs({
         locateFile: (file) => runtime + file,
@@ -44,6 +51,7 @@ self.onmessage = async ({ data }) => {
     } else {
       let code = source;
       if (language === "TypeScript") {
+        // 문법을 JavaScript로 변환한다. 전체 의미 타입 검사나 JSX 실행을 대신하지 않는다.
         importScripts(runtime + "typescript.js");
         const compiled = self.ts.transpileModule(source, {
           compilerOptions: {

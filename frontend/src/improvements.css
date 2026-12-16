@@ -7,6 +7,15 @@
 :root {
   --muted: #66758b;
 }
+.practice-modes { margin-bottom: 20px; }
+.home-practice { margin: 28px 0; }
+.home-practice > summary { font-size: 19px; }
+.web-files { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 20px 0; }
+.web-files label { display: grid; gap: 10px; min-width: 0; font-weight: 600; }
+.web-files textarea { width: 100%; min-height: 300px; resize: vertical; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: 14px/1.7 Consolas, monospace; white-space: pre; }
+.web-playground > .practice-output-panel { margin-top: 24px; }
+.web-playground .practice-output-panel iframe { min-height: 420px; }
+@media(max-width:1000px) { .web-files { grid-template-columns: minmax(0,1fr); } .web-files textarea { min-height: 220px; } }
 .practice-picker { display: flex; align-items: end; flex-wrap: wrap; gap: 18px; padding: 20px; margin: 24px 0; }
 .practice-picker label { display: grid; gap: 8px; flex: 1; min-width: min(100%, 200px); }
 .practice-picker select { width: 100%; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--surface); }

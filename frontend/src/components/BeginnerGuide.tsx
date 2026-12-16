@@ -1,3 +1,8 @@
+/**
+ * 역할: 언어별 시작 준비와 학습 이어하기 안내를 표시한다.
+ * 수정 위치: 안내 데이터는 beginnerGuide, 화면 구성은 이 파일에서 수정한다.
+ * 연결 흐름: 선택 언어·진도 → 시작 안내 → 단원 이동
+ */
 import { beginnerGuides } from "../services/beginnerGuide";
 
 export default function BeginnerGuide({

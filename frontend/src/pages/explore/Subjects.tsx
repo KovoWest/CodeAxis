@@ -1,4 +1,9 @@
-﻿import { Link, useSearchParams } from "react-router-dom";
+/**
+ * 역할: 교과목과 실습 언어를 선택해 개념·실습을 연결한다.
+ * 수정 위치: 과목 선택·진도·연습실 링크는 여기에서 수정한다.
+ * 연결 흐름: 과목·언어·단원 URL → 학습 본문 → 실행 가능한 기초 연습
+ */
+import { Link, useSearchParams } from "react-router-dom";
 import { PageHeading } from "../../components/ui";
 import LessonPanel from "../../components/LessonPanel";
 import { subjects } from "../../services/data";
