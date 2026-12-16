@@ -7,6 +7,56 @@
 :root {
   --muted: #66758b;
 }
+/* 초보자 커리큘럼: 읽기 폭을 제한하고 한 번에 한 학습 단계만 보여준다. */
+.development-page { max-width: 1120px; }
+.guided-start { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 28px; border-top: 4px solid var(--blue); margin: 24px 0 16px; }
+.guided-start h2 { font-size: 22px; margin: 14px 0 10px; }
+.guided-start p { line-height: 1.8; margin-bottom: 18px; }
+.guided-progress { display: grid; gap: 12px; min-width: 210px; }
+.guided-progress progress { width: 100%; height: 10px; accent-color: var(--blue); }
+.guided-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin-bottom: 28px; }
+.guided-details { padding: 18px 22px; }
+.guided-details summary { cursor: pointer; font-weight: 600; min-height: 28px; line-height: 1.8; }
+.guided-details[open] summary { margin-bottom: 16px; }
+.guided-details p, .guided-details li { line-height: 1.9; }
+.guided-details ul { padding-left: 20px; margin-bottom: 16px; }
+.guided-course-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.guided-course-list button { width: 100%; display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; text-align: left; }
+.guided-course-list button[aria-pressed=true] { border-color: var(--blue); background: var(--soft); }
+.guided-course-list span, .guided-course-list small { color: var(--muted); line-height: 1.6; }
+.guided-current { scroll-margin-top: 24px; border-radius: 12px; }
+.guided-current > p { margin-bottom: 12px; }
+.guided-unit-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.guided-unit-nav button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--surface); font-size: 13px; text-align: left; }
+.guided-unit-nav button[aria-current] { border-color: var(--blue); color: var(--blue); background: var(--soft); font-weight: 700; }
+.guided-lesson { padding: 28px; min-width: 0; }
+.guided-title h2 { font-size: 24px; margin: 12px 0 24px; line-height: 1.5; }
+.guided-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.guided-stages button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); }
+.guided-stages button span { border-radius: 50%; background: var(--soft); padding: 4px 9px; }
+.guided-stages button[aria-pressed=true] { color: var(--blue); border-color: var(--blue); background: var(--soft); font-weight: 700; }
+.guided-body { padding: 28px 0 12px; max-width: 760px; min-height: 230px; }
+.guided-body h3 { font-size: 19px; margin-bottom: 12px; }
+.guided-body p { line-height: 1.9; }
+.guided-concepts { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: 22px; }
+.guided-concepts li { padding-left: 16px; border-left: 3px solid var(--line); line-height: 1.95; font-size: 16px; }
+.guided-result { background: var(--soft); border-radius: 10px; padding: 18px; margin-top: 16px; }
+.guided-result p { margin-top: 8px; }
+.guided-task { font-size: 17px; margin-bottom: 16px; }
+.guided-stage-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin: 12px 0 24px; }
+.guided-lesson > .guided-details { padding: 16px 0; border-top: 1px solid var(--line); }
+.guided-navigation { justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 22px 0; gap: 12px; }
+.guided-storage { margin-top: 18px; line-height: 1.8; }
+@media (max-width: 700px) {
+  .guided-start { align-items: stretch; flex-direction: column; padding: 20px; gap: 20px; }
+  .guided-progress { min-width: 0; }
+  .guided-options { grid-template-columns: 1fr; }
+  .guided-lesson { padding: 20px 16px; }
+  .guided-stages button { flex-direction: column; font-size: 12px; padding: 10px 4px; }
+  .guided-title h2 { font-size: 21px; }
+  .guided-unit-nav { flex-direction: column; }
+  .guided-navigation > span { order: 3; width: 100%; text-align: center; }
+}
 main:focus {
   outline: none;
 }

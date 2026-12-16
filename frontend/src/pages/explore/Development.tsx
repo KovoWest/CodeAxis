@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { PageHeading } from "../../components/ui";
-import LessonPanel from "../../components/LessonPanel";
+import GuidedLesson from "../../components/GuidedLesson";
+import { useRef } from "react";
 import {
   developmentTracks,
   type TrackId,
@@ -41,8 +42,13 @@ export default function Development({ track }: { track: TrackId }) {
     0,
   );
   const courseIndex = content.courses.indexOf(selected);
+  const lessonArea = useRef<HTMLDivElement>(null);
   function select(course: string, nextStep = 1) {
     setParams({ course, step: String(nextStep) });
+    requestAnimationFrame(() => {
+      lessonArea.current?.scrollIntoView({ block: "start" });
+      lessonArea.current?.focus({ preventScroll: true });
+    });
   }
   function move(direction: -1 | 1) {
     const next = step + direction;
@@ -53,127 +59,138 @@ export default function Development({ track }: { track: TrackId }) {
         select(adjacent.id, direction === 1 ? 1 : adjacent.lessons.length);
     }
   }
+  const nextCourse = content.courses.find((course) =>
+    course.lessons.some((_, i) => !entries[lessonId(course.id, i)]?.completed),
+  );
+  const nextStep = nextCourse
+    ? nextCourse.lessons.findIndex(
+        (_, i) => !entries[lessonId(nextCourse.id, i)]?.completed,
+      ) + 1
+    : 1;
   return (
-    <div className="page">
+    <div className="page development-page">
       <PageHeading
-        eyebrow="DEVELOPER LEARNING PATH"
+        eyebrow="처음부터, 한 걸음씩"
         title={content.title}
-        description={content.description}
+        description={
+          track === "backend"
+            ? "눈에 보이지 않는 서버의 일을 배워요. 먼저 Java로 간단한 계산부터 해볼까요?"
+            : "내가 만든 화면을 브라우저에 띄워봐요. 먼저 제목과 소개 글부터 만들어볼까요?"
+        }
       />
-      <section className="panel learning-summary">
-        <h2>어디서부터 시작하나요?</h2>
-        <p>
-          처음이라면 1번 과목의 첫 단원부터 시작하세요. 개념 읽기 → 예시
-          살펴보기 → 직접 실습 → 자가 점검 순서로 공부합니다.
-        </p>
-        <ul>
-          {content.preparation.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <div className="learning-links">
+      <section className="panel guided-start">
+        <div>
+          <span className="badge blue">
+            {completed ? "나의 다음 한 걸음" : "처음 오셨나요?"}
+          </span>
+          <h2>
+            {nextCourse
+              ? completed
+                ? "지난 학습에 이어서 해봐요"
+                : "오늘은 첫 단원 하나만 해봐요"
+              : "모든 단원을 공부했어요!"}
+          </h2>
+          <p>
+            {nextCourse
+              ? `${nextCourse.title} · ${nextCourse.lessons[nextStep - 1].title}`
+              : "어려웠던 단원을 골라 다시 연습해 보세요."}
+          </p>
+          {nextCourse && (
+            <button
+              className="button primary"
+              onClick={() => select(nextCourse.id, nextStep)}
+            >
+              {completed ? "이어서 공부하기 →" : "첫 학습 시작하기 →"}
+            </button>
+          )}
+        </div>
+        <div className="guided-progress">
+          <strong>
+            {completed}/{total}개 단원 완료
+          </strong>
+          <progress
+            aria-label="개발 커리큘럼 학습 진도"
+            value={completed}
+            max={total}
+          />
+          <span className="muted small">
+            내 속도에 맞춰 천천히 해도 괜찮아요.
+          </span>
+        </div>
+      </section>
+      <div className="guided-options">
+        <details className="panel guided-details">
+          <summary>시작 전에 무엇을 준비하나요?</summary>
+          <ul>
+            {content.preparation.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
           <Link
             className="text-link"
             to={`/languages?language=${track === "backend" ? "Java" : "HTML%2FCSS"}`}
           >
-            선수 지식: {track === "backend" ? "Java" : "HTML/CSS"} 기초 학습 →
+            더 쉬운 언어 기초부터 보기 →
           </Link>
-          <Link
-            className="text-link"
-            to={track === "backend" ? "/frontend" : "/backend"}
-          >
-            다른 분야 커리큘럼 살펴보기 →
-          </Link>
-        </div>
-        <p>
-          {content.courses.length}개 과목 · {completed}/{total}개 단원 완료
-        </p>
-        <progress
-          aria-label="개발 커리큘럼 학습 진도"
-          value={completed}
-          max={total}
-        />
+        </details>
+        <details className="panel guided-details">
+          <summary>전체 과목 보기 · {content.courses.length}개 과목</summary>
+          <p className="muted">
+            처음에는 위에서부터 순서대로, 복습할 때는 원하는 과목을 골라보세요.
+          </p>
+          <ol className="guided-course-list">
+            {content.courses.map((course, index) => (
+              <li key={course.id}>
+                <button
+                  aria-pressed={course === selected}
+                  onClick={() => select(course.id)}
+                >
+                  <strong>
+                    {index + 1}. {course.title}
+                  </strong>
+                  <span>{course.goal}</span>
+                  <small>
+                    {
+                      course.lessons.filter(
+                        (_, i) => entries[lessonId(course.id, i)]?.completed,
+                      ).length
+                    }
+                    /{course.lessons.length}단원 완료
+                  </small>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </details>
+      </div>
+      <div ref={lessonArea} tabIndex={-1} className="guided-current">
         <p className="muted small">
-          진도와 메모는 현재 계정 범위로 이 브라우저에 저장됩니다. 완료 표시는
-          자가 점검이며 평가 점수가 아닙니다.
+          과목 {courseIndex + 1}/{content.courses.length} · {selected.title} ·
+          단원 {step}/{selected.lessons.length}
         </p>
-      </section>
-      <section className="panel learning-summary">
-        <h2>기초부터 따라가는 과목 순서</h2>
-        <ol className="development-roadmap">
-          {content.courses.map((course, index) => (
-            <li key={course.id}>
-              <button
-                className={`button ${course === selected ? "primary" : "secondary"}`}
-                aria-pressed={course === selected}
-                onClick={() => select(course.id)}
-              >
-                {index + 1}. {course.title}
-              </button>
-              <p>{course.goal}</p>
-              <span className="muted small">
-                {index === 0
-                  ? "선수 과목 없음 · 여기서 시작"
-                  : `선수 과목: ${content.courses[index - 1].title}`}{" "}
-                ·{" "}
-                {
-                  course.lessons.filter(
-                    (_, i) => entries[lessonId(course.id, i)]?.completed,
-                  ).length
-                }
-                /{course.lessons.length}단원 완료
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <h2>
-        {courseIndex + 1}. {selected.title}
-      </h2>
-      <div className="learning-layout">
-        <nav className="panel learning-nav" aria-label="개발 커리큘럼 단원">
+        <nav className="guided-unit-nav" aria-label="개발 커리큘럼 단원">
           {selected.lessons.map((unit, i) => (
             <button
               key={unit.title}
-              className={step === i + 1 ? "selected" : ""}
               aria-current={step === i + 1 ? "step" : undefined}
               onClick={() => select(selected.id, i + 1)}
             >
-              <small>단원 {i + 1}</small>
-              <strong>{unit.title}</strong>
               <span>
-                {entries[lessonId(selected.id, i)]?.completed
-                  ? "✓ 완료"
-                  : "학습하기"}
+                {entries[lessonId(selected.id, i)]?.completed ? "✓" : i + 1}
               </span>
+              {unit.title}
             </button>
           ))}
         </nav>
-        <div className="development-lesson">
-          <section className="panel learning-summary" aria-label="단원 예시">
-            <h2>먼저 예시로 살펴보기</h2>
-            <p>
-              아래 코드는 핵심 부분을 발췌한 예시입니다. 필요한 프로젝트와
-              파일을 준비한 뒤 실습하세요.
-            </p>
-            <pre className="development-code">
-              <code>{lesson.example}</code>
-            </pre>
-            <h3>기대 결과와 확인할 점</h3>
-            <p>{lesson.expected}</p>
-          </section>
-          <LessonPanel
-            key={`${scope}:${id}`}
-            title={lesson.title}
-            concept={lesson.concept}
-            task={lesson.task}
-            completed={entry?.completed ?? false}
-            note={entry?.note ?? ""}
-            onSave={(done, note) => save(id, { completed: done, note })}
-          />
-        </div>
+        <GuidedLesson
+          key={`${scope}:${id}`}
+          lesson={lesson}
+          completed={entry?.completed ?? false}
+          note={entry?.note ?? ""}
+          onSave={(done, note) => save(id, { completed: done, note })}
+        />
       </div>
-      <div className="learning-actions">
+      <div className="learning-actions guided-navigation">
         <button
           className="button secondary"
           disabled={courseIndex === 0 && step === 1}
@@ -181,8 +198,13 @@ export default function Development({ track }: { track: TrackId }) {
         >
           이전 단원
         </button>
+        <span className="muted small">
+          {entry?.completed
+            ? "완료했어요! 다음 단원으로 이어가세요."
+            : "충분히 익힌 뒤 넘어가세요."}
+        </span>
         <button
-          className="button primary"
+          className={`button ${entry?.completed ? "primary" : "secondary"}`}
           disabled={
             courseIndex === content.courses.length - 1 &&
             step === selected.lessons.length
@@ -192,28 +214,27 @@ export default function Development({ track }: { track: TrackId }) {
           다음 단원
         </button>
       </div>
-      <section className="panel learning-summary">
-        <h2>학습을 실습으로 연결하기</h2>
-        <p>
-          {track === "backend"
-            ? "Java 기초 → HTTP 요청과 응답 → Spring API → DB 저장 → 인증과 테스트 순서로 작은 할 일 API를 완성하세요."
-            : "HTML 문서 → CSS 배치 → JavaScript 이벤트 → React 상태 → API 연결 순서로 작은 할 일 화면을 완성하세요."}
-        </p>
+      <details className="panel guided-details">
+        <summary>더 연습하고 싶어요</summary>
         <div className="learning-links">
           <Link
-            className="button secondary"
+            className="text-link"
             to={`/subjects?subject=${encodeURIComponent(track === "backend" ? "데이터베이스" : "웹 프로그래밍")}`}
           >
-            관련 교과목 더 공부하기 →
+            관련 교과목 공부하기 →
           </Link>
           <Link
-            className="button primary"
+            className="text-link"
             to={`/problems?subject=${encodeURIComponent(track === "backend" ? "JSP 웹 개발" : "웹 프로그래밍")}`}
           >
-            분야별 연습 문제 풀기 →
+            연습 문제 살펴보기 →
           </Link>
         </div>
-      </section>
+      </details>
+      <p className="muted small guided-storage">
+        진도와 메모는 이 브라우저의 현재 계정 범위에 저장돼요. 학습 완료는
+        스스로 확인한 기록이에요.
+      </p>
     </div>
   );
 }
