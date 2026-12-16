@@ -9,22 +9,27 @@
     "preview": "vite preview --host 0.0.0.0",
     "test:e2e": "playwright test",
     "format": "prettier --write src tests *.ts *.json",
-    "test:e2e:server": "playwright test --config playwright.server.config.ts"
+    "test:e2e:server": "playwright test --config playwright.server.config.ts",
+    "predev": "node tools/copy-runtimes.mjs",
+    "prebuild": "node tools/copy-runtimes.mjs"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
     "lucide-react": "^0.468.0",
     "monaco-editor": "^0.52.2",
+    "pyodide": "^314.0.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.0",
-    "recharts": "^3.0.0"
+    "recharts": "^3.0.0",
+    "sql.js": "^1.17.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.1.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^4.7.0",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.1.0",

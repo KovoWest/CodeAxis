@@ -1,13 +1,16 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import type { DevelopmentLesson } from "../services/developmentCurriculum";
 
 interface Props {
+  practiceUrl?: string;
   lesson: DevelopmentLesson;
   completed: boolean;
   note: string;
   onSave: (completed: boolean, note: string) => boolean;
 }
 export default function GuidedLesson({
+  practiceUrl,
   lesson,
   completed,
   note: savedNote,
@@ -92,6 +95,7 @@ export default function GuidedLesson({
         {stage === 2 && (
           <>
             <p className="guided-task">{lesson.task}</p>
+            {practiceUrl && <Link className="button primary" to={practiceUrl}>코딩 연습실에서 실행하기 →</Link>}
             <p className="muted small">
               내 컴퓨터의 편집기와 실행 환경에서 연습하세요. 실습 후 아래 항목을
               확인해 주세요.

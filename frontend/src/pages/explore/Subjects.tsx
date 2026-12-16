@@ -10,6 +10,7 @@ import {
 import { subjectCourses } from "../../services/subjectCurriculum";
 import { useCurriculumProgress } from "../../services/useCurriculumProgress";
 import type { Role } from "../../types";
+import { practiceExercises, practiceLink } from "../../services/practiceExercises";
 
 export default function Subjects(_props: { role: Role }) {
   const [params, setParams] = useSearchParams();
@@ -125,6 +126,7 @@ export default function Subjects(_props: { role: Role }) {
         />
       </div>
       <div className="learning-actions">
+        <Link className="button primary" to={practiceLink(practiceExercises.find(item => item.subject === subject && item.id.endsWith(`:${step}`))!.id)}>이 단원 코드로 연습하기 →</Link>
         <button
           className="button secondary"
           disabled={step === 1}

@@ -42,6 +42,7 @@ import { readLocal, writeLocal } from "./utils/storage";
 // 무거운 차트·에디터는 해당 화면에 들어갈 때만 내려받아 첫 화면 로딩을 줄인다.
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Workspace = lazy(() => import("./pages/Workspace"));
+const Practice = lazy(() => import("./pages/Practice"));
 // 메뉴 이름·순서·아이콘을 수정하는 곳. 새 주소는 아래 Routes에도 등록해야 실제 화면이 열린다.
 const groups: { label: string; items: [string, string, LucideIcon][] }[] = [
   {
@@ -50,6 +51,7 @@ const groups: { label: string; items: [string, string, LucideIcon][] }[] = [
       ["/", "홈", House],
       ["/dashboard", "학습 대시보드", LayoutDashboard],
       ["/problems", "코딩테스트", Code2],
+      ["/practice", "코딩 연습실", Code2],
       ["/languages", "언어별 학습", Braces],
       ["/subjects", "교과목별 학습", BookOpen],
       ["/backend", "백엔드 커리큘럼", Server],
@@ -341,6 +343,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/problems" element={<Problems />} />
+              <Route path="/practice" element={<Practice />} />
               <Route path="/problems/:id" element={<Workspace dark={dark} />} />
               {[
                 "languages",

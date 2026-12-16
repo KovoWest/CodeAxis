@@ -8,7 +8,27 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "practice-runtime-cors",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url?.startsWith("/runtime/"))
+            res.setHeader("Access-Control-Allow-Origin", "*");
+          next();
+        });
+      },
+      configurePreviewServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url?.startsWith("/runtime/"))
+            res.setHeader("Access-Control-Allow-Origin", "*");
+          next();
+        });
+      },
+    },
+  ],
   // 개발 중 /api가 HTML을 반환하면 이 설정이 로드됐는지 확인하고 해당 Vite 프로세스를 재시작한다.
   // 실제 API 포트가 바뀌면 이 목적지와 백엔드 SERVER_PORT를 함께 맞춘다.
   server: {

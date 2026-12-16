@@ -11,6 +11,7 @@ import { problems } from "../../services/data";
 import type { Role } from "../../types";
 
 import { exploreMeta } from "./metadata";
+import { Link } from "react-router-dom";
 export default function Exams(_props: { role: Role }) {
   const page = "exams";
   const [activeExam, setActiveExam] = useState(false);
@@ -33,6 +34,7 @@ export default function Exams(_props: { role: Role }) {
   return (
     <div className="page">
       <PageHeading eyebrow={eyebrow} title={title} description={description} />
+      <section className="panel learning-summary"><h2>시간 제한 없이 먼저 연습해 볼까요?</h2><p>과목별 예제 코드를 바꾸고 실제 출력 결과를 확인할 수 있어요.</p><Link className="button primary" to="/practice">코딩 연습실 열기 →</Link></section>
       <>
         <div className="simulation-banner">
           모의시험은 타이머와 화면 전환을 확인하는 데모입니다. 시험 상태와

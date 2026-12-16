@@ -11,6 +11,7 @@ import { getJson } from "../api/client";
 import EditorBoundary from "../components/EditorBoundary";
 import { useAppState } from "../services/AppState";
 import { problems, simulate } from "../services/data";
+import { practiceExercises, practiceLink } from "../services/practiceExercises";
 import type { Problem, Submission } from "../types";
 import { readLocal, removeLocal, writeLocal } from "../utils/storage";
 // Monaco 코드는 문제 화면에 진입한 뒤 추가 로딩한다. 기본 홈페이지 번들에 넣지 않는다.
@@ -243,6 +244,11 @@ function WorkspaceContent({
         실행 버튼은 항상 시뮬레이션입니다. 제출은 서버 설정에 따라 모의 기록
         또는 격리된 Judge0에서 평가됩니다.{" "}
         {problem.execution === "MANUAL" ? "이 문제는 수동 실습입니다." : ""}
+      </div>
+      <div className="global-notice">
+        <Link className="text-link" to={practiceLink((practiceExercises.find(item => item.subject === problem.subject) ?? practiceExercises.find(item => item.subject === (problem.type === "데이터베이스" ? "데이터베이스" : problem.type === "웹 개발" ? "웹 프로그래밍" : problem.type === "임베디드" ? "센서활용 프로그래밍" : "알고리즘"))!).id)}>
+          과목별 코딩 연습실에서 실제 코드 실행하기 →
+        </Link>
       </div>
       {message && (
         <p

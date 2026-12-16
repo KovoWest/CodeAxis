@@ -7,6 +7,7 @@ import {
   type TrackId,
 } from "../../services/developmentCurriculum";
 import { useCurriculumProgress } from "../../services/useCurriculumProgress";
+import { developmentPractice, practiceLink } from "../../services/practiceExercises";
 
 export default function Development({ track }: { track: TrackId }) {
   const content = developmentTracks[track];
@@ -188,6 +189,7 @@ export default function Development({ track }: { track: TrackId }) {
           completed={entry?.completed ?? false}
           note={entry?.note ?? ""}
           onSave={(done, note) => save(id, { completed: done, note })}
+          practiceUrl={practiceLink(developmentPractice(track, selected.id, step).id)}
         />
       </div>
       <div className="learning-actions guided-navigation">
