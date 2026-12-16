@@ -11,6 +11,22 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 @RestControllerAdvice
 public class ApiErrors {
+    // 도메인에서 지정한 상태 코드와 안내를 JSON으로 전달한다.
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    org.springframework.http.ResponseEntity<Map<String,String>> status(org.springframework.web.server.ResponseStatusException error) {
+        return org.springframework.http.ResponseEntity.status(error.getStatusCode())
+            .body(Map.of("message", error.getReason() == null ? "요청을 처리할 수 없습니다." : error.getReason()));
+    }
+    @ExceptionHandler({org.springframework.http.converter.HttpMessageNotReadableException.class,
+        org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class})
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    Map<String,String> malformed(){return Map.of("message","요청 형식과 입력값을 확인해 주세요.");}
+    @ExceptionHandler(org.springframework.dao.DataAccessException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    Map<String,String> database(org.springframework.dao.DataAccessException error){
+        org.slf4j.LoggerFactory.getLogger(ApiErrors.class).error("데이터베이스 요청 처리 실패", error);
+        return Map.of("message","데이터 저장소에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.");
+    }
     @ExceptionHandler(MethodArgumentNotValidException.class) @ResponseStatus(HttpStatus.BAD_REQUEST)
     Map<String,String> invalid(){return Map.of("message","입력값의 형식과 길이를 확인해 주세요.");}
 }

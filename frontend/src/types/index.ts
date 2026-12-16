@@ -11,6 +11,7 @@ export interface Problem {
   id: number;
   title: string;
   difficulty: string;
+  subject?: string;
   type: ProblemType;
   tag: string;
   rate: number;

@@ -21,10 +21,32 @@ class ProblemApiTest {
     @Autowired MockMvc mvc;
     @Test void exposesDemoProblems() throws Exception {
         mvc.perform(get("/api/v1/problems")).andExpect(status().isOk())
-            .andExpect(jsonPath("$[0].id").value(1001)).andExpect(jsonPath("$.length()").value(16));
+            .andExpect(jsonPath("$[0].id").value(1001)).andExpect(jsonPath("$.length()").value(104));
     }
     @Test void executionIsDisabled() throws Exception {
         mvc.perform(get("/api/v1/health")).andExpect(jsonPath("$.codeExecutionEnabled").value(false));
         mvc.perform(post("/api/v1/submissions")).andExpect(status().isForbidden());
+    }
+    @Test void invalidProblemRequestsHaveUsefulMessages() throws Exception {
+        mvc.perform(get("/api/v1/problems/999999")).andExpect(status().isNotFound())
+            .andExpect(jsonPath("$.message").value("문제가 없습니다."));
+        mvc.perform(get("/api/v1/problems/invalid")).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.message").exists());
+    }
+    @Test void everySubjectHasEveryLevel() throws Exception {
+        var json = mvc.perform(get("/api/v1/problems")).andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        var catalog = new com.fasterxml.jackson.databind.ObjectMapper().readTree(json);
+        var coverage = new java.util.HashMap<String, java.util.Map<String,Integer>>();
+        for (var problem : catalog) {
+            if (problem.path("subject").isNull() || problem.path("subject").isMissingNode()) continue;
+            coverage.computeIfAbsent(problem.path("subject").asText(), key -> new java.util.HashMap<>())
+                .merge(problem.path("difficulty").asText(), 1, Integer::sum);
+            org.junit.jupiter.api.Assertions.assertEquals("MANUAL", problem.path("execution").asText());
+        }
+        org.junit.jupiter.api.Assertions.assertEquals(11, coverage.size());
+        for (var levels : coverage.values()) {
+            for (var level : java.util.List.of("입문","초급","중급","고급"))
+                org.junit.jupiter.api.Assertions.assertEquals(2, levels.get(level));
+        }
     }
 }

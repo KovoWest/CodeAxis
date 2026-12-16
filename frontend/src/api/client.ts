@@ -15,7 +15,22 @@ export class ApiError extends Error {
   }
 }
 // 기본 값이 비어 있으면 같은 사이트의 /api/v1을 호출한다. 개발 시 vite.config.ts가 8080으로 전달한다.
-const base = `${import.meta.env.VITE_API_BASE_URL ?? ""}/api/v1`;
+const base = `${(import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "")}/api/v1`;
+// 네트워크 단절과 프록시의 HTML 응답도 사용자가 이해할 수 있는 오류로 바꾼다.
+async function apiFetch(url: string, options: RequestInit): Promise<Response> {
+  try {
+    const timeout = AbortSignal.timeout(15000);
+    const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
+    return await fetch(url, { ...options, signal });
+  } catch (error) {
+    if (options.signal?.aborted) throw error;
+    throw new ApiError(0, "서버에 연결할 수 없습니다. 서버 실행 상태와 네트워크를 확인한 뒤 다시 시도해 주세요.");
+  }
+}
+async function readJson<T>(response: Response): Promise<T> {
+  try { return await response.json() as T; }
+  catch { throw new ApiError(502, "서버가 올바른 응답을 보내지 않았습니다. API 연결 상태를 확인해 주세요."); }
+}
 let csrf: { token: string; headerName: string } | null = null;
 // 로그인·로그아웃·세션 만료로 보안 토큰이 바뀔 수 있으므로 이전 토큰을 재사용하지 않는다.
 export function resetCsrf() {
@@ -32,13 +47,13 @@ export async function request<T>(
   // 서버 데이터를 바꾸는 요청은 세션 CSRF 토큰을 먼저 받아 헤더에 포함한다.
   if (method !== "GET") {
     if (!csrf) {
-      const r = await fetch(`${base}/auth/csrf`, {
+      const r = await apiFetch(`${base}/auth/csrf`, {
         credentials: "include",
         signal,
       });
       if (!r.ok)
         throw new ApiError(r.status, "보안 토큰을 가져오지 못했습니다.");
-      csrf = await r.json();
+      csrf = await readJson(r);
     }
     if (csrf) headers[csrf.headerName] = csrf.token;
   }
@@ -52,7 +67,7 @@ export async function request<T>(
     payload = JSON.stringify(body);
   }
   // credentials가 있어야 로그인 세션 쿠키가 전달된다. 제거하면 로그인 후 저장 요청도 익명으로 처리된다.
-  const response = await fetch(`${base}${path}`, {
+  const response = await apiFetch(`${base}${path}`, {
     method,
     headers,
     body: payload,
@@ -77,6 +92,10 @@ export async function request<T>(
             403: "접근 권한이 없거나 보안 토큰이 만료되었습니다. 다시 시도해 주세요.",
             409: "이미 등록된 이메일입니다.",
             429: "요청이 많습니다. 잠시 후 다시 시도해 주세요.",
+            500: "서버 처리 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+            502: "API 서버에 연결할 수 없습니다. 서버 실행 상태를 확인해 주세요.",
+            503: "서버가 일시적으로 요청을 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+            504: "서버 응답 시간이 초과되었습니다. 다시 시도해 주세요.",
           } as Record<number, string>
         )[response.status] ||
         `서버 응답 오류 (${response.status})`,
@@ -84,7 +103,7 @@ export async function request<T>(
   }
   if (response.status === 204) return undefined as T;
   // 여기서 HTML을 받으면 JSON 변환이 실패한다. API 주소와 Vite/Nginx 프록시 적용 상태를 먼저 확인한다.
-  return response.json() as Promise<T>;
+  return readJson<T>(response);
 }
 export function getJson<T>(path: string, signal?: AbortSignal) {
   return request<T>(path, "GET", undefined, signal);

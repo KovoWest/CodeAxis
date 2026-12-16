@@ -25,5 +25,5 @@ class JudgeWorkerTest {
   var count=new AtomicInteger();JudgeGateway gateway=(source,lang,input,expected)->{count.incrementAndGet();return new JudgeGateway.Verdict("ACCEPTED","통과",12,1000);};
   new JudgeWorker(db,gateway,mapper).tick();assertEquals(3,count.get());assertEquals("ACCEPTED",db.queryForObject("SELECT status FROM submissions WHERE id=?",String.class,id));
  }
- @Test void allProblemsHaveCompleteContractsAndExamples(){assertEquals(16,problems.list().size());assertEquals(12,problems.list().stream().filter(p->p.execution().equals("STDIO")).count());problems.list().forEach(p->{assertFalse(p.statement().isBlank());assertFalse(p.examples().isEmpty());p.languages().forEach(l->assertFalse(p.starters().get(l).isBlank()));});}
+ @Test void allProblemsHaveCompleteContractsAndExamples(){assertEquals(104,problems.list().size());assertEquals(12,problems.list().stream().filter(p->p.execution().equals("STDIO")).count());problems.list().forEach(p->{assertFalse(p.statement().isBlank());assertFalse(p.examples().isEmpty());p.languages().forEach(l->assertFalse(p.starters().get(l).isBlank()));});}
 }

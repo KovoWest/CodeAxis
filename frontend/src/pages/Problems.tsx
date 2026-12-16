@@ -17,7 +17,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Empty, PageHeading } from "../components/ui";
 import { useAppState } from "../services/AppState";
-import { languages, listProblems } from "../services/data";
+import { languages, subjects, listProblems } from "../services/data";
 import type { Problem } from "../types";
 export default function Problems() {
   const [params, setParams] = useSearchParams();
@@ -33,7 +33,17 @@ export default function Problems() {
     : "";
   // 학습 화면의 언어를 이어받고 뒤로 가기에서도 필터를 복원한다.
   const setLang = (value: string) =>
-    setParams(value ? { language: value } : {});
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (value) next.set("language", value); else next.delete("language");
+      return next;
+    });
+  const subject = params.get("subject") ?? "";
+  const setSubject = (value: string) => setParams((previous) => {
+    const next = new URLSearchParams(previous);
+    if (value) next.set("subject", value); else next.delete("subject");
+    return next;
+  });
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
   const { state, bookmark: saveBookmark, solved } = useAppState();
@@ -61,7 +71,7 @@ export default function Problems() {
   }, [retry]);
   useEffect(() => {
     setPage(1);
-  }, [query, level, type, lang, status]);
+  }, [query, level, type, lang, subject, status]);
   // 검색어와 난이도·유형·언어·해결/북마크 조건을 모두 만족하는 문제만 남긴다.
   const filtered = useMemo(
     () =>
@@ -70,6 +80,7 @@ export default function Problems() {
           `${p.title} ${p.id} ${p.tag}`.includes(query) &&
           (!level || p.difficulty === level) &&
           (!type || p.type === type) &&
+          (!subject || p.subject === subject) &&
           (!lang || p.languages.includes(lang)) &&
           (!status ||
             (status === "solved"
@@ -78,7 +89,7 @@ export default function Problems() {
                 ? !solved.has(p.id)
                 : bookmarks.includes(p.id))),
       ),
-    [data, query, level, type, lang, status, bookmarks, solved],
+    [data, query, level, type, lang, subject, status, bookmarks, solved],
   );
   // 북마크 데이터는 공통 상태에 저장하므로 이 화면과 오답노트가 같은 목록을 보게 된다.
   async function bookmark(id: number) {
@@ -140,7 +151,8 @@ export default function Problems() {
                 data.filter(
                   (problem) =>
                     problem.difficulty === difficulty &&
-                    (!lang || problem.languages.includes(lang)),
+                    (!lang || problem.languages.includes(lang)) &&
+                    (!subject || problem.subject === subject),
                 ).length
               }
               문제
@@ -169,6 +181,10 @@ export default function Problems() {
           />
         </label>
         <div className="filter-row">
+          <select aria-label="교과목" value={subject} onChange={(e) => setSubject(e.target.value)}>
+            <option value="">모든 교과목</option>
+            {subjects.map((s) => <option key={s}>{s}</option>)}
+          </select>
           <select
             aria-label="난이도"
             value={level}
@@ -215,7 +231,7 @@ export default function Problems() {
               setQuery("");
               setLevel("");
               setType("");
-              setLang("");
+              setParams({});
               setStatus("");
             }}
           >
@@ -227,7 +243,7 @@ export default function Problems() {
         <span>
           전체 <strong>{filtered.length}</strong>문제
         </span>
-        <span className="muted small">샘플 문제 · 번호순</span>
+        <span className="muted small">과목별 연습 · 번호순</span>
       </div>
       {loading ? (
         <div className="empty" role="status">
@@ -278,7 +294,7 @@ export default function Problems() {
                         to={`/problems/${p.id}${lang ? `?language=${encodeURIComponent(lang)}` : ""}`}
                       >
                         {p.title}
-                        <span>{p.tag}</span>
+                        <span>{p.tag}{p.execution === "MANUAL" ? " · 수동 검증 실습" : ""}</span>
                       </Link>
                     </td>
                     <td>

@@ -670,5 +670,3181 @@
       "Kotlin": "// 이진 탐색 · 첫 줄 N target, 둘째 줄 오름차순 정수 N개\nfun main() {\n    val input = generateSequence(::readLine).joinToString(\"\\n\")\n    // 입력을 파싱하고 println으로 정답을 출력하세요.\n}\n"
     },
     "execution": "STDIO"
+  },
+  {
+    "id": 2000,
+    "title": "정수 부호 분류",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "C 프로그래밍",
+    "tag": "C 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C"
+    ],
+    "solved": false,
+    "statement": "정수 배열에서 양수·0·음수 개수를 순서대로 출력하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "-2 0 3 5",
+        "output": "2 1 1"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 정수 부호 분류\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2001,
+    "title": "정수 부호 분류 · 경계 검증",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "C 프로그래밍",
+    "tag": "C 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C"
+    ],
+    "solved": false,
+    "statement": "정수 배열에서 양수·0·음수 개수를 순서대로 출력하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "-2 0 3 5",
+        "output": "2 1 1"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 정수 부호 분류\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2010,
+    "title": "행별 합계",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "C 프로그래밍",
+    "tag": "C 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C"
+    ],
+    "solved": false,
+    "statement": "R×C 정수 행렬의 각 행 합을 출력하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "[[1,2],[3,4]]",
+        "output": "3, 7"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 행별 합계\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2011,
+    "title": "행별 합계 · 경계 검증",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "C 프로그래밍",
+    "tag": "C 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C"
+    ],
+    "solved": false,
+    "statement": "R×C 정수 행렬의 각 행 합을 출력하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "[[1,2],[3,4]]",
+        "output": "3, 7"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 행별 합계\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2020,
+    "title": "동적 성적 관리",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "C 프로그래밍",
+    "tag": "C 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C"
+    ],
+    "solved": false,
+    "statement": "동적 배열로 추가·삭제·평균 조회를 구현하세요. 없는 ID 삭제는 무시하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "추가 A 80, 추가 B 100, 삭제 A",
+        "output": "평균 100.00"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 동적 성적 관리\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2021,
+    "title": "동적 성적 관리 · 경계 검증",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "C 프로그래밍",
+    "tag": "C 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C"
+    ],
+    "solved": false,
+    "statement": "동적 배열로 추가·삭제·평균 조회를 구현하세요. 없는 ID 삭제는 무시하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "추가 A 80, 추가 B 100, 삭제 A",
+        "output": "평균 100.00"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 동적 성적 관리\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2030,
+    "title": "메모리 풀 할당기",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "C 프로그래밍",
+    "tag": "C 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C"
+    ],
+    "solved": false,
+    "statement": "고정 크기 블록의 할당·해제 및 중복 해제 검사를 구현하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "블록 2개: 할당 3회",
+        "output": "성공, 성공, 실패"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 메모리 풀 할당기\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2031,
+    "title": "메모리 풀 할당기 · 경계 검증",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "C 프로그래밍",
+    "tag": "C 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C"
+    ],
+    "solved": false,
+    "statement": "고정 크기 블록의 할당·해제 및 중복 해제 검사를 구현하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "블록 2개: 할당 3회",
+        "output": "성공, 성공, 실패"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 메모리 풀 할당기\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2100,
+    "title": "잔액 보호 계좌",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "객체지향 프로그래밍",
+    "tag": "객체지향 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "입금·출금 메서드를 구현하고 잔액 부족 출금은 거부하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "잔액 100, 출금 120",
+        "output": "거부, 잔액 100"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Java": "// 잔액 보호 계좌\n",
+      "C++": "// 잔액 보호 계좌\n",
+      "Python": "# 잔액 보호 계좌\n",
+      "TypeScript": "// 잔액 보호 계좌\n",
+      "Kotlin": "// 잔액 보호 계좌\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2101,
+    "title": "잔액 보호 계좌 · 경계 검증",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "객체지향 프로그래밍",
+    "tag": "객체지향 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "입금·출금 메서드를 구현하고 잔액 부족 출금은 거부하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "잔액 100, 출금 120",
+        "output": "거부, 잔액 100"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Java": "// 잔액 보호 계좌\n",
+      "C++": "// 잔액 보호 계좌\n",
+      "Python": "# 잔액 보호 계좌\n",
+      "TypeScript": "// 잔액 보호 계좌\n",
+      "Kotlin": "// 잔액 보호 계좌\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2110,
+    "title": "도형 넓이 합산",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "객체지향 프로그래밍",
+    "tag": "객체지향 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "공통 인터페이스로 직사각형과 원의 넓이를 합산하세요. 원주율은 3.14입니다.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "직사각형 2×3, 반지름 1",
+        "output": "9.14"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Java": "// 도형 넓이 합산\n",
+      "C++": "// 도형 넓이 합산\n",
+      "Python": "# 도형 넓이 합산\n",
+      "TypeScript": "// 도형 넓이 합산\n",
+      "Kotlin": "// 도형 넓이 합산\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2111,
+    "title": "도형 넓이 합산 · 경계 검증",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "객체지향 프로그래밍",
+    "tag": "객체지향 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "공통 인터페이스로 직사각형과 원의 넓이를 합산하세요. 원주율은 3.14입니다. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "직사각형 2×3, 반지름 1",
+        "output": "9.14"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Java": "// 도형 넓이 합산\n",
+      "C++": "// 도형 넓이 합산\n",
+      "Python": "# 도형 넓이 합산\n",
+      "TypeScript": "// 도형 넓이 합산\n",
+      "Kotlin": "// 도형 넓이 합산\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2120,
+    "title": "할인 정책 교체",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "객체지향 프로그래밍",
+    "tag": "객체지향 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "정액 할인과 비율 할인 전략을 교체하고 최종 금액을 0 이상으로 제한하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "1000원에 20% 할인",
+        "output": "800원"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Java": "// 할인 정책 교체\n",
+      "C++": "// 할인 정책 교체\n",
+      "Python": "# 할인 정책 교체\n",
+      "TypeScript": "// 할인 정책 교체\n",
+      "Kotlin": "// 할인 정책 교체\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2121,
+    "title": "할인 정책 교체 · 경계 검증",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "객체지향 프로그래밍",
+    "tag": "객체지향 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "정액 할인과 비율 할인 전략을 교체하고 최종 금액을 0 이상으로 제한하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "1000원에 20% 할인",
+        "output": "800원"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Java": "// 할인 정책 교체\n",
+      "C++": "// 할인 정책 교체\n",
+      "Python": "# 할인 정책 교체\n",
+      "TypeScript": "// 할인 정책 교체\n",
+      "Kotlin": "// 할인 정책 교체\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2130,
+    "title": "주문 상태 머신",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "객체지향 프로그래밍",
+    "tag": "객체지향 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "대기→결제→배송→완료 전이를 구현하고 중복 이벤트 및 역방향 전이를 거부하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "대기에서 배송 요청",
+        "output": "거부, 상태 대기"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Java": "// 주문 상태 머신\n",
+      "C++": "// 주문 상태 머신\n",
+      "Python": "# 주문 상태 머신\n",
+      "TypeScript": "// 주문 상태 머신\n",
+      "Kotlin": "// 주문 상태 머신\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2131,
+    "title": "주문 상태 머신 · 경계 검증",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "객체지향 프로그래밍",
+    "tag": "객체지향 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Java",
+      "C++",
+      "Python",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "대기→결제→배송→완료 전이를 구현하고 중복 이벤트 및 역방향 전이를 거부하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "대기에서 배송 요청",
+        "output": "거부, 상태 대기"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Java": "// 주문 상태 머신\n",
+      "C++": "// 주문 상태 머신\n",
+      "Python": "# 주문 상태 머신\n",
+      "TypeScript": "// 주문 상태 머신\n",
+      "Kotlin": "// 주문 상태 머신\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2200,
+    "title": "최초 등장 순서",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "자료구조",
+    "tag": "자료구조",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "중복 정수를 제거하고 처음 등장한 순서를 보존하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "3 1 3 2 1",
+        "output": "3 1 2"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 최초 등장 순서\n",
+      "C++": "// 최초 등장 순서\n",
+      "Java": "// 최초 등장 순서\n",
+      "Python": "# 최초 등장 순서\n",
+      "JavaScript": "// 최초 등장 순서\n",
+      "TypeScript": "// 최초 등장 순서\n",
+      "Kotlin": "// 최초 등장 순서\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2201,
+    "title": "최초 등장 순서 · 경계 검증",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "자료구조",
+    "tag": "자료구조",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "중복 정수를 제거하고 처음 등장한 순서를 보존하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "3 1 3 2 1",
+        "output": "3 1 2"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 최초 등장 순서\n",
+      "C++": "// 최초 등장 순서\n",
+      "Java": "// 최초 등장 순서\n",
+      "Python": "# 최초 등장 순서\n",
+      "JavaScript": "// 최초 등장 순서\n",
+      "TypeScript": "// 최초 등장 순서\n",
+      "Kotlin": "// 최초 등장 순서\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2210,
+    "title": "원형 큐 명령",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "자료구조",
+    "tag": "자료구조",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "고정 용량 큐의 삽입·제거를 구현하고 가득 차면 FULL, 비면 EMPTY를 출력하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "용량 1: 삽입 4, 삽입 5, 제거",
+        "output": "FULL, 4"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 원형 큐 명령\n",
+      "C++": "// 원형 큐 명령\n",
+      "Java": "// 원형 큐 명령\n",
+      "Python": "# 원형 큐 명령\n",
+      "JavaScript": "// 원형 큐 명령\n",
+      "TypeScript": "// 원형 큐 명령\n",
+      "Kotlin": "// 원형 큐 명령\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2211,
+    "title": "원형 큐 명령 · 경계 검증",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "자료구조",
+    "tag": "자료구조",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "고정 용량 큐의 삽입·제거를 구현하고 가득 차면 FULL, 비면 EMPTY를 출력하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "용량 1: 삽입 4, 삽입 5, 제거",
+        "output": "FULL, 4"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 원형 큐 명령\n",
+      "C++": "// 원형 큐 명령\n",
+      "Java": "// 원형 큐 명령\n",
+      "Python": "# 원형 큐 명령\n",
+      "JavaScript": "// 원형 큐 명령\n",
+      "TypeScript": "// 원형 큐 명령\n",
+      "Kotlin": "// 원형 큐 명령\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2220,
+    "title": "최소값 스택",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "자료구조",
+    "tag": "자료구조",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "push·pop·min을 모두 상수 시간에 처리하세요. 빈 스택은 EMPTY입니다.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "push 3, push 1, min, pop, min",
+        "output": "1, 1, 3"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 최소값 스택\n",
+      "C++": "// 최소값 스택\n",
+      "Java": "// 최소값 스택\n",
+      "Python": "# 최소값 스택\n",
+      "JavaScript": "// 최소값 스택\n",
+      "TypeScript": "// 최소값 스택\n",
+      "Kotlin": "// 최소값 스택\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2221,
+    "title": "최소값 스택 · 경계 검증",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "자료구조",
+    "tag": "자료구조",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "push·pop·min을 모두 상수 시간에 처리하세요. 빈 스택은 EMPTY입니다. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "push 3, push 1, min, pop, min",
+        "output": "1, 1, 3"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 최소값 스택\n",
+      "C++": "// 최소값 스택\n",
+      "Java": "// 최소값 스택\n",
+      "Python": "# 최소값 스택\n",
+      "JavaScript": "// 최소값 스택\n",
+      "TypeScript": "// 최소값 스택\n",
+      "Kotlin": "// 최소값 스택\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2230,
+    "title": "LRU 캐시",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "자료구조",
+    "tag": "자료구조",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "조회 및 갱신을 평균 O(1)에 처리하고 용량 초과 시 가장 오래 사용하지 않은 키를 제거하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "용량 2: put A, put B, get A, put C",
+        "output": "B 제거"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// LRU 캐시\n",
+      "C++": "// LRU 캐시\n",
+      "Java": "// LRU 캐시\n",
+      "Python": "# LRU 캐시\n",
+      "JavaScript": "// LRU 캐시\n",
+      "TypeScript": "// LRU 캐시\n",
+      "Kotlin": "// LRU 캐시\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2231,
+    "title": "LRU 캐시 · 경계 검증",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "자료구조",
+    "tag": "자료구조",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "조회 및 갱신을 평균 O(1)에 처리하고 용량 초과 시 가장 오래 사용하지 않은 키를 제거하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "용량 2: put A, put B, get A, put C",
+        "output": "B 제거"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// LRU 캐시\n",
+      "C++": "// LRU 캐시\n",
+      "Java": "// LRU 캐시\n",
+      "Python": "# LRU 캐시\n",
+      "JavaScript": "// LRU 캐시\n",
+      "TypeScript": "// LRU 캐시\n",
+      "Kotlin": "// LRU 캐시\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2300,
+    "title": "구간 합 질의",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "알고리즘",
+    "tag": "알고리즘",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "누적 합으로 1 기반 닫힌 구간의 합을 답하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "배열 1 2 3 4, 질의 2 4",
+        "output": "9"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 구간 합 질의\n",
+      "C++": "// 구간 합 질의\n",
+      "Java": "// 구간 합 질의\n",
+      "Python": "# 구간 합 질의\n",
+      "JavaScript": "// 구간 합 질의\n",
+      "TypeScript": "// 구간 합 질의\n",
+      "Kotlin": "// 구간 합 질의\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2301,
+    "title": "구간 합 질의 · 경계 검증",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "알고리즘",
+    "tag": "알고리즘",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "누적 합으로 1 기반 닫힌 구간의 합을 답하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "배열 1 2 3 4, 질의 2 4",
+        "output": "9"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 구간 합 질의\n",
+      "C++": "// 구간 합 질의\n",
+      "Java": "// 구간 합 질의\n",
+      "Python": "# 구간 합 질의\n",
+      "JavaScript": "// 구간 합 질의\n",
+      "TypeScript": "// 구간 합 질의\n",
+      "Kotlin": "// 구간 합 질의\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2310,
+    "title": "회의실 최대 배정",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "알고리즘",
+    "tag": "알고리즘",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "끝나는 시각과 다음 시작 시각이 같으면 호환되는 회의를 최대로 선택하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "(1,3),(2,4),(3,5)",
+        "output": "2"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 회의실 최대 배정\n",
+      "C++": "// 회의실 최대 배정\n",
+      "Java": "// 회의실 최대 배정\n",
+      "Python": "# 회의실 최대 배정\n",
+      "JavaScript": "// 회의실 최대 배정\n",
+      "TypeScript": "// 회의실 최대 배정\n",
+      "Kotlin": "// 회의실 최대 배정\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2311,
+    "title": "회의실 최대 배정 · 경계 검증",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "알고리즘",
+    "tag": "알고리즘",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "끝나는 시각과 다음 시작 시각이 같으면 호환되는 회의를 최대로 선택하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "(1,3),(2,4),(3,5)",
+        "output": "2"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 회의실 최대 배정\n",
+      "C++": "// 회의실 최대 배정\n",
+      "Java": "// 회의실 최대 배정\n",
+      "Python": "# 회의실 최대 배정\n",
+      "JavaScript": "// 회의실 최대 배정\n",
+      "TypeScript": "// 회의실 최대 배정\n",
+      "Kotlin": "// 회의실 최대 배정\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2320,
+    "title": "최소 동전 개수",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "알고리즘",
+    "tag": "알고리즘",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "각 동전을 무제한 사용해 목표 금액을 만드는 최소 개수를 구하세요. 불가능하면 -1입니다.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "동전 2,5 목표 11",
+        "output": "4"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 최소 동전 개수\n",
+      "C++": "// 최소 동전 개수\n",
+      "Java": "// 최소 동전 개수\n",
+      "Python": "# 최소 동전 개수\n",
+      "JavaScript": "// 최소 동전 개수\n",
+      "TypeScript": "// 최소 동전 개수\n",
+      "Kotlin": "// 최소 동전 개수\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2321,
+    "title": "최소 동전 개수 · 경계 검증",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "알고리즘",
+    "tag": "알고리즘",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "각 동전을 무제한 사용해 목표 금액을 만드는 최소 개수를 구하세요. 불가능하면 -1입니다. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "동전 2,5 목표 11",
+        "output": "4"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 최소 동전 개수\n",
+      "C++": "// 최소 동전 개수\n",
+      "Java": "// 최소 동전 개수\n",
+      "Python": "# 최소 동전 개수\n",
+      "JavaScript": "// 최소 동전 개수\n",
+      "TypeScript": "// 최소 동전 개수\n",
+      "Kotlin": "// 최소 동전 개수\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2330,
+    "title": "선수 과목 이수",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "알고리즘",
+    "tag": "알고리즘",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "방향 그래프를 위상 정렬하고 여러 선택지가 있으면 번호가 작은 과목을 먼저 선택하세요. 순환이면 CYCLE입니다.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "1→3, 2→3",
+        "output": "1 2 3"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 선수 과목 이수\n",
+      "C++": "// 선수 과목 이수\n",
+      "Java": "// 선수 과목 이수\n",
+      "Python": "# 선수 과목 이수\n",
+      "JavaScript": "// 선수 과목 이수\n",
+      "TypeScript": "// 선수 과목 이수\n",
+      "Kotlin": "// 선수 과목 이수\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2331,
+    "title": "선수 과목 이수 · 경계 검증",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "알고리즘",
+    "tag": "알고리즘",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "방향 그래프를 위상 정렬하고 여러 선택지가 있으면 번호가 작은 과목을 먼저 선택하세요. 순환이면 CYCLE입니다. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "1→3, 2→3",
+        "output": "1 2 3"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 선수 과목 이수\n",
+      "C++": "// 선수 과목 이수\n",
+      "Java": "// 선수 과목 이수\n",
+      "Python": "# 선수 과목 이수\n",
+      "JavaScript": "// 선수 과목 이수\n",
+      "TypeScript": "// 선수 과목 이수\n",
+      "Kotlin": "// 선수 과목 이수\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2400,
+    "title": "재고 부족 조회",
+    "difficulty": "입문",
+    "type": "데이터베이스",
+    "subject": "데이터베이스",
+    "tag": "데이터베이스",
+    "rate": 0,
+    "languages": [
+      "SQL"
+    ],
+    "solved": false,
+    "statement": "products(id,name,stock)에서 stock<5인 상품을 stock,id 오름차순으로 조회하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "(1,A,2),(2,B,8)",
+        "output": "A 2"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "SQL": "-- 재고 부족 조회\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2401,
+    "title": "재고 부족 조회 · 경계 검증",
+    "difficulty": "입문",
+    "type": "데이터베이스",
+    "subject": "데이터베이스",
+    "tag": "데이터베이스",
+    "rate": 0,
+    "languages": [
+      "SQL"
+    ],
+    "solved": false,
+    "statement": "products(id,name,stock)에서 stock<5인 상품을 stock,id 오름차순으로 조회하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "(1,A,2),(2,B,8)",
+        "output": "A 2"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "SQL": "-- 재고 부족 조회\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2410,
+    "title": "미수강 학생 찾기",
+    "difficulty": "초급",
+    "type": "데이터베이스",
+    "subject": "데이터베이스",
+    "tag": "데이터베이스",
+    "rate": 0,
+    "languages": [
+      "SQL"
+    ],
+    "solved": false,
+    "statement": "students와 enrollments를 LEFT JOIN해 수강 이력이 없는 학생을 id순으로 조회하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "학생 1,2 중 1만 수강",
+        "output": "학생 2"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "SQL": "-- 미수강 학생 찾기\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2411,
+    "title": "미수강 학생 찾기 · 경계 검증",
+    "difficulty": "초급",
+    "type": "데이터베이스",
+    "subject": "데이터베이스",
+    "tag": "데이터베이스",
+    "rate": 0,
+    "languages": [
+      "SQL"
+    ],
+    "solved": false,
+    "statement": "students와 enrollments를 LEFT JOIN해 수강 이력이 없는 학생을 id순으로 조회하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "학생 1,2 중 1만 수강",
+        "output": "학생 2"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "SQL": "-- 미수강 학생 찾기\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2420,
+    "title": "월별 매출 집계",
+    "difficulty": "중급",
+    "type": "데이터베이스",
+    "subject": "데이터베이스",
+    "tag": "데이터베이스",
+    "rate": 0,
+    "languages": [
+      "SQL"
+    ],
+    "solved": false,
+    "statement": "orders(id,paid_at,amount,status)에서 PAID 주문만 월별 합산하고 월순으로 조회하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "1월 PAID 100, CANCELLED 20",
+        "output": "1월 100"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "SQL": "-- 월별 매출 집계\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2421,
+    "title": "월별 매출 집계 · 경계 검증",
+    "difficulty": "중급",
+    "type": "데이터베이스",
+    "subject": "데이터베이스",
+    "tag": "데이터베이스",
+    "rate": 0,
+    "languages": [
+      "SQL"
+    ],
+    "solved": false,
+    "statement": "orders(id,paid_at,amount,status)에서 PAID 주문만 월별 합산하고 월순으로 조회하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "1월 PAID 100, CANCELLED 20",
+        "output": "1월 100"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "SQL": "-- 월별 매출 집계\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2430,
+    "title": "동시 송금 트랜잭션",
+    "difficulty": "고급",
+    "type": "데이터베이스",
+    "subject": "데이터베이스",
+    "tag": "데이터베이스",
+    "rate": 0,
+    "languages": [
+      "SQL"
+    ],
+    "solved": false,
+    "statement": "accounts의 두 행을 ID순으로 잠근 뒤 잔액 검증·차감·입금을 원자적으로 처리하세요. 실패 시 롤백하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "잔액 100에서 120 송금",
+        "output": "두 계좌 모두 변경 없음"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "SQL": "-- 동시 송금 트랜잭션\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2431,
+    "title": "동시 송금 트랜잭션 · 경계 검증",
+    "difficulty": "고급",
+    "type": "데이터베이스",
+    "subject": "데이터베이스",
+    "tag": "데이터베이스",
+    "rate": 0,
+    "languages": [
+      "SQL"
+    ],
+    "solved": false,
+    "statement": "accounts의 두 행을 ID순으로 잠근 뒤 잔액 검증·차감·입금을 원자적으로 처리하세요. 실패 시 롤백하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "잔액 100에서 120 송금",
+        "output": "두 계좌 모두 변경 없음"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "SQL": "-- 동시 송금 트랜잭션\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2500,
+    "title": "접근 가능한 가입 폼",
+    "difficulty": "입문",
+    "type": "웹 개발",
+    "subject": "웹 프로그래밍",
+    "tag": "웹 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "solved": false,
+    "statement": "이름과 이메일 입력에 label을 연결하고 필수값 누락을 텍스트로 안내하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "빈 제출",
+        "output": "필수값 안내, 첫 오류에 초점"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "HTML/CSS": "<!-- 접근 가능한 가입 폼 -->\n",
+      "JavaScript": "// 접근 가능한 가입 폼\n",
+      "TypeScript": "// 접근 가능한 가입 폼\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2501,
+    "title": "접근 가능한 가입 폼 · 경계 검증",
+    "difficulty": "입문",
+    "type": "웹 개발",
+    "subject": "웹 프로그래밍",
+    "tag": "웹 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "solved": false,
+    "statement": "이름과 이메일 입력에 label을 연결하고 필수값 누락을 텍스트로 안내하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "빈 제출",
+        "output": "필수값 안내, 첫 오류에 초점"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "HTML/CSS": "<!-- 접근 가능한 가입 폼 -->\n",
+      "JavaScript": "// 접근 가능한 가입 폼\n",
+      "TypeScript": "// 접근 가능한 가입 폼\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2510,
+    "title": "정렬 가능한 상품 목록",
+    "difficulty": "초급",
+    "type": "웹 개발",
+    "subject": "웹 프로그래밍",
+    "tag": "웹 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "solved": false,
+    "statement": "가격 오름차순 정렬과 이름 검색을 구현하고 원본 배열은 보존하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "B 200, A 100",
+        "output": "A, B"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "HTML/CSS": "<!-- 정렬 가능한 상품 목록 -->\n",
+      "JavaScript": "// 정렬 가능한 상품 목록\n",
+      "TypeScript": "// 정렬 가능한 상품 목록\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2511,
+    "title": "정렬 가능한 상품 목록 · 경계 검증",
+    "difficulty": "초급",
+    "type": "웹 개발",
+    "subject": "웹 프로그래밍",
+    "tag": "웹 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "solved": false,
+    "statement": "가격 오름차순 정렬과 이름 검색을 구현하고 원본 배열은 보존하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "B 200, A 100",
+        "output": "A, B"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "HTML/CSS": "<!-- 정렬 가능한 상품 목록 -->\n",
+      "JavaScript": "// 정렬 가능한 상품 목록\n",
+      "TypeScript": "// 정렬 가능한 상품 목록\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2520,
+    "title": "취소 가능한 검색",
+    "difficulty": "중급",
+    "type": "웹 개발",
+    "subject": "웹 프로그래밍",
+    "tag": "웹 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "solved": false,
+    "statement": "검색 변경 시 이전 요청을 취소하고 로딩·빈 결과·오류·재시도를 구현하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "A 요청 후 B 요청이 먼저 완료",
+        "output": "B 결과 유지"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "HTML/CSS": "<!-- 취소 가능한 검색 -->\n",
+      "JavaScript": "// 취소 가능한 검색\n",
+      "TypeScript": "// 취소 가능한 검색\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2521,
+    "title": "취소 가능한 검색 · 경계 검증",
+    "difficulty": "중급",
+    "type": "웹 개발",
+    "subject": "웹 프로그래밍",
+    "tag": "웹 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "solved": false,
+    "statement": "검색 변경 시 이전 요청을 취소하고 로딩·빈 결과·오류·재시도를 구현하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "A 요청 후 B 요청이 먼저 완료",
+        "output": "B 결과 유지"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "HTML/CSS": "<!-- 취소 가능한 검색 -->\n",
+      "JavaScript": "// 취소 가능한 검색\n",
+      "TypeScript": "// 취소 가능한 검색\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2530,
+    "title": "무한 스크롤 중복 방지",
+    "difficulty": "고급",
+    "type": "웹 개발",
+    "subject": "웹 프로그래밍",
+    "tag": "웹 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "solved": false,
+    "statement": "커서 페이지네이션으로 목록을 추가하고 중복 ID 및 동시 요청을 방지하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "페이지 [1,2], [2,3]",
+        "output": "1,2,3"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "HTML/CSS": "<!-- 무한 스크롤 중복 방지 -->\n",
+      "JavaScript": "// 무한 스크롤 중복 방지\n",
+      "TypeScript": "// 무한 스크롤 중복 방지\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2531,
+    "title": "무한 스크롤 중복 방지 · 경계 검증",
+    "difficulty": "고급",
+    "type": "웹 개발",
+    "subject": "웹 프로그래밍",
+    "tag": "웹 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "solved": false,
+    "statement": "커서 페이지네이션으로 목록을 추가하고 중복 ID 및 동시 요청을 방지하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "페이지 [1,2], [2,3]",
+        "output": "1,2,3"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "HTML/CSS": "<!-- 무한 스크롤 중복 방지 -->\n",
+      "JavaScript": "// 무한 스크롤 중복 방지\n",
+      "TypeScript": "// 무한 스크롤 중복 방지\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2600,
+    "title": "안전한 게시글 출력",
+    "difficulty": "입문",
+    "type": "웹 개발",
+    "subject": "JSP 웹 개발",
+    "tag": "JSP 웹 개발",
+    "rate": 0,
+    "languages": [
+      "JSP",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "Servlet이 전달한 제목을 JSP에서 이스케이프해 출력하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "<script> 입력",
+        "output": "문자로 표시, 실행 없음"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "JSP": "<%-- 안전한 게시글 출력 --%>\n",
+      "Java": "// 안전한 게시글 출력\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2601,
+    "title": "안전한 게시글 출력 · 경계 검증",
+    "difficulty": "입문",
+    "type": "웹 개발",
+    "subject": "JSP 웹 개발",
+    "tag": "JSP 웹 개발",
+    "rate": 0,
+    "languages": [
+      "JSP",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "Servlet이 전달한 제목을 JSP에서 이스케이프해 출력하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "<script> 입력",
+        "output": "문자로 표시, 실행 없음"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "JSP": "<%-- 안전한 게시글 출력 --%>\n",
+      "Java": "// 안전한 게시글 출력\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2610,
+    "title": "게시글 페이지 조회",
+    "difficulty": "초급",
+    "type": "웹 개발",
+    "subject": "JSP 웹 개발",
+    "tag": "JSP 웹 개발",
+    "rate": 0,
+    "languages": [
+      "JSP",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "양의 페이지 번호를 검증하고 페이지당 10개를 최신 ID순으로 조회하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "page=0",
+        "output": "최대 10개"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "JSP": "<%-- 게시글 페이지 조회 --%>\n",
+      "Java": "// 게시글 페이지 조회\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2611,
+    "title": "게시글 페이지 조회 · 경계 검증",
+    "difficulty": "초급",
+    "type": "웹 개발",
+    "subject": "JSP 웹 개발",
+    "tag": "JSP 웹 개발",
+    "rate": 0,
+    "languages": [
+      "JSP",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "양의 페이지 번호를 검증하고 페이지당 10개를 최신 ID순으로 조회하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "page=0",
+        "output": "최대 10개"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "JSP": "<%-- 게시글 페이지 조회 --%>\n",
+      "Java": "// 게시글 페이지 조회\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2620,
+    "title": "소유자 게시글 수정",
+    "difficulty": "중급",
+    "type": "웹 개발",
+    "subject": "JSP 웹 개발",
+    "tag": "JSP 웹 개발",
+    "rate": 0,
+    "languages": [
+      "JSP",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "서버에서 로그인·소유권·CSRF를 검증하고 PreparedStatement로 수정하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "다른 사용자의 수정 요청",
+        "output": "403, 내용 유지"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "JSP": "<%-- 소유자 게시글 수정 --%>\n",
+      "Java": "// 소유자 게시글 수정\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2621,
+    "title": "소유자 게시글 수정 · 경계 검증",
+    "difficulty": "중급",
+    "type": "웹 개발",
+    "subject": "JSP 웹 개발",
+    "tag": "JSP 웹 개발",
+    "rate": 0,
+    "languages": [
+      "JSP",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "서버에서 로그인·소유권·CSRF를 검증하고 PreparedStatement로 수정하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "다른 사용자의 수정 요청",
+        "output": "403, 내용 유지"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "JSP": "<%-- 소유자 게시글 수정 --%>\n",
+      "Java": "// 소유자 게시글 수정\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2630,
+    "title": "낙관적 잠금 수정",
+    "difficulty": "고급",
+    "type": "웹 개발",
+    "subject": "JSP 웹 개발",
+    "tag": "JSP 웹 개발",
+    "rate": 0,
+    "languages": [
+      "JSP",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "version 조건으로 갱신하고 충돌 시 409를 반환해 재조회 경로를 제공하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "version 2를 두 번 수정",
+        "output": "첫 성공, 두 번째 409"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "JSP": "<%-- 낙관적 잠금 수정 --%>\n",
+      "Java": "// 낙관적 잠금 수정\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2631,
+    "title": "낙관적 잠금 수정 · 경계 검증",
+    "difficulty": "고급",
+    "type": "웹 개발",
+    "subject": "JSP 웹 개발",
+    "tag": "JSP 웹 개발",
+    "rate": 0,
+    "languages": [
+      "JSP",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "version 조건으로 갱신하고 충돌 시 409를 반환해 재조회 경로를 제공하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "version 2를 두 번 수정",
+        "output": "첫 성공, 두 번째 409"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "JSP": "<%-- 낙관적 잠금 수정 --%>\n",
+      "Java": "// 낙관적 잠금 수정\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2700,
+    "title": "HTTP 상태 분류",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "네트워크 프로그래밍",
+    "tag": "네트워크 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "100~599 상태 코드를 백의 자리 기준 정보·성공·리다이렉트·클라이언트 오류·서버 오류로 분류하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "200,404,503",
+        "output": "성공, 클라이언트 오류, 서버 오류"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// HTTP 상태 분류\n",
+      "C++": "// HTTP 상태 분류\n",
+      "Java": "// HTTP 상태 분류\n",
+      "Python": "# HTTP 상태 분류\n",
+      "JavaScript": "// HTTP 상태 분류\n",
+      "TypeScript": "// HTTP 상태 분류\n",
+      "Kotlin": "// HTTP 상태 분류\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2701,
+    "title": "HTTP 상태 분류 · 경계 검증",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "네트워크 프로그래밍",
+    "tag": "네트워크 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "100~599 상태 코드를 백의 자리 기준 정보·성공·리다이렉트·클라이언트 오류·서버 오류로 분류하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "200,404,503",
+        "output": "성공, 클라이언트 오류, 서버 오류"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// HTTP 상태 분류\n",
+      "C++": "// HTTP 상태 분류\n",
+      "Java": "// HTTP 상태 분류\n",
+      "Python": "# HTTP 상태 분류\n",
+      "JavaScript": "// HTTP 상태 분류\n",
+      "TypeScript": "// HTTP 상태 분류\n",
+      "Kotlin": "// HTTP 상태 분류\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2710,
+    "title": "분할 메시지 복원",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "네트워크 프로그래밍",
+    "tag": "네트워크 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "줄바꿈 구분 스트림을 조각별로 받아 완성된 메시지만 출력하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "조각 he, llo\\nwor, ld\\n",
+        "output": "hello, world"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 분할 메시지 복원\n",
+      "C++": "// 분할 메시지 복원\n",
+      "Java": "// 분할 메시지 복원\n",
+      "Python": "# 분할 메시지 복원\n",
+      "JavaScript": "// 분할 메시지 복원\n",
+      "TypeScript": "// 분할 메시지 복원\n",
+      "Kotlin": "// 분할 메시지 복원\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2711,
+    "title": "분할 메시지 복원 · 경계 검증",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "네트워크 프로그래밍",
+    "tag": "네트워크 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "줄바꿈 구분 스트림을 조각별로 받아 완성된 메시지만 출력하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "조각 he, llo\\nwor, ld\\n",
+        "output": "hello, world"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 분할 메시지 복원\n",
+      "C++": "// 분할 메시지 복원\n",
+      "Java": "// 분할 메시지 복원\n",
+      "Python": "# 분할 메시지 복원\n",
+      "JavaScript": "// 분할 메시지 복원\n",
+      "TypeScript": "// 분할 메시지 복원\n",
+      "Kotlin": "// 분할 메시지 복원\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2720,
+    "title": "길이 헤더 프로토콜",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "네트워크 프로그래밍",
+    "tag": "네트워크 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "4바이트 빅엔디언 길이 헤더와 본문을 누적 처리하고 1MB 초과 길이는 거부하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "헤더와 본문 분할 도착",
+        "output": "본문 완성 후 1회 전달"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 길이 헤더 프로토콜\n",
+      "C++": "// 길이 헤더 프로토콜\n",
+      "Java": "// 길이 헤더 프로토콜\n",
+      "Python": "# 길이 헤더 프로토콜\n",
+      "JavaScript": "// 길이 헤더 프로토콜\n",
+      "TypeScript": "// 길이 헤더 프로토콜\n",
+      "Kotlin": "// 길이 헤더 프로토콜\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2721,
+    "title": "길이 헤더 프로토콜 · 경계 검증",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "네트워크 프로그래밍",
+    "tag": "네트워크 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "4바이트 빅엔디언 길이 헤더와 본문을 누적 처리하고 1MB 초과 길이는 거부하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "헤더와 본문 분할 도착",
+        "output": "본문 완성 후 1회 전달"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 길이 헤더 프로토콜\n",
+      "C++": "// 길이 헤더 프로토콜\n",
+      "Java": "// 길이 헤더 프로토콜\n",
+      "Python": "# 길이 헤더 프로토콜\n",
+      "JavaScript": "// 길이 헤더 프로토콜\n",
+      "TypeScript": "// 길이 헤더 프로토콜\n",
+      "Kotlin": "// 길이 헤더 프로토콜\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2730,
+    "title": "재시도와 멱등성",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "네트워크 프로그래밍",
+    "tag": "네트워크 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "타임아웃 재시도에 요청 ID를 유지하고 서버는 동일 ID의 처리 결과를 재사용하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "같은 ID로 결제 3회 요청",
+        "output": "실제 처리 1회"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 재시도와 멱등성\n",
+      "C++": "// 재시도와 멱등성\n",
+      "Java": "// 재시도와 멱등성\n",
+      "Python": "# 재시도와 멱등성\n",
+      "JavaScript": "// 재시도와 멱등성\n",
+      "TypeScript": "// 재시도와 멱등성\n",
+      "Kotlin": "// 재시도와 멱등성\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2731,
+    "title": "재시도와 멱등성 · 경계 검증",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "네트워크 프로그래밍",
+    "tag": "네트워크 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin"
+    ],
+    "solved": false,
+    "statement": "타임아웃 재시도에 요청 ID를 유지하고 서버는 동일 ID의 처리 결과를 재사용하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "같은 ID로 결제 3회 요청",
+        "output": "실제 처리 1회"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "C": "// 재시도와 멱등성\n",
+      "C++": "// 재시도와 멱등성\n",
+      "Java": "// 재시도와 멱등성\n",
+      "Python": "# 재시도와 멱등성\n",
+      "JavaScript": "// 재시도와 멱등성\n",
+      "TypeScript": "// 재시도와 멱등성\n",
+      "Kotlin": "// 재시도와 멱등성\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2800,
+    "title": "회전해도 유지되는 카운터",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "안드로이드 프로그래밍",
+    "tag": "안드로이드 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Kotlin",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "ViewModel에 카운터 상태를 두고 증가 버튼을 구현하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "3회 증가 후 회전",
+        "output": "3 유지"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Kotlin": "// 회전해도 유지되는 카운터\n",
+      "Java": "// 회전해도 유지되는 카운터\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2801,
+    "title": "회전해도 유지되는 카운터 · 경계 검증",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "안드로이드 프로그래밍",
+    "tag": "안드로이드 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Kotlin",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "ViewModel에 카운터 상태를 두고 증가 버튼을 구현하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "3회 증가 후 회전",
+        "output": "3 유지"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Kotlin": "// 회전해도 유지되는 카운터\n",
+      "Java": "// 회전해도 유지되는 카운터\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2810,
+    "title": "할 일 목록 필터",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "안드로이드 프로그래밍",
+    "tag": "안드로이드 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Kotlin",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "안정적인 ID를 가진 항목을 추가·완료·필터링하고 빈 상태를 표시하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "A 완료, B 미완료",
+        "output": "미완료 필터에 B만 표시"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Kotlin": "// 할 일 목록 필터\n",
+      "Java": "// 할 일 목록 필터\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2811,
+    "title": "할 일 목록 필터 · 경계 검증",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "안드로이드 프로그래밍",
+    "tag": "안드로이드 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Kotlin",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "안정적인 ID를 가진 항목을 추가·완료·필터링하고 빈 상태를 표시하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "A 완료, B 미완료",
+        "output": "미완료 필터에 B만 표시"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Kotlin": "// 할 일 목록 필터\n",
+      "Java": "// 할 일 목록 필터\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2820,
+    "title": "오프라인 우선 메모",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "안드로이드 프로그래밍",
+    "tag": "안드로이드 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Kotlin",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "Room에 먼저 저장하고 Flow로 화면을 갱신하며 실패 상태를 표시하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "네트워크 끊김",
+        "output": "로컬 메모 저장·재조회 성공"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Kotlin": "// 오프라인 우선 메모\n",
+      "Java": "// 오프라인 우선 메모\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2821,
+    "title": "오프라인 우선 메모 · 경계 검증",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "안드로이드 프로그래밍",
+    "tag": "안드로이드 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Kotlin",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "Room에 먼저 저장하고 Flow로 화면을 갱신하며 실패 상태를 표시하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "네트워크 끊김",
+        "output": "로컬 메모 저장·재조회 성공"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Kotlin": "// 오프라인 우선 메모\n",
+      "Java": "// 오프라인 우선 메모\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2830,
+    "title": "중복 없는 동기화 작업",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "안드로이드 프로그래밍",
+    "tag": "안드로이드 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Kotlin",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "WorkManager로 재시도 가능한 동기화를 구성하고 안정적인 작업 ID로 중복 전송을 방지하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "오프라인 저장 후 재연결",
+        "output": "서버 항목 1개"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Kotlin": "// 중복 없는 동기화 작업\n",
+      "Java": "// 중복 없는 동기화 작업\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2831,
+    "title": "중복 없는 동기화 작업 · 경계 검증",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "안드로이드 프로그래밍",
+    "tag": "안드로이드 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Kotlin",
+      "Java"
+    ],
+    "solved": false,
+    "statement": "WorkManager로 재시도 가능한 동기화를 구성하고 안정적인 작업 ID로 중복 전송을 방지하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "오프라인 저장 후 재연결",
+        "output": "서버 항목 1개"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Kotlin": "// 중복 없는 동기화 작업\n",
+      "Java": "// 중복 없는 동기화 작업\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2900,
+    "title": "결측값 현황",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "파이썬 데이터 분석",
+    "tag": "파이썬 데이터 분석",
+    "rate": 0,
+    "languages": [
+      "Python"
+    ],
+    "solved": false,
+    "statement": "CSV의 열별 빈 값 개수를 세고 입력 열 순서대로 출력하세요. 빈 문자열만 결측으로 취급합니다.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "a,b / 1, / ,2",
+        "output": "a 1, b 1"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Python": "# 결측값 현황\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2901,
+    "title": "결측값 현황 · 경계 검증",
+    "difficulty": "입문",
+    "type": "알고리즘",
+    "subject": "파이썬 데이터 분석",
+    "tag": "파이썬 데이터 분석",
+    "rate": 0,
+    "languages": [
+      "Python"
+    ],
+    "solved": false,
+    "statement": "CSV의 열별 빈 값 개수를 세고 입력 열 순서대로 출력하세요. 빈 문자열만 결측으로 취급합니다. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "a,b / 1, / ,2",
+        "output": "a 1, b 1"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Python": "# 결측값 현황\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2910,
+    "title": "그룹별 성적 통계",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "파이썬 데이터 분석",
+    "tag": "파이썬 데이터 분석",
+    "rate": 0,
+    "languages": [
+      "Python"
+    ],
+    "solved": false,
+    "statement": "과목별 인원·평균·중앙값을 구하고 과목 이름순으로 출력하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "수학 60,80,100",
+        "output": "인원 3, 평균 80, 중앙값 80"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Python": "# 그룹별 성적 통계\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2911,
+    "title": "그룹별 성적 통계 · 경계 검증",
+    "difficulty": "초급",
+    "type": "알고리즘",
+    "subject": "파이썬 데이터 분석",
+    "tag": "파이썬 데이터 분석",
+    "rate": 0,
+    "languages": [
+      "Python"
+    ],
+    "solved": false,
+    "statement": "과목별 인원·평균·중앙값을 구하고 과목 이름순으로 출력하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "수학 60,80,100",
+        "output": "인원 3, 평균 80, 중앙값 80"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Python": "# 그룹별 성적 통계\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2920,
+    "title": "시간대별 로그 집계",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "파이썬 데이터 분석",
+    "tag": "파이썬 데이터 분석",
+    "rate": 0,
+    "languages": [
+      "Python"
+    ],
+    "solved": false,
+    "statement": "UTC 시각을 Asia/Seoul로 변환해 날짜·시간별 요청 수를 집계하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "2026-01-01T15:00Z",
+        "output": "2026-01-02 00시"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Python": "# 시간대별 로그 집계\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2921,
+    "title": "시간대별 로그 집계 · 경계 검증",
+    "difficulty": "중급",
+    "type": "알고리즘",
+    "subject": "파이썬 데이터 분석",
+    "tag": "파이썬 데이터 분석",
+    "rate": 0,
+    "languages": [
+      "Python"
+    ],
+    "solved": false,
+    "statement": "UTC 시각을 Asia/Seoul로 변환해 날짜·시간별 요청 수를 집계하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "2026-01-01T15:00Z",
+        "output": "2026-01-02 00시"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Python": "# 시간대별 로그 집계\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2930,
+    "title": "데이터 누수 없는 평가",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "파이썬 데이터 분석",
+    "tag": "파이썬 데이터 분석",
+    "rate": 0,
+    "languages": [
+      "Python"
+    ],
+    "solved": false,
+    "statement": "시간순으로 학습·검증 데이터를 나누고 결측 대체·표준화는 학습 데이터에만 fit하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "검증에 극단값 추가",
+        "output": "학습 평균과 표준편차 불변"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Python": "# 데이터 누수 없는 평가\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 2931,
+    "title": "데이터 누수 없는 평가 · 경계 검증",
+    "difficulty": "고급",
+    "type": "알고리즘",
+    "subject": "파이썬 데이터 분석",
+    "tag": "파이썬 데이터 분석",
+    "rate": 0,
+    "languages": [
+      "Python"
+    ],
+    "solved": false,
+    "statement": "시간순으로 학습·검증 데이터를 나누고 결측 대체·표준화는 학습 데이터에만 fit하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "검증에 극단값 추가",
+        "output": "학습 평균과 표준편차 불변"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Python": "# 데이터 누수 없는 평가\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 3000,
+    "title": "조도 임계값 표시",
+    "difficulty": "입문",
+    "type": "임베디드",
+    "subject": "센서활용 프로그래밍",
+    "tag": "센서활용 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Arduino",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "A0 값이 300 미만이면 LED를 켜고 그 외에는 끄세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "299",
+        "output": "OFF"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Arduino": "// 조도 임계값 표시\n",
+      "C": "// 조도 임계값 표시\n",
+      "C++": "// 조도 임계값 표시\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 3001,
+    "title": "조도 임계값 표시 · 경계 검증",
+    "difficulty": "입문",
+    "type": "임베디드",
+    "subject": "센서활용 프로그래밍",
+    "tag": "센서활용 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Arduino",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "A0 값이 300 미만이면 LED를 켜고 그 외에는 끄세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "299",
+        "output": "OFF"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Arduino": "// 조도 임계값 표시\n",
+      "C": "// 조도 임계값 표시\n",
+      "C++": "// 조도 임계값 표시\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 3010,
+    "title": "이동 평균 필터",
+    "difficulty": "초급",
+    "type": "임베디드",
+    "subject": "센서활용 프로그래밍",
+    "tag": "센서활용 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Arduino",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "최근 최대 5개 측정의 평균을 계산하세요. 시작 시 실제 수집한 개수로 나눕니다.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "10,20,30",
+        "output": "평균 10,15,20"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Arduino": "// 이동 평균 필터\n",
+      "C": "// 이동 평균 필터\n",
+      "C++": "// 이동 평균 필터\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 3011,
+    "title": "이동 평균 필터 · 경계 검증",
+    "difficulty": "초급",
+    "type": "임베디드",
+    "subject": "센서활용 프로그래밍",
+    "tag": "센서활용 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Arduino",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "최근 최대 5개 측정의 평균을 계산하세요. 시작 시 실제 수집한 개수로 나눕니다. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "10,20,30",
+        "output": "평균 10,15,20"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Arduino": "// 이동 평균 필터\n",
+      "C": "// 이동 평균 필터\n",
+      "C++": "// 이동 평균 필터\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 3020,
+    "title": "히스테리시스 온도 제어",
+    "difficulty": "중급",
+    "type": "임베디드",
+    "subject": "센서활용 프로그래밍",
+    "tag": "센서활용 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Arduino",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "30도 이상에서 켜고 27도 이하에서 끄며 중간에서는 이전 상태를 유지하세요. 초기 상태는 OFF입니다.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "29,31,28,27",
+        "output": "OFF,ON,ON,OFF"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Arduino": "// 히스테리시스 온도 제어\n",
+      "C": "// 히스테리시스 온도 제어\n",
+      "C++": "// 히스테리시스 온도 제어\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 3021,
+    "title": "히스테리시스 온도 제어 · 경계 검증",
+    "difficulty": "중급",
+    "type": "임베디드",
+    "subject": "센서활용 프로그래밍",
+    "tag": "센서활용 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Arduino",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "30도 이상에서 켜고 27도 이하에서 끄며 중간에서는 이전 상태를 유지하세요. 초기 상태는 OFF입니다. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "29,31,28,27",
+        "output": "OFF,ON,ON,OFF"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Arduino": "// 히스테리시스 온도 제어\n",
+      "C": "// 히스테리시스 온도 제어\n",
+      "C++": "// 히스테리시스 온도 제어\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 3030,
+    "title": "비차단 센서 스케줄러",
+    "difficulty": "고급",
+    "type": "임베디드",
+    "subject": "센서활용 프로그래밍",
+    "tag": "센서활용 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Arduino",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "millis 차이로 측정 100ms·표시 500ms 주기를 관리하고 unsigned 오버플로를 처리하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "표시 대기 중에도 100ms 측정 유지",
+        "output": "표시 대기 중에도 100ms 측정 유지"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Arduino": "// 비차단 센서 스케줄러\n",
+      "C": "// 비차단 센서 스케줄러\n",
+      "C++": "// 비차단 센서 스케줄러\n"
+    },
+    "execution": "MANUAL"
+  },
+  {
+    "id": 3031,
+    "title": "비차단 센서 스케줄러 · 경계 검증",
+    "difficulty": "고급",
+    "type": "임베디드",
+    "subject": "센서활용 프로그래밍",
+    "tag": "센서활용 프로그래밍",
+    "rate": 0,
+    "languages": [
+      "Arduino",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "millis 차이로 측정 100ms·표시 500ms 주기를 관리하고 unsigned 오버플로를 처리하세요. 경계 조건과 실패 상황을 포함한 검증 시나리오를 작성하고 구현을 보완하세요.",
+    "inputFormat": "예시의 데이터를 직접 구성하고 요구사항의 이벤트 또는 연산을 순서대로 적용합니다.",
+    "outputFormat": "예시 결과와 비교하고 각 요구사항의 통과 여부를 기록합니다.",
+    "constraints": [
+      "과목 실습 · 수동 검증",
+      "정상 사례, 빈 데이터, 경계값, 잘못된 입력을 각각 확인하세요."
+    ],
+    "examples": [
+      {
+        "input": "표시 대기 중에도 100ms 측정 유지",
+        "output": "표시 대기 중에도 100ms 측정 유지"
+      }
+    ],
+    "contract": "과목별 실행 환경에서 구현한 후 결과를 수동 비교하세요. 자동 채점 점수로 집계되지 않습니다.",
+    "starters": {
+      "Arduino": "// 비차단 센서 스케줄러\n",
+      "C": "// 비차단 센서 스케줄러\n",
+      "C++": "// 비차단 센서 스케줄러\n"
+    },
+    "execution": "MANUAL"
   }
 ]

@@ -151,9 +151,9 @@ export default function Subjects(_props: { role: Role }) {
           </Link>
           <Link
             className="button secondary"
-            to={`/problems?language=${encodeURIComponent(language)}`}
+            to={`/problems?subject=${encodeURIComponent(subject)}&language=${encodeURIComponent(language)}`}
           >
-            {language} 연습 문제 탐색 →
+            {subject} 등급별 연습 문제 →
           </Link>
         </div>
         <h3>언어 연습 문제</h3>
