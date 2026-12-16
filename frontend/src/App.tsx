@@ -21,6 +21,8 @@ import {
   NotebookPen,
   PanelLeftClose,
   Settings,
+  Server,
+  PanelsTopLeft,
   ShieldCheck,
   Sun,
   Timer,
@@ -50,6 +52,8 @@ const groups: { label: string; items: [string, string, LucideIcon][] }[] = [
       ["/problems", "코딩테스트", Code2],
       ["/languages", "언어별 학습", Braces],
       ["/subjects", "교과목별 학습", BookOpen],
+      ["/backend", "백엔드 커리큘럼", Server],
+      ["/frontend", "프론트엔드 커리큘럼", PanelsTopLeft],
     ],
   },
   {
@@ -341,6 +345,8 @@ export default function App() {
               {[
                 "languages",
                 "subjects",
+                "backend",
+                "frontend",
                 "exams",
                 "history",
                 "notes",

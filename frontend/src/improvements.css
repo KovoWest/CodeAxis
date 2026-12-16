@@ -779,3 +779,23 @@ main:focus {
     padding-bottom: 92px;
   }
 }
+.development-roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  padding-left: 24px;
+}
+.development-roadmap li { min-width: 0; padding-left: 4px; }
+.development-roadmap .button { white-space: normal; text-align: left; }
+.development-lesson { min-width: 0; display: grid; gap: 20px; align-content: start; }
+.development-code {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: 10px;
+  background: #142137;
+  color: #e3edff;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

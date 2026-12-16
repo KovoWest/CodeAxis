@@ -10,11 +10,15 @@ import Exams from "./explore/Exams";
 import Languages from "./explore/Languages";
 import Ranking from "./explore/Ranking";
 import Subjects from "./explore/Subjects";
+import Development from "./explore/Development";
 import LearningRecords from "./LearningRecords";
 import Management from "./ManagementPage";
 import Profile from "./Profile";
 export default function Explore({ page, role }: { page: string; role: Role }) {
   switch (page) {
+    case "backend":
+    case "frontend":
+      return <Development key={page} track={page} />;
     case "languages":
       return <Languages role={role} />;
     case "subjects":
