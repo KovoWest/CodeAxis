@@ -187,6 +187,15 @@ JSON에는 주석 문법이 없습니다. 다음 파일은 형식을 바꾸지 �
 
 ## 9. 수정 후 확인
 
+### 제출 기록·오답노트 추가 구현
+
+- `frontend/src/pages/LearningRecords.tsx`: 문제 검색, 날짜·언어·결과 필터, 제출 코드 보기, 테스트 통과 수, 문제별 메모, 다시 풀기 버튼을 수정한다.
+- `frontend/src/services/learningRecords.ts`: 실제 오답 분류와 미해결 문제 판정 정책을 수정한다. 모의 제출·대기·인프라 오류는 오답에서 제외하며 정답 기록이 있으면 미해결에서 제외한다. 현재 서버가 제공하는 최근 500개 기록 범위의 판정이다.
+- `frontend/src/utils/storage.ts`: 제출 코드 재도전 시 기존 초안 백업·저장을 담당한다. 기존 초안과 다를 때 확인 후 `campuscode:draft-backup:<사용자>:<문제>:<언어>:<UUID>`에 백업하며 저장 실패 시 이동하지 않는다. 백업은 현재 브라우저에 남고 계정 초안 정리 시 함께 삭제된다. 서버 제출 원문은 변경하지 않는다.
+- `frontend/tests/learning-records.spec.ts`: 상태 분류, 검색·결과 필터, 재도전, 초안 교체 취소와 백업을 검증한다.
+
+실제 채점 검증은 [AUTO_JUDGE.md](AUTO_JUDGE.md)를 참고한다. 교수자 CRUD·시험 서버 시간·메일 인증 등 후속 단계는 이번 기록 화면 변경과 별도로 구현해야 한다.
+
 ```powershell
 # frontend: 타입 검사 + 프로덕션 빌드
 npm.cmd run build

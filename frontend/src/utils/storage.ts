@@ -36,7 +36,12 @@ export function removeLocal(key: string) {
 export function clearDrafts(scope: string) {
   try {
     Object.keys(localStorage)
-      .filter((k) => k.startsWith(`campuscode:draft:${scope}:`))
+      // 제출 코드 재도전으로 생성한 초안 백업도 같은 계정 정리 범위에 포함한다.
+      .filter(
+        (k) =>
+          k.startsWith(`campuscode:draft:${scope}:`) ||
+          k.startsWith(`campuscode:draft-backup:${scope}:`),
+      )
       .forEach((k) => localStorage.removeItem(k));
   } catch {
     window.dispatchEvent(new Event("campuscode:storage-error"));
