@@ -49,6 +49,16 @@ export interface Submission {
   memoryKb: number;
   // 서버 ISO 시각. 날짜 필터와 활동 달력에서는 사용자 로컬 날짜로 변환한다.
   createdAt: string;
+  // 실제 채점 worker가 갱신하는 케이스 진행률. 이전 로컬 체험 기록은 이 필드가 없을 수 있다.
+  passedCases?: number;
+  totalCases?: number;
+}
+export interface JudgeCapabilities {
+  mode: "simulation" | "judge0";
+  ready: boolean;
+  languages: string[];
+  problemIds: number[];
+  message: string;
 }
 export interface LearningState {
   bookmarks: number[];

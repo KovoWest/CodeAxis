@@ -1,0 +1,55 @@
+# 개발 전용 격리 실행 환경. Windows의 Spring/MySQL과 다른 WSL Linux VM에서 실행한다.
+# privileged는 Judge0/isolate의 namespace 생성에 필요하다. 앱 컨테이너에 이 권한이나 Docker socket을 주지 않는다.
+name: codeaxis-judge0
+x-common: &common
+  image: judge0/judge0:1.13.1
+  env_file: judge0.conf
+  volumes:
+    - ./judge0.conf:/judge0.conf:ro
+  privileged: true
+  restart: unless-stopped
+  networks: [judge-internal]
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "2"}
+services:
+  server:
+    <<: *common
+    networks: [judge-internal, api-ingress]
+    ports: ["127.0.0.1:2358:2358"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  workers:
+    <<: *common
+    command: ["./scripts/workers"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  db:
+    image: postgres:16-alpine
+    env_file: judge0.conf
+    networks: [judge-internal]
+    volumes: [judge-data:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    env_file: judge0.conf
+    command: ["sh", "-c", "exec redis-server --appendonly no --requirepass \"$$REDIS_PASSWORD\""]
+    networks: [judge-internal]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+networks:
+  judge-internal: {internal: true}
+  api-ingress: {}
+volumes:
+  judge-data:

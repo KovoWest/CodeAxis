@@ -1,74 +1,136 @@
 /**
- * 역할: 격리된 Judge0에 작업을 보내고 결과를 조회하는 HTTP 어댑터다.
- * 수정 위치: 외부 URL·언어 ID는 환경변수, 제한·결과 변환은 여기. 웹 서버에서 사용자 코드를 직접 실행하지 않는다.
- * 연결 흐름: 소스/테스트 입력 → 내부 Judge0 REST → 상태/출력 비교 → Verdict
- * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
+ * 역할: 격리된 Judge0의 준비 상태와 실행 결과를 확인하는 HTTP 어댑터.
+ * 코드는 외부 worker에서만 실행한다. 전송/반환 텍스트는 Base64로 처리해 한글·제어 문자를 보존한다.
  */
 package kr.campuscode.submission;
 
 import java.net.URI;
 import java.net.http.*;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
 import com.fasterxml.jackson.databind.*;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
 public class Judge0Client implements JudgeGateway {
-    private final HttpClient http=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
-    private final ObjectMapper mapper;private final String base,secret;private final Map<String,Integer> languages=new HashMap<>();
-    public Judge0Client(ObjectMapper mapper,@Value("${campuscode.judge.url}")String base,@Value("${campuscode.judge.token}")String secret,@Value("${campuscode.judge.languages}")String mapping){this.mapper=mapper;this.base=base;this.secret=secret;for(String pair:mapping.split(",")){String[] p=pair.split("=");languages.put(p[0],Integer.valueOf(p[1]));}}
-    // 내부 Judge0로만 HTTP 요청한다. 사용자 입력 URL·명령어·로컬 프로세스를 실행하는 방식으로 바꾸지 않는다.
-    private JsonNode request(String path,String body) throws Exception {
-        return request(path,body,Duration.ofSeconds(10));
+    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+    private final ObjectMapper mapper;
+    private final String base, secret;
+    private final Map<String,Integer> languages = new HashMap<>();
+
+    public Judge0Client(ObjectMapper mapper, @Value("${campuscode.judge.url}") String base,
+            @Value("${campuscode.judge.token}") String secret, @Value("${campuscode.judge.languages}") String mapping) {
+        this.mapper = mapper;
+        this.base = base.replaceAll("/+$", "");
+        this.secret = secret;
+        if (!base.isBlank()) {
+            URI uri = URI.create(this.base);
+            if (!List.of("http", "https").contains(uri.getScheme()) || uri.getHost() == null
+                    || uri.getUserInfo() != null || uri.getQuery() != null || uri.getFragment() != null) {
+                throw new IllegalArgumentException("Judge0 주소 형식을 확인하세요.");
+            }
+        }
+        for (String pair : mapping.split(",")) {
+            String[] entry = pair.trim().split("=", 2);
+            if (entry.length != 2 || Integer.parseInt(entry[1]) <= 0) throw new IllegalArgumentException("Judge0 언어 매핑 오류");
+            languages.put(entry[0], Integer.valueOf(entry[1]));
+        }
     }
-    private JsonNode request(String path,String body,Duration timeout) throws Exception {
-        URI uri=URI.create(base+path);
-        if(!List.of("http","https").contains(uri.getScheme())||uri.getHost()==null)throw new IllegalStateException("Judge0 내부 주소를 설정하세요.");
-        var builder=HttpRequest.newBuilder(uri).timeout(timeout).header("Content-Type","application/json");
-        if(!secret.isBlank())builder.header("X-Auth-Token",secret);
-        if(body==null)builder.GET();else builder.POST(HttpRequest.BodyPublishers.ofString(body));
-        var response=http.send(builder.build(),HttpResponse.BodyHandlers.ofString());
-        if(response.statusCode()<200||response.statusCode()>299)throw new IllegalStateException("Judge0 응답 오류");
-        if(response.body().length()>1000000)throw new IllegalStateException("Judge0 출력 크기 초과");
+
+    public boolean configured() { return !base.isBlank(); }
+    public boolean supports(String language) { return languages.containsKey(language); }
+
+    // 주소만 존재한다고 준비 완료로 보지 않는다. worker 네트워크 차단과 실제 지원 ID를 조회한다.
+    public boolean ready(List<String> enabledLanguages) throws Exception {
+        if (!configured()) return false;
+        long deadline = System.nanoTime() + Duration.ofSeconds(5).toNanos();
+        JsonNode config = request("/config_info", null, deadline);
+        if (!config.path("enable_network").isBoolean() || config.path("enable_network").asBoolean()
+                || !config.path("allow_enable_network").isBoolean() || config.path("allow_enable_network").asBoolean()
+                || config.path("maintenance_mode").asBoolean()
+                || config.path("max_cpu_time_limit").asDouble() < 2
+                || config.path("max_wall_time_limit").asDouble() < 5
+                || config.path("max_memory_limit").asInt() < 262144) return false;
+        JsonNode installed = request("/languages", null, deadline);
+        if (!installed.isArray()) return false;
+        for (String name : enabledLanguages) {
+            Integer id = languages.get(name);
+            if (id == null) return false;
+            boolean found = false;
+            for (JsonNode language : installed) {
+                if (language.path("id").asInt() == id && language.path("name").asText().toLowerCase(Locale.ROOT)
+                        .contains(name.toLowerCase(Locale.ROOT))) found = true;
+            }
+            if (!found) return false;
+        }
+        return true;
+    }
+
+    private JsonNode request(String path, String body, long deadline) throws Exception {
+        long remaining = deadline - System.nanoTime();
+        if (remaining <= 0) throw new HttpTimeoutException("격리 실행 대기 시간 초과");
+        var builder = HttpRequest.newBuilder(URI.create(base + path))
+            .timeout(Duration.ofNanos(Math.min(remaining, Duration.ofSeconds(10).toNanos())))
+            .header("Content-Type", "application/json");
+        if (!secret.isBlank()) builder.header("X-Auth-Token", secret);
+        if (body == null) builder.GET(); else builder.POST(HttpRequest.BodyPublishers.ofString(body));
+        var response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() < 200 || response.statusCode() > 299) throw new IllegalStateException("Judge0 응답 오류");
+        if (response.body().length() > 1000000) throw new IllegalStateException("Judge0 응답 크기 초과");
         return mapper.readTree(response.body());
     }
-    // 언어 이름은 운영자가 설정한 Judge0 ID로 변환한다. 실제 서버의 지원 언어 목록과 맞아야 한다.
-    public Verdict evaluate(String source,String language,String stdin,String expected) throws Exception {
-        JsonNode result=run(source,language,stdin);
-        int status=result.path("status").path("id").asInt();
-        if(status!=3)return new Verdict(status==6?"COMPILE_ERROR":status==5?"TIME_LIMIT":"RUNTIME_ERROR","격리 환경 실행 실패 (Judge0 상태 "+status+")",0,0);
-        boolean accepted=normalize(result.path("stdout").asText("")).equals(normalize(expected));
-        return new Verdict(accepted?"ACCEPTED":"WRONG_ANSWER",accepted?"모든 테스트 통과":"출력이 예상 결과와 다릅니다.",(int)(result.path("time").asDouble()*1000),result.path("memory").asInt());
+
+    public Verdict evaluate(String source, String language, String stdin, String expected) throws Exception {
+        JsonNode result = run(source, language, stdin);
+        int status = result.path("status").path("id").asInt();
+        int runtime = (int) (result.path("time").asDouble() * 1000);
+        int memory = result.path("memory").asInt();
+        if (status == 13) throw new IllegalStateException("Judge0 내부 실행 오류");
+        if (status != 3) {
+            String mapped = status == 6 ? "COMPILE_ERROR" : status == 5 ? "TIME_LIMIT" : status == 4 ? "WRONG_ANSWER" : "RUNTIME_ERROR";
+            // 컴파일 진단은 해당 사용자의 코드 정보다. 비공개 stdin/정답/실행 stdout은 결과 메시지에 노출하지 않는다.
+            String diagnostic = status == 6 ? result.path("compile_output").asText("") : "";
+            String message = status == 5 ? "실행 시간 제한을 초과했습니다." : status == 6 ? "컴파일 오류가 발생했습니다. " + diagnostic : "프로그램 실행 중 오류가 발생했습니다.";
+            return new Verdict(mapped, truncate(message, 800), runtime, memory);
+        }
+        boolean accepted = normalize(result.path("stdout").asText("")).equals(normalize(expected));
+        return new Verdict(accepted ? "ACCEPTED" : "WRONG_ANSWER",
+            accepted ? "모든 테스트 통과" : "출력이 예상 결과와 다릅니다.", runtime, memory);
     }
-    public boolean configured(){return !base.isBlank();}
-    public boolean supports(String language){return languages.containsKey(language);}
-    // 자유 실행은 정답을 판정하지 않고 실제 출력·컴파일 오류를 호출자에게 전달한다.
-    public JsonNode run(String source,String language,String stdin) throws Exception {
-        long deadline=System.nanoTime()+Duration.ofSeconds(45).toNanos();
-        Integer languageId=languages.get(language);if(languageId==null)throw new IllegalArgumentException("Judge0 언어 매핑이 없습니다.");
-        // 사용자에게 자원 제한·네트워크·컴파일 옵션을 지정하게 하지 않는다.
-        String body=mapper.writeValueAsString(Map.of("source_code",source,"language_id",languageId,"stdin",stdin,"cpu_time_limit",2,"wall_time_limit",5,"memory_limit",262144,"max_file_size",1024,"enable_network",false,"max_processes_and_or_threads",32));
-        String token=limitedRequest("/submissions?base64_encoded=false&wait=false",body,deadline).path("token").asText();
-        if(!token.matches("[a-zA-Z0-9-]{1,100}"))throw new IllegalStateException("유효하지 않은 작업 토큰");
-        // Judge0의 대기/실행 상태만 제한 횟수만큼 조회한다. 이 반복은 사용자 프로그램을 로컬 실행하지 않는다.
-        for(int attempt=0;attempt<30;attempt++){
-            JsonNode result=limitedRequest("/submissions/"+token+"?base64_encoded=false&fields=status,stdout,stderr,compile_output,time,memory",null,deadline);
-            int status=result.path("status").path("id").asInt();
-            if(status>2){
-                return result;
+
+    // 자유 실행에서도 같은 격리·자원 제한을 사용하며, 정답 판정은 evaluate에서만 한다.
+    public JsonNode run(String source, String language, String stdin) throws Exception {
+        if (!configured()) throw new IllegalStateException("Judge0 연결 설정이 없습니다.");
+        Integer languageId = languages.get(language);
+        if (languageId == null) throw new IllegalArgumentException("Judge0 언어 매핑이 없습니다.");
+        long deadline = System.nanoTime() + Duration.ofSeconds(45).toNanos();
+        var payload = mapper.createObjectNode();
+        payload.put("source_code", encode(source)).put("stdin", encode(stdin)).put("language_id", languageId)
+            .put("cpu_time_limit", 2).put("wall_time_limit", 5).put("memory_limit", 262144)
+            .put("max_file_size", 64).put("enable_network", false).put("max_processes_and_or_threads", language.equals("Python") ? 1 : 32);
+        String token = request("/submissions?base64_encoded=true&wait=false", mapper.writeValueAsString(payload), deadline).path("token").asText();
+        if (!token.matches("[a-zA-Z0-9-]{1,100}")) throw new IllegalStateException("유효하지 않은 작업 토큰");
+        for (int attempt = 0; attempt < 30; attempt++) {
+            JsonNode result = request("/submissions/" + token + "?base64_encoded=true&fields=status,stdout,stderr,compile_output,time,memory", null, deadline);
+            int status = result.path("status").path("id").asInt();
+            if (status > 2) {
+                if (status > 14) throw new IllegalStateException("알 수 없는 Judge0 상태");
+                ObjectNode decoded = result.deepCopy();
+                for (String field : List.of("stdout", "stderr", "compile_output")) {
+                    if (result.path(field).isTextual()) decoded.put(field, decode(result.path(field).asText()));
+                }
+                return decoded;
             }
             Thread.sleep(300);
         }
-        throw new IllegalStateException("채점 결과 조회 시간 초과");
+        throw new HttpTimeoutException("채점 결과 조회 시간 초과");
     }
-    // 개별 요청이 느려도 전체 작업의 45초 제한을 넘겨 서버 스레드를 점유하지 않게 한다.
-    private JsonNode limitedRequest(String path,String body,long deadline) throws Exception {
-        long remaining=deadline-System.nanoTime();
-        if(remaining<=0)throw new java.net.http.HttpTimeoutException("격리 실행 대기 시간 초과");
-        return request(path,body,Duration.ofNanos(Math.min(remaining,Duration.ofSeconds(10).toNanos())));
-    }
-    // 문자 사이/앞 공백은 유지하고 CRLF·줄 끝 공백·마지막 줄바꿈만 정리한다. 지나친 정규화는 오답을 정답으로 만들 수 있다.
-    static String normalize(String text){return text.replace("\r\n","\n").replaceAll("[ \\t]+(?=\\n|$)","").stripTrailing();}
+
+    private static String encode(String value) { return Base64.getEncoder().encodeToString(value.getBytes(StandardCharsets.UTF_8)); }
+    private static String decode(String value) { return new String(Base64.getDecoder().decode(value), StandardCharsets.UTF_8); }
+    private static String truncate(String value, int limit) { return value.substring(0, value.offsetByCodePoints(0, Math.min(limit, value.codePointCount(0,value.length())))); }
+    static String normalize(String text) { return text.replace("\r\n", "\n").replaceAll("[ \\t]+(?=\\n|$)", "").stripTrailing(); }
 }

@@ -1,22 +1,81 @@
-/**
- * 역할: 실제 사용자 코드 실행 없이 가짜 HTTP 서버로 Judge0 어댑터를 검증한다.
- * 수정 위치: 자원 제한 요청·출력 비교 규칙을 바꿀 때 여기의 기대값도 검토한다.
- * 연결 흐름: 가짜 Judge0 응답 → HTTP 어댑터 → Verdict
- * 전체 수정 지도와 실행 점검은 docs/CODE_GUIDE.md를 참고하세요.
- */
+/** Judge0 프로토콜·자원 제한·한글 전송·오류 분류를 가짜 HTTP 서버로 검증한다. 실제 실행 검증과 구분한다. */
 package kr.campuscode.submission;
+
 import com.sun.net.httpserver.HttpServer;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.*;
 import org.junit.jupiter.api.Test;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
+
 class Judge0ClientTest {
- @Test void externalAdapterAppliesLimitsAndComparesOutput() throws Exception {
-  var mapper=new ObjectMapper();var body=new AtomicReference<String>();var server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
-  server.createContext("/submissions",ex->{String result;if(ex.getRequestMethod().equals("POST")){body.set(new String(ex.getRequestBody().readAllBytes(),StandardCharsets.UTF_8));result="{\"token\":\"test-token\"}";}else result="{\"status\":{\"id\":3},\"stdout\":\"0 1\\n\",\"time\":\"0.01\",\"memory\":1000}";byte[] bytes=result.getBytes(StandardCharsets.UTF_8);ex.sendResponseHeaders(200,bytes.length);ex.getResponseBody().write(bytes);ex.close();});server.start();
-  try{var client=new Judge0Client(mapper,"http://127.0.0.1:"+server.getAddress().getPort(),"","Python=71");assertEquals("ACCEPTED",client.evaluate("print(0,1)","Python","","0 1").status());var payload=mapper.readTree(body.get());assertFalse(payload.path("enable_network").asBoolean());assertEquals(2,payload.path("cpu_time_limit").asInt());assertEquals(262144,payload.path("memory_limit").asInt());assertEquals("WRONG_ANSWER",client.evaluate("x","Python","","different").status());}finally{server.stop(0);}
- }
- @Test void outputNormalizationPreservesLeadingAndInternalWhitespace(){assertEquals("  x",Judge0Client.normalize("  x  \r\n"));assertNotEquals(Judge0Client.normalize("a b"),Judge0Client.normalize("ab"));}
+    static class Stub implements AutoCloseable {
+        final ObjectMapper mapper = new ObjectMapper();
+        final HttpServer server;
+        JsonNode submitted;
+        String output="0 1\n", diagnostic="main.py: error", token="test-token";
+        int status=3;
+        boolean network=false;
+        Stub() throws Exception {
+            server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
+            server.createContext("/", exchange -> {
+                String response;
+                if(exchange.getRequestURI().getPath().equals("/config_info")) response="{\"enable_network\":"+network+",\"allow_enable_network\":false,\"max_cpu_time_limit\":2,\"max_wall_time_limit\":5,\"max_memory_limit\":262144}";
+                else if(exchange.getRequestURI().getPath().equals("/languages")) response="[{\"id\":71,\"name\":\"Python (3.8.1)\"}]";
+                else if(exchange.getRequestMethod().equals("POST")) {
+                    submitted=mapper.readTree(exchange.getRequestBody());
+                    response=mapper.writeValueAsString(Map.of("token",token));
+                } else {
+                    assertTrue(exchange.getRequestURI().getQuery().contains("base64_encoded=true"));
+                    response=mapper.writeValueAsString(Map.of("status",Map.of("id",status),"stdout",encode(output),"compile_output",encode(diagnostic),"time","0.012","memory",14000));
+                }
+                byte[] bytes=response.getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200,bytes.length);exchange.getResponseBody().write(bytes);exchange.close();
+            });
+            server.start();
+        }
+        Judge0Client client(){return new Judge0Client(mapper,"http://127.0.0.1:"+server.getAddress().getPort(),"","Python=71");}
+        public void close(){server.stop(0);}
+        static String encode(String text){return Base64.getEncoder().encodeToString(text.getBytes(StandardCharsets.UTF_8));}
+    }
+
+    @Test void appliesLimitsAndPreservesUnicode() throws Exception {
+        try(var stub=new Stub()) {
+            var client=stub.client();stub.output="안녕하세요\n";
+            assertEquals(stub.output,client.run("print('안녕하세요')","Python","한글 입력").path("stdout").asText());
+            assertEquals("print('안녕하세요')",new String(Base64.getDecoder().decode(stub.submitted.path("source_code").asText()),StandardCharsets.UTF_8));
+            assertFalse(stub.submitted.path("enable_network").asBoolean());
+            assertEquals(2,stub.submitted.path("cpu_time_limit").asInt());
+            assertEquals(5,stub.submitted.path("wall_time_limit").asInt());
+            assertEquals(262144,stub.submitted.path("memory_limit").asInt());
+            assertEquals(1,stub.submitted.path("max_processes_and_or_threads").asInt());
+        }
+    }
+    @Test void distinguishesVerdictsAndInfrastructureErrors() throws Exception {
+        try(var stub=new Stub()) {
+            var client=stub.client();
+            assertEquals("ACCEPTED",client.evaluate("source","Python","input","0 1").status());
+            assertEquals("WRONG_ANSWER",client.evaluate("source","Python","input","different").status());
+            stub.status=5;assertEquals("TIME_LIMIT",client.evaluate("source","Python","input","").status());
+            stub.status=6;assertTrue(client.evaluate("source","Python","input","").message().contains("main.py"));
+            stub.status=11;assertEquals("RUNTIME_ERROR",client.evaluate("source","Python","input","").status());
+            stub.status=13;assertThrows(IllegalStateException.class,()->client.evaluate("source","Python","input",""));
+        }
+    }
+    @Test void readinessRejectsNetworkOrMissingLanguage() throws Exception {
+        try(var stub=new Stub()) {
+            assertTrue(stub.client().ready(List.of("Python")));
+            stub.network=true;assertFalse(stub.client().ready(List.of("Python")));
+            stub.network=false;assertFalse(stub.client().ready(List.of("Java")));
+        }
+    }
+    @Test void rejectsInvalidTokensAndAddresses() throws Exception {
+        try(var stub=new Stub()) {stub.token="bad/token";assertThrows(IllegalStateException.class,()->stub.client().run("source","Python",""));}
+        assertThrows(IllegalArgumentException.class,()->new Judge0Client(new ObjectMapper(),"http://user:secret@localhost","","Python=71"));
+    }
+    @Test void outputNormalizationPreservesLeadingAndInternalWhitespace() {
+        assertEquals("  x",Judge0Client.normalize("  x  \r\n"));
+        assertNotEquals(Judge0Client.normalize("a b"),Judge0Client.normalize("ab"));
+    }
 }

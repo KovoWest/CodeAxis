@@ -36,7 +36,7 @@ test("실제 가입 → 로그인 → 저장 → 로그아웃 → 재로그인 �
   await expect(
     page.getByText("메모를 저장했습니다.", { exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "제출", exact: true }).click();
+  await page.getByRole("button", { name: "모의 제출", exact: true }).click();
   await expect(page.getByText("시뮬레이션 완료")).toBeVisible();
   await page.goto("/profile");
   await page.getByRole("button", { name: "로그아웃", exact: true }).click();

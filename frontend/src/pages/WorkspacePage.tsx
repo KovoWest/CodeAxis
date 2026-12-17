@@ -14,6 +14,7 @@ import { problems, simulate } from "../services/data";
 import { practiceExercises, practiceLink } from "../services/practiceExercises";
 import type { Problem, Submission } from "../types";
 import { readLocal, removeLocal, writeLocal } from "../utils/storage";
+import { useJudgeCapabilities, judgeStatus } from "../services/judge";
 // Monaco 코드는 문제 화면에 진입한 뒤 추가 로딩한다. 기본 홈페이지 번들에 넣지 않는다.
 const CodeEditor = lazy(() => import("../components/CodeEditor"));
 // 사용자에게 보이는 언어 이름을 Monaco 내부 언어 ID로 바꾼다. 새 언어는 문법 모듈/카탈로그도 추가한다.
@@ -94,6 +95,9 @@ function WorkspaceContent({
   dark: boolean;
 }) {
   const app = useAppState();
+  const judge = useJudgeCapabilities();
+  const accountSubmission = app.serverMode && !!app.user;
+  const actualSubmission = accountSubmission && judge.data?.mode === "judge0";
   const id = problem.id;
   const [params] = useSearchParams();
   // URL 언어도 문제의 지원 목록으로 검증하고, 지원하지 않으면 기본 언어로 복구한다.
@@ -103,6 +107,9 @@ function WorkspaceContent({
       ? requestedLanguage
       : problem.languages[0],
   );
+  const eligible =
+    !!judge.data?.languages.includes(language) &&
+    !!judge.data?.problemIds.includes(problem.id);
   const [code, setCode] = useState("");
   const [font, setFont] = useState(16);
   const [theme, setTheme] = useState(dark ? "vs-dark" : "light");
@@ -241,12 +248,47 @@ function WorkspaceContent({
         <span className="muted">#{id}</span>
       </div>
       <div className="simulation-banner">
-        실행 버튼은 항상 시뮬레이션입니다. 제출은 서버 설정에 따라 모의 기록
-        또는 격리된 Judge0에서 평가됩니다.{" "}
+        {actualSubmission
+          ? eligible
+            ? judge.data?.message
+              : `현재 실제 채점 지원: ${judge.data?.problemIds.join(", ")}번 · ${judge.data?.languages.join(", ")}`
+          : "모의 제출은 정확성을 평가하지 않습니다. 실제 채점은 로그인 후 활성화된 문제와 언어에서 사용할 수 있습니다."}{" "}
+        실행 버튼은 항상 모의 실행입니다.{" "}
         {problem.execution === "MANUAL" ? "이 문제는 수동 실습입니다." : ""}
+        {accountSubmission &&
+          (!judge.data || (actualSubmission && !judge.data.ready)) && (
+            <button className="text-button" onClick={judge.retry}>
+              채점 상태 다시 확인
+            </button>
+          )}
       </div>
+      {judge.error && (
+        <p role="alert" className="error-text">
+          {judge.error}
+        </p>
+      )}
       <div className="global-notice">
-        <Link className="text-link" to={practiceLink((practiceExercises.find(item => item.subject === problem.subject) ?? practiceExercises.find(item => item.subject === (problem.type === "데이터베이스" ? "데이터베이스" : problem.type === "웹 개발" ? "웹 프로그래밍" : problem.type === "임베디드" ? "센서활용 프로그래밍" : "알고리즘"))!).id)}>
+        <Link
+          className="text-link"
+          to={practiceLink(
+            (
+              practiceExercises.find(
+                (item) => item.subject === problem.subject,
+              ) ??
+              practiceExercises.find(
+                (item) =>
+                  item.subject ===
+                  (problem.type === "데이터베이스"
+                    ? "데이터베이스"
+                    : problem.type === "웹 개발"
+                      ? "웹 프로그래밍"
+                      : problem.type === "임베디드"
+                        ? "센서활용 프로그래밍"
+                        : "알고리즘"),
+              )!
+            ).id,
+          )}
+        >
           과목별 코딩 연습실에서 실제 코드 실행하기 →
         </Link>
       </div>
@@ -469,15 +511,15 @@ function WorkspaceContent({
             </button>
             <button
               className="button primary"
-              disabled={busy}
+              disabled={
+                busy ||
+                (accountSubmission && !judge.data) ||
+                (actualSubmission && (!judge.data?.ready || !eligible))
+              }
               onClick={() => run(true)}
             >
               <Send size={15} />
-              {busy
-                ? "처리 중…"
-                : app.serverMode && app.user
-                  ? "제출"
-                  : "모의 제출"}
+              {busy ? "처리 중…" : actualSubmission ? "정답 제출" : "모의 제출"}
             </button>
           </div>
           <div className="result-tabs" role="tablist">
@@ -524,16 +566,29 @@ function WorkspaceContent({
                 <span className="badge blue">
                   {current.simulated ? "시뮬레이션" : "격리 채점"}
                 </span>
-                <h3>
-                  {current.simulated ? "시뮬레이션 완료" : current.status}
-                </h3>
+                <h3>{judgeStatus(current.status)}</h3>
                 <p>{current.message}</p>
-                {!current.simulated && (
-                  <p className="muted small">
-                    실행 시간 {current.runtimeMs}ms · 메모리 {current.memoryKb}
-                    KB
-                  </p>
+                {!current.simulated && (current.totalCases ?? 0) > 0 && (
+                  <div className="judge-progress">
+                    <label>
+                      테스트 통과 {current.passedCases ?? 0} /{" "}
+                      {current.totalCases}
+                      <progress
+                        aria-label="채점 진행률"
+                        value={current.passedCases ?? 0}
+                        max={current.totalCases}
+                      />
+                    </label>
+                  </div>
                 )}
+                {!current.simulated &&
+                  !["QUEUED", "RUNNING", "FAILED"].includes(current.status) && (
+                    <p className="muted small">
+                      실행 시간 {current.runtimeMs}ms · 메모리{" "}
+                      {current.memoryKb}
+                      KB
+                    </p>
+                  )}
               </>
             ) : (
               <p>실행 또는 제출 결과가 여기에 표시됩니다.</p>

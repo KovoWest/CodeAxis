@@ -24,6 +24,9 @@ class JudgeWorkerTest {
   db.update("INSERT INTO submissions(id,user_id,problem_id,language,source,status,message,simulated) VALUES(?,?,1001,'Python','test','QUEUED','',false)",id,uid);
   var count=new AtomicInteger();JudgeGateway gateway=(source,lang,input,expected)->{count.incrementAndGet();return new JudgeGateway.Verdict("ACCEPTED","통과",12,1000);};
   new JudgeWorker(db,gateway,mapper).tick();assertEquals(3,count.get());assertEquals("ACCEPTED",db.queryForObject("SELECT status FROM submissions WHERE id=?",String.class,id));
+  assertEquals(3,db.queryForObject("SELECT passed_cases FROM submissions WHERE id=?",Integer.class,id));
+  assertEquals(3,db.queryForObject("SELECT total_cases FROM submissions WHERE id=?",Integer.class,id));
+  assertNotNull(db.queryForObject("SELECT judge_finished_at FROM submissions WHERE id=?",java.sql.Timestamp.class,id));
  }
  @Test void allProblemsHaveCompleteContractsAndExamples(){assertEquals(104,problems.list().size());assertEquals(12,problems.list().stream().filter(p->p.execution().equals("STDIO")).count());problems.list().forEach(p->{assertFalse(p.statement().isBlank());assertFalse(p.examples().isEmpty());p.languages().forEach(l->assertFalse(p.starters().get(l).isBlank()));});}
 }

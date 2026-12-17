@@ -33,3 +33,6 @@ campuscode:
     url: ${JUDGE0_URL:}
     token: ${JUDGE0_TOKEN:}
     languages: ${JUDGE0_LANGUAGES:Python=71,Java=62,C++=54,C=50,JavaScript=63,TypeScript=74,Kotlin=78}
+    # 첫 검증 범위. 지원 확인을 끝낸 문제·언어만 점진적으로 확장한다.
+    enabled-languages: ${JUDGE_ENABLED_LANGUAGES:Python}
+    enabled-problems: ${JUDGE_ENABLED_PROBLEMS:1001}

@@ -23,6 +23,7 @@ public class SecurityConfig {
         return http.authorizeHttpRequests(a->a
             .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/support/inquiries").permitAll()
             .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/practice/capabilities").permitAll()
+            .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/submissions/capabilities").permitAll()
             .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/support/inquiries").permitAll()
             .requestMatchers("/api/v1/auth/csrf","/api/v1/auth/register","/api/v1/auth/login","/api/v1/health","/api/v1/problems/**","/error").permitAll()
             .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")

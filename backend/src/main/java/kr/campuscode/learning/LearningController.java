@@ -25,12 +25,12 @@ public class LearningController {
     public LearningController(JdbcTemplate db,UserStore users,ProblemService problems){this.db=db;this.users=users;this.problems=problems;}
     public record Note(@NotNull @Size(max=10000) String content) {}
     public record Bookmark(boolean saved) {}
-    public record Submission(String id,long problemId,String language,String source,String status,String message,boolean simulated,int runtimeMs,int memoryKb,String createdAt) {}
+    public record Submission(String id,long problemId,String language,String source,String status,String message,boolean simulated,int runtimeMs,int memoryKb,String createdAt,int passedCases,int totalCases) {}
     // 같은 DTO라도 목록에서는 source를 비우고, 소유권 검증된 상세에서만 실제 코드를 읽는다.
-    private Submission map(java.sql.ResultSet rs,boolean source) throws java.sql.SQLException {return new Submission(rs.getString("id"),rs.getLong("problem_id"),rs.getString("language"),source?rs.getString("source"):"",rs.getString("status"),rs.getString("message"),rs.getBoolean("simulated"),rs.getInt("runtime_ms"),rs.getInt("memory_kb"),rs.getTimestamp("created_at").toInstant().toString());}
+    private Submission map(java.sql.ResultSet rs,boolean source) throws java.sql.SQLException {return new Submission(rs.getString("id"),rs.getLong("problem_id"),rs.getString("language"),source?rs.getString("source"):"",rs.getString("status"),rs.getString("message"),rs.getBoolean("simulated"),rs.getInt("runtime_ms"),rs.getInt("memory_kb"),rs.getTimestamp("created_at").toInstant().toString(),rs.getInt("passed_cases"),rs.getInt("total_cases"));}
     // 전체 코드 대신 요약만 내려보내며 원문은 소유권을 확인한 상세 API에서 조회한다.
     // 현재 화면은 최근 500개 기준이다. 전체 기간 통계가 필요하면 서버 집계/페이지네이션을 별도로 설계한다.
-    public List<Submission> submissions(long userId){return db.query("SELECT id,problem_id,language,status,message,simulated,runtime_ms,memory_kb,created_at FROM submissions WHERE user_id=? ORDER BY created_at DESC,id DESC LIMIT 500",(rs,n)->map(rs,false),userId);}
+    public List<Submission> submissions(long userId){return db.query("SELECT id,problem_id,language,status,message,simulated,runtime_ms,memory_kb,created_at,passed_cases,total_cases FROM submissions WHERE user_id=? ORDER BY created_at DESC,id DESC LIMIT 500",(rs,n)->map(rs,false),userId);}
     // 대시보드·기록·오답노트가 공유하는 상태 응답. 반드시 세션 사용자 ID로 각 쿼리를 제한한다.
     @GetMapping("/learning") public Map<String,Object> state(Principal principal){
         long uid=users.profile(principal.getName()).id();
