@@ -38,7 +38,11 @@ public class SecurityConfig {
                 .logoutSuccessHandler((req,res,auth)->res.setStatus(204)))
             // 비로그인은 401, 권한 부족은 403으로 반환해 프론트가 상황을 구분하도록 한다.
             .exceptionHandling(e->e.authenticationEntryPoint((req,res,ex)->res.sendError(401))
-                .accessDeniedHandler((req,res,ex)->res.sendError(403)))
+                // CSRF 필터에서 거부되어 아직 저장 로직이 실행되지 않은 경우만 안전한 재발급 표식을 보낸다.
+                .accessDeniedHandler((req,res,ex)->{
+                    if (ex instanceof org.springframework.security.web.csrf.CsrfException) res.setHeader("X-CodeAxis-CSRF", "invalid");
+                    res.sendError(403);
+                }))
             .addFilterBefore(limit, UsernamePasswordAuthenticationFilter.class).build();
     }
 }

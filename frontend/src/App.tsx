@@ -38,6 +38,7 @@ import Problems from "./pages/Problems";
 import { useAppState } from "./services/AppState";
 import type { Role } from "./types";
 import SupportWidget from "./components/SupportWidget";
+import ConnectionStatus from "./components/ConnectionStatus";
 import { readLocal, writeLocal } from "./utils/storage";
 // 무거운 차트·에디터는 해당 화면에 들어갈 때만 내려받아 첫 화면 로딩을 줄인다.
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -301,6 +302,7 @@ export default function App() {
           </div>
         </header>
         <main id="main" tabIndex={-1}>
+          <ConnectionStatus />
           {!user && (
             <div className="guest-notice">
               <span>

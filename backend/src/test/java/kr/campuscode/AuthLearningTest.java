@@ -27,7 +27,7 @@ class AuthLearningTest {
  void register(String email) throws Exception {mvc.perform(post("/api/v1/auth/register").with(csrf()).contentType("application/json").content("{\"email\":\""+email+"\",\"password\":\"correct-horse-123\",\"displayName\":\"학생\",\"role\":\"ADMIN\"}")).andExpect(status().isCreated());}
  MockHttpSession login(String email) throws Exception {return (MockHttpSession)mvc.perform(post("/api/v1/auth/login").with(csrf()).param("username",email).param("password","correct-horse-123")).andExpect(status().isOk()).andReturn().getRequest().getSession();}
  @Test void csrfAndAnonymousRequestsAreRejected() throws Exception {
-  mvc.perform(post("/api/v1/auth/register").contentType("application/json").content("{}")).andExpect(status().isForbidden());
+  mvc.perform(post("/api/v1/auth/register").contentType("application/json").content("{}")).andExpect(status().isForbidden()).andExpect(header().string("X-CodeAxis-CSRF","invalid"));
   mvc.perform(get("/api/v1/me/learning")).andExpect(status().isUnauthorized());
  }
  @Test void registrationHashesPasswordAndCannotChooseRole() throws Exception {
@@ -50,7 +50,7 @@ class AuthLearningTest {
   register("owner@example.com");register("other@example.com");var owner=login("owner@example.com");
   mvc.perform(put("/api/v1/me/notes/1001").session(owner).with(csrf()).contentType("application/json").content("{\"content\":\"private\"}")).andExpect(status().isOk());
   var other=login("other@example.com");mvc.perform(get("/api/v1/me/learning").session(other)).andExpect(jsonPath("$.notes.1001").doesNotExist());
-  mvc.perform(get("/api/v1/admin/overview").session(other)).andExpect(status().isForbidden());
+  mvc.perform(get("/api/v1/admin/overview").session(other)).andExpect(status().isForbidden()).andExpect(header().doesNotExist("X-CodeAxis-CSRF"));
   mvc.perform(get("/api/v1/instructor/overview").session(other)).andExpect(status().isForbidden());
   mvc.perform(get("/api/v1/admin/overview").with(user("admin").roles("ADMIN"))).andExpect(status().isOk());
   mvc.perform(get("/api/v1/instructor/overview").with(user("teacher").roles("INSTRUCTOR"))).andExpect(status().isOk());

@@ -22,6 +22,27 @@ export default function FreeCoding({ requestedLanguage, onLanguage }: Props) {
     languages: string[];
   } | null>(null);
   const [connectionError, setConnectionError] = useState("");
+  const [connectionRevision, setConnectionRevision] = useState(0);
+  // 서버 복구 알림으로 지원 상태를 다시 읽는다. 편집기를 remount하지 않아 작성 내용은 유지한다.
+  useEffect(() => {
+    const recover = () => setConnectionRevision((value) => value + 1);
+    window.addEventListener("campuscode:server-recovered", recover);
+    return () =>
+      window.removeEventListener("campuscode:server-recovered", recover);
+  }, []);
+  const executionBlocked =
+    program.runtime !== "native"
+      ? ""
+      : !user
+        ? "컴파일 실행은 로그인 후 이용할 수 있어요."
+        : connectionError ||
+          (!native
+            ? "컴파일 서버 상태를 확인하고 있어요."
+            : !native.configured
+              ? "컴파일 서버가 준비되지 않았어요. 작성한 코드는 저장할 수 있어요."
+              : !native.languages.includes(program.language)
+                ? "현재 서버에서 지원하지 않는 언어예요."
+                : "");
   useEffect(() => {
     if (program.runtime !== "native") return;
     setNative(null);
@@ -45,7 +66,7 @@ export default function FreeCoding({ requestedLanguage, onLanguage }: Props) {
           );
       });
     return () => abort.abort();
-  }, [program.language, program.runtime]);
+  }, [program.language, program.runtime, connectionRevision]);
   return (
     <section className="free-coding">
       <div className="panel practice-picker">
@@ -81,6 +102,12 @@ export default function FreeCoding({ requestedLanguage, onLanguage }: Props) {
                   : "컴파일 서버 주소가 설정됐어요. 실제 연결 상태는 실행 시 확인해요."
               : "컴파일 서버 설정을 확인하고 있어요.")}
           {!user ? " 컴파일 실행은 로그인 후 이용하세요." : ""}
+          <button
+            className="text-button"
+            onClick={() => setConnectionRevision((value) => value + 1)}
+          >
+            컴파일 연결 다시 확인
+          </button>
         </p>
       )}
       {program.language === "HTML/CSS" ? (
@@ -94,6 +121,7 @@ export default function FreeCoding({ requestedLanguage, onLanguage }: Props) {
           key={`${scope}:free:${program.language}`}
           scope={scope}
           free
+          executionBlocked={executionBlocked}
           exercise={{
             id: `free:${program.language}`,
             subject: "자유 코딩",

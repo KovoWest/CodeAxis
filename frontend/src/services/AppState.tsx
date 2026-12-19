@@ -39,6 +39,14 @@ function useStore() {
   const [loading, setLoading] = useState(serverMode);
   const [error, setError] = useState("");
   const [storageError, setStorageError] = useState(false);
+  const [connectionRevision, setConnectionRevision] = useState(0);
+  // 백엔드가 늦게 켜져도 앱을 새로고침하지 않고 세션·학습 상태를 다시 조회한다.
+  useEffect(() => {
+    const recovered = () => setConnectionRevision((value) => value + 1);
+    window.addEventListener("campuscode:server-recovered", recovered);
+    return () =>
+      window.removeEventListener("campuscode:server-recovered", recovered);
+  }, []);
   // 계정 변경 전 시작한 비동기 응답이 늦게 도착해도 새 계정 화면에 덮어쓰지 못하게 하는 세대 번호다.
   const generation = useRef(0);
   // 같은 계정의 최신 학습 요약을 다시 읽는다. 기록·오답노트·대시보드가 이 상태를 공유한다.
@@ -85,6 +93,7 @@ function useStore() {
         }
       })
       .catch((e) => {
+        if (active && e instanceof ApiError && e.status === 401) setError("");
         if (active && !(e instanceof ApiError && e.status === 401))
           setError(
             "서버에 연결하지 못했습니다. 백엔드 실행 상태를 확인해 주세요.",
@@ -96,7 +105,7 @@ function useStore() {
     return () => {
       active = false;
     };
-  }, [refresh]);
+  }, [refresh, connectionRevision]);
   useEffect(() => {
     // 서버 모드에서도 비회원 기록은 브라우저에 저장한다. 계정 기록과 자동 병합하지 않는다.
     if (!user && !loading) writeLocal("guest-learning", state);

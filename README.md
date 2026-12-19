@@ -8,6 +8,8 @@
 
 ## 실행
 
+이 PC에서 자동 시작/종료는 `tools/Start-CodeAxis.ps1`, `tools/Stop-CodeAxis.ps1`을 사용합니다. 현재 사용자 로그인 자동 시작을 등록했습니다. 상태·로그·해제 방법과 운영 배포 범위는 [서비스 운영 안내](docs/SERVICE_OPERATIONS.md)를 참고하세요.
+
 저장소는 작업 폴더 안의 `CodeAxis/`에 있습니다. 두 터미널에서 실행하세요.
 
 ```powershell

@@ -18,10 +18,13 @@ export default function PracticeEditor({
   exercise,
   scope,
   free = false,
+  executionBlocked = "",
 }: {
   exercise: PracticeExercise;
   scope: string;
   free?: boolean;
+  // 실행 서버가 준비되지 않아도 코드 작성·저장·다운로드는 계속 제공한다.
+  executionBlocked?: string;
 }) {
   const key = `practice:v1:${scope}:${exercise.id}`;
   const draft = useRef(
@@ -59,6 +62,7 @@ export default function PracticeEditor({
     setSaved(writeLocal(key, { source: code, stdin: input }));
   }
   async function execute() {
+    if (executionBlocked) return;
     setResult(null);
     const program = programs.find(
       (item) => item.language === exercise.language,
@@ -177,7 +181,8 @@ export default function PracticeEditor({
             </button>
             <button
               className="button primary"
-              disabled={busy}
+              disabled={busy || !!executionBlocked}
+              title={executionBlocked || undefined}
               onClick={execute}
             >
               {busy ? "실행 환경 준비 또는 실행 중…" : "코드 실행"}

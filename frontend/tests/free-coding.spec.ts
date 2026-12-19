@@ -15,12 +15,15 @@ test("all eleven programs have separate editable drafts and execution status", a
     { timeout: 60000 },
   );
   await page.getByLabel("자유 코딩 언어").selectOption("JavaScript");
+  // URL 변경 뒤 새 언어 편집기가 마운트된 것을 확인하고 입력한다.
+  await expect(page.getByRole("heading", { name: "JavaScript 자유 코딩", exact: true })).toBeVisible();
   await page
     .getByLabel("연습 코드", { exact: true })
     .fill('console.log("JS draft")');
   await page.getByRole("button", { name: "코드 실행", exact: true }).click();
   await expect(page.locator(".practice-output").first()).toHaveText("JS draft");
   await page.getByLabel("자유 코딩 언어").selectOption("Python");
+  await expect(page.getByRole("heading", { name: "Python 자유 코딩", exact: true })).toBeVisible();
   await expect(page.getByLabel("연습 코드", { exact: true })).toHaveValue(
     'print("PY draft")',
   );
@@ -35,12 +38,12 @@ test("all eleven programs have separate editable drafts and execution status", a
     "TypeScript",
   ]) {
     await page.getByLabel("자유 코딩 언어").selectOption(language);
+    await expect(page.getByRole("heading", { name: `${language} 자유 코딩`, exact: true })).toBeVisible();
     await expect(page.getByLabel("연습 코드", { exact: true })).toBeEditable();
     if (language === "Java") {
-      await page
-        .getByRole("button", { name: "코드 실행", exact: true })
-        .click();
-      await expect(page.locator(".practice-error")).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "코드 실행", exact: true }),
+      ).toBeDisabled();
       await expect(page.getByText("코드 실행이 완료됐어요")).toHaveCount(0);
     }
   }

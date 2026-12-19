@@ -19,3 +19,6 @@ data/
 *.db
 .DS_Store
 frontend/public/runtime/
+# Python 실행 도구가 생성하는 바이트코드 캐시는 개발 소스가 아니다.
+__pycache__/
+*.py[cod]
