@@ -10,6 +10,7 @@ import socket
 import subprocess
 import time
 import urllib.request
+from mysql_target import database_target, load_settings
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / '.tools/service'
@@ -21,9 +22,9 @@ try:
 except OSError:
     raise SystemExit('CodeAxis supervisor is already running.')
 
-def port_open(port):
+def port_open(port,host='127.0.0.1'):
     try:
-        with socket.create_connection(('127.0.0.1', port), timeout=1): return True
+        with socket.create_connection((host, port), timeout=1): return True
     except OSError: return False
 
 def healthy(url):
@@ -39,6 +40,7 @@ services = {
 }
 # 검증 후 실제 채점을 활성화한 PC에서만 Judge0 자동 시작을 추가한다. 비밀 값은 출력하지 않는다.
 settings = ROOT/'backend/.env.mysql.local'
+database = database_target(load_settings(settings))
 if settings.exists() and any(line.strip()=='JUDGE_MODE=judge0' for line in settings.read_text(encoding='utf-8-sig').splitlines()):
     services['judge'] = {'port':2358,'command':['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'tools/Start-Judge0.ps1')],'cwd':ROOT,'keepalive':True}
 for item in services.values(): item.update(process=None, log=None, failures=0, retry_at=0, started_at=0, external=False)
@@ -56,6 +58,7 @@ try:
     while not stop.exists():
         now = time.time()
         state = {'supervisorPid':os.getpid(), 'checkedAt':now, 'services':{}}
+        state['database'] = {**database,'listening':port_open(database['port'],database['host'])}
         for name, item in services.items():
             process = item['process']
             if process is not None and process.poll() is not None:
@@ -80,7 +83,7 @@ try:
         state['apiReady'] = healthy('http://127.0.0.1:8080/api/v1/health')
         state['proxyReady'] = healthy('http://127.0.0.1:5173/api/v1/health')
         # DB 프로세스만 종료된 경우에도 기존 데이터 디렉터리로 재기동한다. 초기화/삭제는 수행하지 않는다.
-        if not port_open(3308) and now >= mysql_retry_at and (mysql_recovery is None or mysql_recovery.poll() is not None):
+        if database['managedLocal'] and not port_open(database['port'],database['host']) and now >= mysql_retry_at and (mysql_recovery is None or mysql_recovery.poll() is not None):
             mysql_recovery = subprocess.Popen(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'tools/Start-MySql.ps1')],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=flags)
             mysql_retry_at = now+60
         temporary = RUNTIME/'status.tmp'

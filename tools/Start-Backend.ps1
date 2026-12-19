@@ -5,8 +5,14 @@
 
 param([switch]$SkipMySqlStart)
 $ErrorActionPreference='Stop'
-# 백엔드 기동 전에 전용 MySQL이 준비됐는지 확인한다. 기존 MySQL Windows 서비스는 종료하지 않는다.
-if (!$SkipMySqlStart) { & (Join-Path $PSScriptRoot 'Start-MySql.ps1') }
+# 실제 연결 대상이 프로젝트 전용 3308일 때만 자동 시작한다. 3306 사용자 서버는 변경하지 않는다.
+if (!$SkipMySqlStart) {
+    $targetJson=& python.exe (Join-Path $PSScriptRoot 'mysql_target.py')
+    if($LASTEXITCODE -ne 0){throw 'DB 연결 대상 설정을 확인하세요.'}
+    $target=$targetJson | ConvertFrom-Json
+    if($target.managedLocal){& (Join-Path $PSScriptRoot 'Start-MySql.ps1')}
+    else {Write-Host ('외부 관리 MySQL 사용: '+$target.host+':'+$target.port+' (자동 시작/종료하지 않음)')}
+}
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $validJava = $env:JAVA_HOME -and (Test-Path -LiteralPath (Join-Path $env:JAVA_HOME 'bin\javac.exe'))
 if ($validJava) {$validJava = (Get-Item -LiteralPath (Join-Path $env:JAVA_HOME 'bin\javac.exe')).VersionInfo.FileMajorPart -ge 17}

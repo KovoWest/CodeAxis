@@ -30,6 +30,8 @@ def git(*args):
 def main():
     known=[]
     paths=[ROOT/'backend/.env.mysql.local',ROOT/'.env.production',ROOT/'.env']
+    # 3306 전환용 관리자 설정 등 추가 로컬 파일의 비밀도 함께 보호한다.
+    paths.extend((ROOT/'backend').glob('.env.*.local'))
     recovery=ROOT/'.tools/credential-recovery'
     if recovery.exists(): paths.extend(recovery.glob('*/env.example.private'))
     for path in paths:
