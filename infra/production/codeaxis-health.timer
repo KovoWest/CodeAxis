@@ -1,0 +1,9 @@
+[Unit]
+Description=Periodic CodeAxis HTTPS readiness check
+
+[Timer]
+OnBootSec=2m
+OnUnitActiveSec=1m
+
+[Install]
+WantedBy=timers.target

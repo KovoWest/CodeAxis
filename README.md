@@ -8,6 +8,10 @@
 
 ## 실행
 
+외부 서버·도메인이 준비되면 [운영 배포 안내](docs/PRODUCTION_DEPLOYMENT.md)를 따라 HTTPS·백업·상태 점검을 구성합니다. 현재는 배포 준비 파일까지 제공하며 외부 서버에는 배포하지 않았습니다.
+
+현재 개발 PC에서는 로그인 후 `/practice?mode=free&language=C`에서 실제 C 실행을 사용할 수 있습니다. `scanf` 입력은 **실행 입력** 칸에 미리 넣으세요. 코딩테스트 실제 채점은 **1001번/Python**부터 활성화했습니다. Java/C++/Kotlin 등은 아직 추가 실행 검증이 필요합니다. [검증 결과](docs/JUDGE_VERIFICATION.md)를 참고하세요.
+
 이 PC에서 자동 시작/종료는 `tools/Start-CodeAxis.ps1`, `tools/Stop-CodeAxis.ps1`을 사용합니다. 현재 사용자 로그인 자동 시작을 등록했습니다. 상태·로그·해제 방법과 운영 배포 범위는 [서비스 운영 안내](docs/SERVICE_OPERATIONS.md)를 참고하세요.
 
 저장소는 작업 폴더 안의 `CodeAxis/`에 있습니다. 두 터미널에서 실행하세요.

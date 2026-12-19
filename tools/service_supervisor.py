@@ -37,6 +37,10 @@ services = {
     'backend': {'port':8080, 'command':['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'tools/Start-Backend.ps1'),'-SkipMySqlStart'], 'cwd':ROOT},
     'frontend': {'port':5173, 'command':['cmd.exe','/d','/c','npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort'], 'cwd':ROOT/'frontend'},
 }
+# 검증 후 실제 채점을 활성화한 PC에서만 Judge0 자동 시작을 추가한다. 비밀 값은 출력하지 않는다.
+settings = ROOT/'backend/.env.mysql.local'
+if settings.exists() and any(line.strip()=='JUDGE_MODE=judge0' for line in settings.read_text(encoding='utf-8-sig').splitlines()):
+    services['judge'] = {'port':2358,'command':['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'tools/Start-Judge0.ps1')],'cwd':ROOT,'keepalive':True}
 for item in services.values(): item.update(process=None, log=None, failures=0, retry_at=0, started_at=0, external=False)
 stop = RUNTIME/'stop.request'
 stop.unlink(missing_ok=True)
@@ -62,7 +66,7 @@ try:
                 process = None
             if process is None:
                 # 다른 터미널에서 이미 실행한 프로세스는 인계받거나 종료하지 않는다.
-                item['external'] = port_open(item['port'])
+                item['external'] = port_open(item['port']) and not item.get('keepalive',False)
                 if not item['external'] and now >= item['retry_at']:
                     path = RUNTIME/(name+'.log')
                     if path.exists() and path.stat().st_size > 5*1024*1024:

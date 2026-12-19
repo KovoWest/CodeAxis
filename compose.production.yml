@@ -1,0 +1,30 @@
+# 역할: 기본 Compose에 HTTPS 진입점과 운영 쿠키 설정을 추가한다.
+# 사용: docker compose --env-file .env.production -p codeaxis-production -f compose.yml -f compose.production.yml up -d --build --wait
+# 웹/DB는 기본 파일처럼 내부망과 localhost에 유지하고 80/443만 외부에 공개한다.
+services:
+  backend:
+    environment:
+      COOKIE_SECURE: "true"
+  edge:
+    image: ${CADDY_IMAGE:-caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env.production}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env.production}
+    volumes:
+      - ./infra/production/Caddyfile:/etc/caddy/Caddyfile:ro
+      # 인증서 갱신 상태를 컨테이너 교체 후에도 보존한다. 볼륨 삭제 명령을 사용하지 않는다.
+      - tls-data:/data
+      - tls-config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+volumes:
+  tls-data:
+  tls-config:

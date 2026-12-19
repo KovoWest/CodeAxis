@@ -8,3 +8,11 @@ spring:
     url: ${TEST_DB_URL:jdbc:h2:mem:campuscode-test;MODE=MySQL;DB_CLOSE_DELAY=-1}
     username: ${TEST_DB_USERNAME:sa}
     password: ${TEST_DB_PASSWORD:}
+
+# 로컬 실제 채점 환경변수를 읽더라도 단위 테스트가 외부 실행 서버를 호출하지 않도록 고정한다.
+campuscode:
+  judge:
+    mode: simulation
+    url: ""
+    token: ""
+    languages: Python=71,Java=62,C++=54,C=50,JavaScript=63,TypeScript=74,Kotlin=78

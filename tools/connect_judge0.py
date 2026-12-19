@@ -13,7 +13,7 @@ def read_wsl(path):
     return subprocess.check_output(['wsl.exe','-d','Ubuntu','-u','root','--','cat',path]).decode('utf-8')
 
 report = json.loads(read_wsl('/opt/codeaxis-judge0/probe.json'))
-required = {'python','time_limit','memory_limit','network','process_limit','filesystem'}
+required = {'python','time_limit','memory_limit','network','process_limit','filesystem','c_stdio','c_compile_error','c_time_limit','c_runtime_error','c_memory_limit','c_process_limit','c_network'}
 if {row['name'] for row in report} != required:
     raise SystemExit('격리 실행 검증을 먼저 완료하세요.')
 settings = dict(line.split('=',1) for line in read_wsl('/opt/codeaxis-judge0/judge0.conf').splitlines() if '=' in line and not line.startswith('#'))
@@ -30,7 +30,7 @@ original = target.read_text(encoding='utf-8-sig')
 backup = root/'.tools/judge-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
 backup.mkdir(parents=True)
 (backup/'env.mysql.local').write_text(original,encoding='utf-8')
-updates = {'JUDGE_MODE':'judge0','JUDGE0_URL':'http://127.0.0.1:2358','JUDGE0_TOKEN':token,'JUDGE0_LANGUAGES':'Python=71','JUDGE_ENABLED_LANGUAGES':'Python','JUDGE_ENABLED_PROBLEMS':'1001'}
+updates = {'JUDGE_MODE':'judge0','JUDGE0_URL':'http://127.0.0.1:2358','JUDGE0_TOKEN':token,'JUDGE0_LANGUAGES':'Python=71,C=50','JUDGE_ENABLED_LANGUAGES':'Python','JUDGE_ENABLED_PROBLEMS':'1001'}
 lines = [line for line in original.splitlines() if line.split('=',1)[0] not in updates]
 target.write_text('\n'.join(lines+['']+[key+'='+value for key,value in updates.items()])+'\n',encoding='utf-8')
 print('Local Judge0 connection saved. Restart backend. Existing configuration backed up; secrets were not printed.')

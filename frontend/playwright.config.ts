@@ -7,7 +7,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
-  testIgnore: ["**/server.spec.ts", "**/support-server.spec.ts"],
+  testIgnore: ["**/server.spec.ts", "**/support-server.spec.ts", "**/judge-live.spec.ts"],
   fullyParallel: false,
   use: {
     baseURL: "http://localhost:5190",

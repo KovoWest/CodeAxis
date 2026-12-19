@@ -1,0 +1,11 @@
+# 역할: 인증서를 검증한 HTTPS 경로에서 API/DB 준비 상태를 확인한다. 실패는 journal에 기록된다.
+[Unit]
+Description=CodeAxis public HTTPS readiness check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/codeaxis
+EnvironmentFile=/opt/codeaxis/.env.production
+ExecStart=/usr/bin/python3 /opt/codeaxis/tools/check_deployment.py

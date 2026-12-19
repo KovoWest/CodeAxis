@@ -58,6 +58,9 @@ public class JudgeWorker {
             db.update("UPDATE submissions SET status=?,message=?,passed_cases=?,runtime_ms=?,memory_kb=?,worker_token=NULL,judge_finished_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status='RUNNING' AND worker_token=?",
                 verdict.status(), message, passed, runtime, memory, id, token);
         } catch (Exception error) {
+            // 비공개 입력/출력·원문·인증 헤더는 기록하지 않고 운영자가 원인을 분류할 정보만 남긴다.
+            org.slf4j.LoggerFactory.getLogger(JudgeWorker.class).warn("채점 작업 실패 id={} type={} reason={}", id,
+                error.getClass().getSimpleName(), error instanceof IllegalStateException ? error.getMessage() : "격리 실행 또는 저장 실패");
             db.update("UPDATE submissions SET status='FAILED',message='채점 인프라 오류입니다. 잠시 후 다시 제출해 주세요.',worker_token=NULL,judge_finished_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status='RUNNING' AND worker_token=?", id, token);
             if (error instanceof InterruptedException) Thread.currentThread().interrupt();
         }

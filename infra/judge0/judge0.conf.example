@@ -30,7 +30,7 @@ MAX_MEMORY_LIMIT=262144
 MAX_FILE_SIZE=64
 MAX_MAX_FILE_SIZE=64
 MAX_PROCESSES_AND_OR_THREADS=1
-MAX_MAX_PROCESSES_AND_OR_THREADS=1
+MAX_MAX_PROCESSES_AND_OR_THREADS=4
 # WSL cgroup v2의 개발 환경: 단일 프로세스 + RLIMIT CPU/AS/NPROC 및 isolate namespace를 사용한다.
 # 복수 프로세스/다른 언어 공개 전에는 cgroup v1 호스트 또는 검증된 cgroup v2 지원 isolate로 재검증한다.
 ENABLE_PER_PROCESS_AND_THREAD_TIME_LIMIT=true

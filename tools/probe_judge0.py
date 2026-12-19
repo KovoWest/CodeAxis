@@ -32,8 +32,8 @@ while True:
 assert config['enable_network'] is False and config['allow_enable_network'] is False
 assert any(language['id']==71 and 'Python' in language['name'] for language in call('/languages'))
 
-def run(source):
-    payload=dict(source_code=base64.b64encode(source.encode()).decode(),stdin='',language_id=71,cpu_time_limit=2,wall_time_limit=5,memory_limit=262144,max_processes_and_or_threads=1,max_file_size=64,enable_network=False)
+def run(source,language_id=71,stdin=''):
+    payload=dict(source_code=base64.b64encode(source.encode()).decode(),stdin=base64.b64encode(stdin.encode()).decode(),language_id=language_id,cpu_time_limit=2,wall_time_limit=5,memory_limit=262144,max_processes_and_or_threads=1,max_file_size=64,enable_network=False)
     token=call('/submissions?base64_encoded=true&wait=false',payload)['token']
     deadline=time.monotonic()+45
     while True:
@@ -57,6 +57,20 @@ reports=[]
 for name,source,status,output in scenarios:
     result=run(source)
     assert result['status']['id']==status,(name,result['status'],result.get('message'),result.get('stderr'))
+    if output is not None:assert result.get('stdout','').strip()==output,(name,result.get('stdout'))
+    reports.append(dict(name=name,status=result['status']['id'],time=result.get('time'),memory=result.get('memory')))
+    print(name+': PASS',flush=True)
+for name,source,status,output in [
+ ('c_stdio','#include <stdio.h>\nint main(){int n;scanf("%d",&n);printf("value=%d\\n",n);return 0;}',3,'value=42'),
+ ('c_compile_error','int main( {',6,None),
+ ('c_time_limit','int main(){for(;;){}return 0;}',5,None),
+ ('c_runtime_error','int main(){volatile int *p=0;*p=1;return 0;}',7,None),
+ ('c_memory_limit','#include <stdlib.h>\n#include <stdio.h>\nint main(){void*p=malloc(512UL*1024*1024);puts(p?"UNBOUNDED":"MEMORY_BLOCKED");return 0;}',3,'MEMORY_BLOCKED'),
+ ('c_process_limit','#include <unistd.h>\n#include <stdio.h>\nint main(){pid_t p=fork();if(p==0)_exit(0);puts(p<0?"FORK_BLOCKED":"FORK_ALLOWED");return 0;}',3,'FORK_BLOCKED'),
+ ('c_network','#include <sys/socket.h>\n#include <netinet/in.h>\n#include <arpa/inet.h>\n#include <stdio.h>\nint main(){int s=socket(AF_INET,SOCK_STREAM,0);struct sockaddr_in a={0};a.sin_family=AF_INET;a.sin_port=htons(80);inet_pton(AF_INET,"1.1.1.1",&a.sin_addr);puts(connect(s,(void*)&a,sizeof(a))<0?"NETWORK_BLOCKED":"NETWORK_OPEN");return 0;}',3,'NETWORK_BLOCKED'),
+]:
+    result=run(source,50,'42\n')
+    assert result['status']['id']==status,(name,result['status'],result.get('compile_output'),result.get('stderr'))
     if output is not None:assert result.get('stdout','').strip()==output,(name,result.get('stdout'))
     reports.append(dict(name=name,status=result['status']['id'],time=result.get('time'),memory=result.get('memory')))
     print(name+': PASS',flush=True)

@@ -33,7 +33,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Install-CodeAxisSt
 
 CSRF 발급 실패는 연결 장애와 보안 연결 문제로 구분해 안내한다. 동시 요청은 토큰 발급을 공유한다. 백엔드가 `X-CodeAxis-CSRF: invalid`로 필터 거부를 명시한 변경 요청만 토큰을 갱신해 한 번 재시도한다. 일반 403, 네트워크 단절, 500/503 등은 변경 작업이 이미 실행됐을 수 있으므로 자동 재전송하지 않는다. 서버 재시작으로 세션이 소실되면 재로그인이 필요할 수 있다.
 
-컴파일 서버 미설정·미로그인 상태에서는 자유 코딩의 네이티브 실행만 비활성화한다. 자동 서버 기동은 실제 C 실행 환경 설치·격리 검증을 대체하지 않는다. Judge0 연결용 네트워크 승인이 보류 중이므로 C 등 컴파일 실행의 실제 성공은 아직 검증되지 않았다. 자세한 절차는 [AUTO_JUDGE.md](AUTO_JUDGE.md)를 참고한다.
+컴파일 서버 미설정·미로그인 상태에서는 자유 코딩의 네이티브 실행만 비활성화한다. 현재 개발 PC는 승인한 API 네트워크를 연결하고 Python/C 격리 검증 후 실제 연결을 활성화했다. `JUDGE_MODE=judge0`인 경우 감시 도구가 Judge0와 WSL 세션도 유지한다. Java/C++/Kotlin 등은 추가 검증 전까지 연결 매핑에서 제외한다. 자세한 절차는 [AUTO_JUDGE.md](AUTO_JUDGE.md), 외부 배포 준비는 [PRODUCTION_DEPLOYMENT.md](PRODUCTION_DEPLOYMENT.md)를 참고한다.
 
 ## 운영용 배포 구성
 
@@ -45,7 +45,7 @@ CSRF 발급 실패는 연결 장애와 보안 연결 문제로 구분해 안내�
 
 검증 결과: 백엔드 32개 테스트 통과, 토큰 복구·중복 방지 및 초안 회귀 6개 통과, 자유 코딩·토큰 회귀 5개 통과, 프론트엔드 빌드 성공(기존 Monaco 등 청크 크기 경고 유지). 이 PC에서 MySQL/API/프록시 준비 응답과 사용자 로그인 자동 시작 등록을 확인했다. 실제 백엔드 프로세스 종료 검사에서 DB를 별도 기동하도록 보완했고, 최종 검사에서는 MySQL PID가 유지되었다. 운영 Compose의 실제 배포·재부팅 후 자동 시작·외부 접속/HTTPS는 별도 검증 대상이다.
 
-최종 복구 검사에서 백엔드 PID 변경 후 API·프록시가 모두 UP으로 돌아왔으며 보안 토큰 발급 API도 HTTP 200을 확인했다(토큰 값은 출력하지 않음). Compose 구문 검사도 통과했다. Nginx 설정의 실제 컨테이너 기동 검증은 수행하지 않았다.
+최종 복구 검사에서 백엔드 PID 변경 후 API·프록시가 모두 UP으로 돌아왔으며 보안 토큰 발급 API도 HTTP 200을 확인했다(토큰 값은 출력하지 않음). Compose 구문 검사도 통과했다. 이후 Nginx와 Caddy 설정을 네트워크/공개 포트 없는 컨테이너에서 검증했으며, 정기 실행 systemd 유닛 구문 검사도 통과했다. 외부 전체 스택 배포는 수행하지 않았다.
 
 - `tools/service_supervisor.py`: 포트, 자동 재시작 간격, 준비 확인, 로그 위치
 - `tools/Start-CodeAxis.ps1`, `Stop-CodeAxis.ps1`, `Install-CodeAxisStartup.ps1`: 수동 기동·종료와 로그인 등록

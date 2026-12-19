@@ -78,7 +78,7 @@ public class Judge0Client implements JudgeGateway {
         if (!secret.isBlank()) builder.header("X-Auth-Token", secret);
         if (body == null) builder.GET(); else builder.POST(HttpRequest.BodyPublishers.ofString(body));
         var response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() < 200 || response.statusCode() > 299) throw new IllegalStateException("Judge0 응답 오류");
+        if (response.statusCode() < 200 || response.statusCode() > 299) throw new IllegalStateException("Judge0 응답 오류 HTTP " + response.statusCode());
         if (response.body().length() > 1000000) throw new IllegalStateException("Judge0 응답 크기 초과");
         return mapper.readTree(response.body());
     }
@@ -110,7 +110,7 @@ public class Judge0Client implements JudgeGateway {
         var payload = mapper.createObjectNode();
         payload.put("source_code", encode(source)).put("stdin", encode(stdin)).put("language_id", languageId)
             .put("cpu_time_limit", 2).put("wall_time_limit", 5).put("memory_limit", 262144)
-            .put("max_file_size", 64).put("enable_network", false).put("max_processes_and_or_threads", language.equals("Python") ? 1 : 32);
+            .put("max_file_size", 64).put("enable_network", false).put("max_processes_and_or_threads", List.of("Python", "C").contains(language) ? 1 : 32);
         String token = request("/submissions?base64_encoded=true&wait=false", mapper.writeValueAsString(payload), deadline).path("token").asText();
         if (!token.matches("[a-zA-Z0-9-]{1,100}")) throw new IllegalStateException("유효하지 않은 작업 토큰");
         for (int attempt = 0; attempt < 30; attempt++) {
@@ -130,7 +130,8 @@ public class Judge0Client implements JudgeGateway {
     }
 
     private static String encode(String value) { return Base64.getEncoder().encodeToString(value.getBytes(StandardCharsets.UTF_8)); }
-    private static String decode(String value) { return new String(Base64.getDecoder().decode(value), StandardCharsets.UTF_8); }
+    // Judge0/Ruby의 Base64 응답은 줄바꿈을 포함한다. CR/LF만 제거하고 나머지 잘못된 인코딩은 거부한다.
+    private static String decode(String value) { return new String(Base64.getDecoder().decode(value.replace("\r", "").replace("\n", "")), StandardCharsets.UTF_8); }
     private static String truncate(String value, int limit) { return value.substring(0, value.offsetByCodePoints(0, Math.min(limit, value.codePointCount(0,value.length())))); }
     static String normalize(String text) { return text.replace("\r\n", "\n").replaceAll("[ \\t]+(?=\\n|$)", "").stripTrailing(); }
 }

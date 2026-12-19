@@ -41,6 +41,9 @@ services:
       JUDGE_MODE: ${JUDGE_MODE:-simulation}
       JUDGE0_URL: ${JUDGE0_URL:-}
       JUDGE0_TOKEN: ${JUDGE0_TOKEN:-}
+      JUDGE0_LANGUAGES: ${JUDGE0_LANGUAGES:-Python=71,Java=62,C++=54,C=50,JavaScript=63,TypeScript=74,Kotlin=78}
+      JUDGE_ENABLED_LANGUAGES: ${JUDGE_ENABLED_LANGUAGES:-Python}
+      JUDGE_ENABLED_PROBLEMS: ${JUDGE_ENABLED_PROBLEMS:-1001}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
     expose:
       - "8080"

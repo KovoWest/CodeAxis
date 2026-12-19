@@ -70,10 +70,24 @@ state=call('/me/learning')
 real=[s for s in state['submissions'] if not s['simulated'] and s['status'] not in ['QUEUED','RUNNING','FAILED']]
 assert len(real)==4 and len({s['problemId'] for s in real if s['status']=='ACCEPTED'})==1
 assert all(s['source']=='' for s in state['submissions']), 'Summary response must not carry source code'
+# C 자유 실행은 정답 채점과 구분한다. 표준 입력/출력과 오류를 실제 로그인 API로 확인한다.
+native=[]
+assert 'C' in call('/practice/capabilities')['languages']
+for name,source,stdin,expected in [
+    ('c_stdio','#include <stdio.h>\nint main(){int n;scanf("%d",&n);printf("value=%d\\n",n);return 0;}','42\n','EXECUTED'),
+    ('c_compile_error','int main( {','','COMPILE_ERROR'),
+    ('c_time_limit','int main(){for(;;){}return 0;}','','TIME_LIMIT'),
+]:
+    result=call('/practice/run','POST',dict(language='C',source=source,stdin=stdin))
+    assert result['status']==expected,(name,result['status'],result['error'])
+    if name=='c_stdio':assert result['output'].strip()=='value=42'
+    native.append(dict(name=name,status=result['status']))
+    print(name+': '+result['status'],flush=True)
 report=Path(args.report);report.parent.mkdir(parents=True,exist_ok=True)
-report.write_text(json.dumps({'results':results,'solved':1,'accuracy':25,'ready':True},indent=2),encoding='utf-8')
+report.write_text(json.dumps({'results':results,'native':native,'solved':1,'accuracy':25,'ready':True},indent=2),encoding='utf-8')
 if args.credentials_out:
     target=Path(args.credentials_out).resolve()
     if '.tools' not in target.parts:raise ValueError('Credentials output must be in ignored .tools directory')
     target.write_text(json.dumps(dict(email=email,password=password)),encoding='utf-8')
+    target.chmod(0o600)
 print('Actual judge flow passed. Solved=1, accuracy=25%. No source code ran on the web application server.')

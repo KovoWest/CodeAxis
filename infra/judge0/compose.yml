@@ -2,7 +2,8 @@
 # privileged는 Judge0/isolate의 namespace 생성에 필요하다. 앱 컨테이너에 이 권한이나 Docker socket을 주지 않는다.
 name: codeaxis-judge0
 x-common: &common
-  image: judge0/judge0:1.13.1
+  image: codeaxis/judge0-dev:1.13.1
+  build: .
   env_file: judge0.conf
   volumes:
     - ./judge0.conf:/judge0.conf:ro
@@ -22,6 +23,10 @@ services:
       redis: {condition: service_healthy}
   workers:
     <<: *common
+    # 컴파일 중 여러 프로세스가 쓰는 총 자원에도 컨테이너 상한을 둔다.
+    mem_limit: 1536m
+    cpus: 2
+    pids_limit: 128
     command: ["./scripts/workers"]
     depends_on:
       db: {condition: service_healthy}

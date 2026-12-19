@@ -1,0 +1,22 @@
+# 역할: 도메인 인증서를 자동 발급·갱신하고 HTTP를 HTTPS로 전환한다.
+# 수정 위치: 도메인·갱신 이메일은 비밀 환경 파일 .env.production에서 설정한다.
+{
+    email {$ACME_EMAIL}
+    admin off
+}
+{$SITE_DOMAIN} {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        # 하위 도메인까지 강제하지 않는다. 최초 HTTPS 검증 전 preload 등록은 하지 않는다.
+        Strict-Transport-Security "max-age=31536000"
+        -Server
+    }
+    reverse_proxy frontend:80 {
+        transport http {
+            dial_timeout 3s
+            response_header_timeout 65s
+        }
+    }
+}

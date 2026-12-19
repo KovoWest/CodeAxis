@@ -1,0 +1,11 @@
+# 역할: /opt/codeaxis에 배포한 운영 DB를 별도 백업 경로에 저장한다.
+[Unit]
+Description=CodeAxis consistent database backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/codeaxis
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/codeaxis/tools/database_backup.py backup --output /var/backups/codeaxis

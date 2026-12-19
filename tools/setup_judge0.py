@@ -25,4 +25,6 @@ if not config.exists():
     # 상위 폴더 0700이 호스트 접근을 막는다. 컨테이너의 non-root 서비스는 읽기 전용 bind 파일을 읽어야 한다.
     os.chmod(config,0o644)
 shutil.copyfile(root/'infra/judge0/compose.yml',directory/'compose.yml')
+for filename in ['Dockerfile','seeds.rb']:
+    shutil.copyfile(root/'infra/judge0'/filename,directory/filename)
 print('Judge0 runtime configuration prepared. Existing secrets preserved.')

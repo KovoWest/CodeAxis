@@ -37,7 +37,8 @@ class Judge0ClientTest {
         }
         Judge0Client client(){return new Judge0Client(mapper,"http://127.0.0.1:"+server.getAddress().getPort(),"","Python=71");}
         public void close(){server.stop(0);}
-        static String encode(String text){return Base64.getEncoder().encodeToString(text.getBytes(StandardCharsets.UTF_8));}
+        // 실제 Ruby Base64.encode64와 같이 응답에 줄바꿈을 포함시켜 프로토콜 회귀를 막는다.
+        static String encode(String text){return Base64.getMimeEncoder(60,new byte[]{13,10}).encodeToString(text.getBytes(StandardCharsets.UTF_8))+"\n";}
     }
 
     @Test void appliesLimitsAndPreservesUnicode() throws Exception {

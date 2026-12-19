@@ -1,6 +1,6 @@
 # 개발용 실제 채점
 
-이번 단계는 1001번 문제의 Python 제출을 실제 격리 채점으로 연결한다. 비로그인 사용자의 제출과 실행 버튼은 계속 시뮬레이션이며, 화면에 이를 표시한다. 기본 환경변수는 `JUDGE_MODE=simulation`이다. 다른 문제·언어는 검증 후 별도로 활성화한다.
+현재 개발 PC는 1001번 문제의 Python 제출을 실제 격리 채점으로 연결했고 로그인 C 자유 코딩 실행을 활성화했다. 비로그인 사용자의 문제 제출과 문제 풀이 화면의 실행 버튼은 계속 시뮬레이션이며 화면에 표시한다. 저장소 기본 환경변수는 `JUDGE_MODE=simulation`이다. Java/C++/Kotlin은 추가 검증 전까지 연결 매핑에서 제외한다.
 
 ## 구조와 수정 위치
 
@@ -19,12 +19,12 @@ WSL Ubuntu에서 Docker Engine과 Compose 플러그인이 필요하다. 시스�
 ```sh
 sudo python3 tools/setup_judge0.py --directory /opt/codeaxis-judge0
 cd /opt/codeaxis-judge0
-sudo docker compose --progress quiet up -d
+sudo docker compose --progress quiet up -d --build
 ```
 
-저장소 루트에서 `sudo python3 tools/probe_judge0.py`로 정상 실행, 시간 초과, 메모리 제한, 외부 통신 차단, 프로세스 생성 제한, 호스트 파일 접근 차단을 모두 확인한다. 검증 보고서는 WSL 전용 폴더에 저장된다. 검증 실패 시 실제 채점을 활성화하지 않는다.
+검증 동안 WSL 세션을 유지해야 한다. Windows 별도 터미널에서 `powershell.exe -File tools/Start-Judge0.ps1`을 실행해 둔다. 이후 저장소 루트의 WSL에서 `sudo python3 tools/probe_judge0.py`로 Python/C 13개 검사를 수행한다. 정상 실행·입력, 컴파일 오류, 시간 초과, 메모리·외부 통신·프로세스·호스트 파일 제한을 확인한다. 보고서는 WSL 전용 폴더에 저장된다. 검증 실패 시 실제 채점을 활성화하지 않는다. 기존 런타임의 컴파일 프로세스 상한이 1인 경우에는 `tools/tune_judge0.py`로 백업 후 상한을 4로 보완하고 다시 기동한다.
 
-Windows 저장소 루트에서 `python tools/connect_judge0.py`를 실행하면 검증 보고서와 API 연결을 확인하고, 기존 DB 설정을 보존하면서 무시된 `backend/.env.mysql.local`에 연결 정보를 추가한다. 원본 설정은 `.tools/judge-backups`에 백업한다. 이후 `tools/Start-Backend.ps1`로 백엔드를 재시작한다. 비밀 파일을 Git에 추가하지 않는다.
+Windows 저장소 루트에서 `python tools/connect_judge0.py`를 실행하면 검증 보고서와 API 연결을 확인하고, 기존 DB 설정을 보존하면서 무시된 `backend/.env.mysql.local`에 연결 정보를 추가한다. 원본 설정은 `.tools/judge-backups`에 백업한다. 이후 `tools/Stop-CodeAxis.ps1`로 감시 도구가 종료된 뒤 `tools/Start-CodeAxis.ps1`로 재시작한다. `JUDGE_MODE=judge0`이면 감시 도구가 Judge0/WSL 세션도 자동 유지한다. 비밀 파일을 Git에 추가하지 않는다.
 
 ```powershell
 python tools/smoke_judge.py
@@ -34,7 +34,7 @@ python tools/smoke_judge.py
 
 ## 개발 환경과 운영 전제
 
-Judge0 1.13.1을 고정한다. WSL cgroup v2 개발 환경에서는 isolate의 단일 프로세스 제한과 프로세스별 CPU/메모리 제한을 사용한다. Python에 CPU 2초, 실제 경과 5초, 메모리 256MiB, 파일 64KiB, 프로세스 1개를 적용한다. 다른 언어와 다중 프로세스는 공개하지 않는다. API 서버의 로컬 포트 연결용 네트워크는 API 컨테이너의 외부 통신을 허용할 수 있어 별도 승인이 필요하다. 코드 실행 워커는 내부망에 유지한다.
+Judge0 1.13.1 기반 개발 이미지를 사용한다. 공식 seed 후 Python/C 명령을 exec로 교체해 실행 셸이 추가 프로세스를 생성하지 않도록 한다. WSL cgroup v2에서는 실행 프로세스 1개, 프로세스별 CPU 2초·메모리 256MiB, 실제 경과 5초, 파일 64KiB를 적용한다. C 컴파일 단계에는 최대 4개 프로세스를 허용하며 워커 컨테이너에도 메모리 1536MiB·CPU 2·PID 128 상한을 둔다. 전체 프로세스 합산 cgroup 채점과는 다른 개발 제한이다. API 서버 연결망은 승인 후 적용했으며 API 컨테이너 자체는 외부 통신이 가능하지만 실행 워커는 내부망에 유지한다.
 
 운영에서는 별도 실행 호스트, 검증된 커널·cgroup 구성, 이미지 보안 업데이트, 외부 방화벽, 큐 용량·보관 기간·모니터링·부하 테스트를 마련해야 한다. privileged 실행 컨테이너를 웹 서버와 같은 호스트에 두지 않는다. 이번 WSL 구성은 개발 검증용이며 운영 준비 완료를 의미하지 않는다.
 
