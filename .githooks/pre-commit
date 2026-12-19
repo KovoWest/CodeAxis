@@ -1,0 +1,11 @@
+#!/bin/sh
+# 비밀 검사만 실행한다. 자동 스테이징·커밋·Push는 하지 않는다.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if command -v python >/dev/null 2>&1; then
+    exec python tools/check_staged_secrets.py
+elif command -v python3 >/dev/null 2>&1; then
+    exec python3 tools/check_staged_secrets.py
+else
+    echo "Python is required for the credential check. Commit blocked."
+    exit 1
+fi

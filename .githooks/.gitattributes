@@ -1,0 +1,2 @@
+# Git Bash 훅의 shebang에 CR이 들어가지 않도록 LF를 유지한다.
+* text eol=lf
