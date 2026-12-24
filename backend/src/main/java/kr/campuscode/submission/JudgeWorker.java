@@ -21,10 +21,12 @@ public class JudgeWorker {
     private final JdbcTemplate db;
     private final JudgeGateway judge;
     private final JsonNode cases;
+    private final ObjectMapper mapper;
 
     public JudgeWorker(JdbcTemplate db, JudgeGateway judge, ObjectMapper mapper) throws Exception {
         this.db = db;
         this.judge = judge;
+        this.mapper=mapper;
         try (var stream = new ClassPathResource("private-cases.json").getInputStream()) { cases = mapper.readTree(stream); }
     }
 
@@ -32,14 +34,14 @@ public class JudgeWorker {
     public void tick() {
         db.update("UPDATE submissions SET status='FAILED',message='작업 시간이 초과되었습니다. 다시 제출해 주세요.',worker_token=NULL,judge_finished_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE status='RUNNING' AND updated_at < ?",
             Timestamp.from(Instant.now().minusSeconds(300)));
-        var queue = db.queryForList("SELECT id,source,language,problem_id FROM submissions WHERE status='QUEUED' ORDER BY created_at,id LIMIT 1");
+        var queue = db.queryForList("SELECT id,source,language,problem_id,cases_snapshot FROM submissions WHERE status='QUEUED' ORDER BY created_at,id LIMIT 1");
         if (queue.isEmpty()) return;
         var job = queue.get(0);
         String id = job.get("id").toString(), token = UUID.randomUUID().toString();
         int claimed = db.update("UPDATE submissions SET status='RUNNING',worker_token=?,passed_cases=0,total_cases=0,judge_started_at=CURRENT_TIMESTAMP,judge_finished_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status='QUEUED'", token, id);
         if (claimed != 1) return;
         try {
-            JsonNode tests = cases.path(job.get("problem_id").toString());
+            JsonNode tests = job.get("cases_snapshot")==null?cases.path(job.get("problem_id").toString()):mapper.readTree(job.get("cases_snapshot").toString());
             if (!tests.isArray() || tests.isEmpty() || tests.size() > 100) throw new IllegalStateException("테스트 명세 오류");
             if (!progress(id, token, 0, tests.size())) return;
             int passed = 0, runtime = 0, memory = 0;

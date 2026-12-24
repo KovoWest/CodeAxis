@@ -9,7 +9,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { getJson } from "../api/client";
 import { Empty, PageHeading } from "../components/ui";
 import { useAppState } from "../services/AppState";
-import { problems } from "../services/data";
+import { problems, listProblems } from "../services/data";
 import type { Submission } from "../types";
 import { judgeStatus } from "../services/judge";
 import {
@@ -24,6 +24,18 @@ export default function LearningRecords({
 }) {
   const { state, note, serverMode, user, scope } = useAppState();
   const navigate = useNavigate();
+  const [catalog, setCatalog] = useState(problems);
+  // 관리 화면에서 공개한 문제도 기록·오답노트에 제목과 언어 정보로 연결한다.
+  useEffect(() => {
+    if (!serverMode) return;
+    const abort = new AbortController();
+    listProblems(abort.signal)
+      .then((value) => {
+        if (!abort.signal.aborted) setCatalog(value);
+      })
+      .catch(() => {});
+    return () => abort.abort();
+  }, [serverMode]);
   // 조회 중 로그아웃/계정 전환이 발생하면 이전 원문 응답을 현재 계정에 넣지 않는다.
   const currentScope = useRef(scope);
   currentScope.current = scope;
@@ -49,12 +61,12 @@ export default function LearningRecords({
   const unresolved = unresolvedProblems(state.submissions);
   // 검색은 공개 문제 제목/번호를 사용하고, 실제 판정과 모의 제출은 독립적으로 필터링한다.
   const matches = (id: number) =>
-    `${id} ${problems.find((p) => p.id === id)?.title ?? ""}`
+    `${id} ${catalog.find((p) => p.id === id)?.title ?? ""}`
       .toLowerCase()
       .includes(search.trim().toLowerCase());
   // 오답노트는 저장 메모/북마크 문제, 학습 기록은 날짜·실제 오답 필터를 적용한 제출 목록을 쓴다.
   const rows = notes
-    ? problems.filter(
+    ? catalog.filter(
         (p) =>
           matches(p.id) &&
           (tab === "북마크"
@@ -192,7 +204,7 @@ export default function LearningRecords({
         {rows.map((row) => {
           const submission = "problemId" in row ? row : null;
           const id = submission ? submission.problemId : (row.id as number);
-          const p = problems.find((p) => p.id === id);
+          const p = catalog.find((p) => p.id === id);
           const key = String(row.id);
           return (
             <article className="record" key={key}>

@@ -110,7 +110,7 @@ public class Judge0Client implements JudgeGateway {
         var payload = mapper.createObjectNode();
         payload.put("source_code", encode(source)).put("stdin", encode(stdin)).put("language_id", languageId)
             .put("cpu_time_limit", 2).put("wall_time_limit", 5).put("memory_limit", 262144)
-            .put("max_file_size", 64).put("enable_network", false).put("max_processes_and_or_threads", List.of("Python", "C").contains(language) ? 1 : 32);
+            .put("max_file_size", 64).put("enable_network", false).put("max_processes_and_or_threads", List.of("Python", "C", "C++").contains(language) ? 1 : 32);
         String token = request("/submissions?base64_encoded=true&wait=false", mapper.writeValueAsString(payload), deadline).path("token").asText();
         if (!token.matches("[a-zA-Z0-9-]{1,100}")) throw new IllegalStateException("유효하지 않은 작업 토큰");
         for (int attempt = 0; attempt < 30; attempt++) {

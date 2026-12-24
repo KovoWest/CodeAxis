@@ -3846,5 +3846,113 @@
       "C++": "// 비차단 센서 스케줄러\n"
     },
     "execution": "MANUAL"
+  },
+  {
+    "id": 90001,
+    "title": "배열 원소의 합",
+    "difficulty": "Lv.0",
+    "type": "알고리즘",
+    "tag": "배열·반복문",
+    "rate": 0,
+    "languages": [
+      "Python",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "정수 N과 N개의 정수를 받아 합을 출력하세요.",
+    "inputFormat": "첫 줄에 N, 다음 줄에 N개의 정수",
+    "outputFormat": "정수의 합 한 개",
+    "constraints": [
+      "1 ≤ N ≤ 1000",
+      "각 정수의 절댓값 ≤ 1,000,000",
+      "시간 2초, 메모리 256MiB"
+    ],
+    "examples": [
+      {
+        "input": "3\n1 2 3\n",
+        "output": "6\n"
+      }
+    ],
+    "contract": "STDIO",
+    "starters": {
+      "Python": "import sys\n# 입력을 읽고 결과를 출력하세요.\n",
+      "C": "#include <stdio.h>\nint main(void) {\n    return 0;\n}\n",
+      "C++": "#include <iostream>\nusing namespace std;\nint main() {\n    return 0;\n}\n"
+    },
+    "execution": "STDIO",
+    "subject": "알고리즘"
+  },
+  {
+    "id": 90002,
+    "title": "센서 측정값의 범위",
+    "difficulty": "Lv.0",
+    "type": "알고리즘",
+    "tag": "배열·반복문",
+    "rate": 0,
+    "languages": [
+      "Python",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "N개의 측정값 중 최솟값과 최댓값을 공백으로 구분해 출력하세요.",
+    "inputFormat": "첫 줄에 N, 다음 줄에 N개의 정수",
+    "outputFormat": "최솟값 최댓값",
+    "constraints": [
+      "1 ≤ N ≤ 1000",
+      "각 정수의 절댓값 ≤ 1,000,000",
+      "시간 2초, 메모리 256MiB"
+    ],
+    "examples": [
+      {
+        "input": "4\n7 -2 9 3\n",
+        "output": "-2 9\n"
+      }
+    ],
+    "contract": "STDIO",
+    "starters": {
+      "Python": "import sys\n# 입력을 읽고 결과를 출력하세요.\n",
+      "C": "#include <stdio.h>\nint main(void) {\n    return 0;\n}\n",
+      "C++": "#include <iostream>\nusing namespace std;\nint main() {\n    return 0;\n}\n"
+    },
+    "execution": "STDIO",
+    "subject": "알고리즘"
+  },
+  {
+    "id": 90003,
+    "title": "짝수 측정값 세기",
+    "difficulty": "Lv.0",
+    "type": "알고리즘",
+    "tag": "배열·반복문",
+    "rate": 0,
+    "languages": [
+      "Python",
+      "C",
+      "C++"
+    ],
+    "solved": false,
+    "statement": "N개의 정수 중 짝수의 개수를 출력하세요. 0과 음수도 입력될 수 있습니다.",
+    "inputFormat": "첫 줄에 N, 다음 줄에 N개의 정수",
+    "outputFormat": "짝수의 개수",
+    "constraints": [
+      "1 ≤ N ≤ 1000",
+      "각 정수의 절댓값 ≤ 1,000,000",
+      "시간 2초, 메모리 256MiB"
+    ],
+    "examples": [
+      {
+        "input": "5\n1 2 3 4 0\n",
+        "output": "3\n"
+      }
+    ],
+    "contract": "STDIO",
+    "starters": {
+      "Python": "import sys\n# 입력을 읽고 결과를 출력하세요.\n",
+      "C": "#include <stdio.h>\nint main(void) {\n    return 0;\n}\n",
+      "C++": "#include <iostream>\nusing namespace std;\nint main() {\n    return 0;\n}\n"
+    },
+    "execution": "STDIO",
+    "subject": "알고리즘"
   }
 ]

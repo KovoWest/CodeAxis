@@ -879,3 +879,8 @@ main:focus {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* 관리 폼은 좁은 화면에서도 입력칸이 그리드를 밀어내지 않도록 한다. */
+.teaching-manager fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.teaching-manager textarea { min-height: 6rem; }
+.teaching-manager .field-label { margin-block: .75rem; }
+.teaching-manager .button { margin: .25rem; }

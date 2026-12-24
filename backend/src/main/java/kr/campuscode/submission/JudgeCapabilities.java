@@ -21,6 +21,9 @@ public class JudgeCapabilities {
     private final Judge0Client client;
     private volatile Capabilities cached;
     private volatile long expiresAt;
+    private kr.campuscode.management.ManagementStore managed;
+    @org.springframework.beans.factory.annotation.Autowired
+    void managedProblems(kr.campuscode.management.ManagementStore store){this.managed=store;}
 
     public JudgeCapabilities(Judge0Client client,
             @Value("${campuscode.judge.mode}") String mode,
@@ -39,13 +42,15 @@ public class JudgeCapabilities {
     // 동시 요청은 하나의 준비 검사 결과를 10초간 공유한다. 주소·토큰은 클라이언트에 반환하지 않는다.
     public synchronized Capabilities current() {
         if (mode.equals("simulation")) return new Capabilities(mode, false, List.of(), List.of(), "모의 제출 모드입니다. 실제 정답 여부는 평가하지 않습니다.");
-        if (cached != null && System.nanoTime() < expiresAt) return cached;
+        var activeIds=managed==null?problemIds:java.util.stream.Stream.concat(problemIds.stream(),managed.publishedIds().stream()).distinct().toList();
+        // 실행 서버 준비 검사만 캐시한다. 새 공개 승인/보관은 즉시 문제 목록에 반영한다.
+        if (cached != null && System.nanoTime() < expiresAt) return new Capabilities(mode,cached.ready(),languages,activeIds,cached.message());
         boolean ready;
         try { ready = client.ready(languages); } catch (Exception error) {
             if (error instanceof InterruptedException) Thread.currentThread().interrupt();
             ready = false;
         }
-        cached = new Capabilities(mode, ready, languages, problemIds,
+        cached = new Capabilities(mode, ready, languages, activeIds,
             ready ? "격리 채점이 준비되었습니다." : "채점 서버가 준비되지 않았습니다. 잠시 후 다시 확인해 주세요.");
         expiresAt = System.nanoTime() + java.time.Duration.ofSeconds(10).toNanos();
         return cached;
@@ -55,7 +60,7 @@ public class JudgeCapabilities {
 
     public void requireAvailable(long problemId, String language) {
         if (simulated()) return;
-        if (!problemIds.contains(problemId) || !languages.contains(language) || !client.supports(language)) {
+        if (!current().problemIds().contains(problemId) || !languages.contains(language) || !client.supports(language)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "현재 실제 채점은 활성화된 문제와 언어만 지원합니다.");
         }
         if (!current().ready()) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "채점 서버가 준비되지 않았습니다.");

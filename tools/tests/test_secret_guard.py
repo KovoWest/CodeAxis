@@ -15,5 +15,8 @@ class SecretGuardTest(unittest.TestCase):
     def test_known_values_are_never_allowed_in_source(self):
         self.assertIsNotNone(inspect_file('config.txt',b'value=fixture-only',['fixture-only']))
         self.assertIsNone(inspect_file('normal.ts',b'export const active = true;',['fixture-only']))
+    def test_windows_crlf_empty_values_are_not_secrets(self):
+        self.assertIsNone(inspect_file('backend/.env.example',b'MYSQL_PASSWORD=\r\nMYSQL_USER=campuscode\r\n'))
+        self.assertIsNotNone(inspect_file('backend/.env.example',b'MYSQL_PASSWORD=fixture-only\r\n'))
 
 if __name__=='__main__':unittest.main()

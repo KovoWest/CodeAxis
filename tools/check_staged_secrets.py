@@ -16,7 +16,8 @@ def inspect_file(name,content,known=()):
     if base in ('admin.cnf','client.cnf') or base.endswith(('.pem','.key','.p12','.pfx')):
         return 'private credential/key file'
     text=content.decode('utf-8',errors='replace')
-    if base=='.env.example' and any(match.group(1) for match in KEYS.finditer(text)):
+    # Windows CRLF의 CR을 비밀번호 값으로 오인하지 않는다. 실제 공백 외 내용이 있으면 차단한다.
+    if base=='.env.example' and any(match.group(1).strip() for match in KEYS.finditer(text)):
         return 'example secret values must be empty'
     if re.search(r'-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----',text):
         return 'private key content'

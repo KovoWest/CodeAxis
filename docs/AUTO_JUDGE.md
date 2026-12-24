@@ -1,6 +1,6 @@
 # 개발용 실제 채점
 
-현재 개발 PC는 1001번 문제의 Python 제출을 실제 격리 채점으로 연결했고 로그인 C 자유 코딩 실행을 활성화했다. 비로그인 사용자의 문제 제출과 문제 풀이 화면의 실행 버튼은 계속 시뮬레이션이며 화면에 표시한다. 저장소 기본 환경변수는 `JUDGE_MODE=simulation`이다. Java/C++/Kotlin은 추가 검증 전까지 연결 매핑에서 제외한다.
+현재 개발 PC는 Python/C/C++ 실제 실행을 검증했다. 코딩테스트 활성 범위는 1001, 90001~90003 중 문제별 지원 언어와 관리자 승인 DB 문제다. C/C++ 자유 코딩도 로그인 후 사용할 수 있다. 비로그인 사용자의 문제 제출과 문제 풀이 화면의 실행 버튼은 계속 시뮬레이션이며 화면에 표시한다. 저장소 기본 환경변수는 `JUDGE_MODE=simulation`이다. Java는 현재 제한에서 정상 예제의 컴파일이 실패해 비활성화했고 Kotlin 등은 추가 검증이 필요하다.
 
 ## 구조와 수정 위치
 
@@ -31,6 +31,8 @@ python tools/smoke_judge.py
 ```
 
 이 검증은 전용 신규 계정을 생성하여 정답·오답·시간 초과·실행 오류를 제출하고 서버의 저장 기록과 통계를 확인한다. 실제 사용자 기록을 삭제하지 않는다. 결과는 `.tools/judge-smoke-result.json`에 기록한다.
+
+확장 검증은 WSL `python3 tools/probe_more_languages.py`로 기존 13개와 C++ 6개 제한을 검사하고 Java 관측 결과를 남긴다. 성공 후 Windows `python tools/enable_learning_expansion.py`로 검증 범위를 설정한다. 앱 재시작 후 `python tools/smoke_expanded_learning.py`로 신규 문제 3개×Python/C/C++ 9개 조합을 실제 채점한다. 보고서는 `.tools/expanded-learning-report.json`에 저장된다. `add_learning_problems.py`는 기존 카탈로그를 덮어쓰지 않고 90001~90003만 추가한다.
 
 ## 개발 환경과 운영 전제
 

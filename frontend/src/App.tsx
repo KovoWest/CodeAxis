@@ -44,6 +44,7 @@ import { readLocal, writeLocal } from "./utils/storage";
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Workspace = lazy(() => import("./pages/Workspace"));
 const Practice = lazy(() => import("./pages/Practice"));
+const Assignments = lazy(() => import("./pages/Assignments"));
 // 메뉴 이름·순서·아이콘을 수정하는 곳. 새 주소는 아래 Routes에도 등록해야 실제 화면이 열린다.
 const groups: { label: string; items: [string, string, LucideIcon][] }[] = [
   {
@@ -52,6 +53,7 @@ const groups: { label: string; items: [string, string, LucideIcon][] }[] = [
       ["/", "홈", House],
       ["/dashboard", "학습 대시보드", LayoutDashboard],
       ["/problems", "코딩테스트", Code2],
+      ["/assignments", "실습 과제", BookOpen],
       ["/practice", "코딩 연습실", Code2],
       ["/languages", "언어별 학습", Braces],
       ["/subjects", "교과목별 학습", BookOpen],
@@ -345,6 +347,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/problems" element={<Problems />} />
+              <Route path="/assignments" element={<Assignments />} />
               <Route path="/practice" element={<Practice />} />
               <Route path="/problems/:id" element={<Workspace dark={dark} />} />
               {[

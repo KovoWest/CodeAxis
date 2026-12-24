@@ -28,5 +28,5 @@ class JudgeWorkerTest {
   assertEquals(3,db.queryForObject("SELECT total_cases FROM submissions WHERE id=?",Integer.class,id));
   assertNotNull(db.queryForObject("SELECT judge_finished_at FROM submissions WHERE id=?",java.sql.Timestamp.class,id));
  }
- @Test void allProblemsHaveCompleteContractsAndExamples(){assertEquals(104,problems.list().size());assertEquals(12,problems.list().stream().filter(p->p.execution().equals("STDIO")).count());problems.list().forEach(p->{assertFalse(p.statement().isBlank());assertFalse(p.examples().isEmpty());p.languages().forEach(l->assertFalse(p.starters().get(l).isBlank()));});}
+ @Test void allProblemsHaveCompleteContractsAndExamples(){assertEquals(107,problems.list().size());assertEquals(15,problems.list().stream().filter(p->p.execution().equals("STDIO")).count());problems.list().forEach(p->{assertFalse(p.statement().isBlank());assertFalse(p.examples().isEmpty());p.languages().forEach(l->assertFalse(p.starters().get(l).isBlank()));});}
 }

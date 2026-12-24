@@ -24,7 +24,8 @@ public class ApiErrors {
     @ExceptionHandler(org.springframework.dao.DataAccessException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     Map<String,String> database(org.springframework.dao.DataAccessException error){
-        org.slf4j.LoggerFactory.getLogger(ApiErrors.class).error("데이터베이스 요청 처리 실패", error);
+        // JDBC 예외 본문에는 저장하려던 비공개 테스트·코드가 들어갈 수 있어 분류명만 남긴다.
+        org.slf4j.LoggerFactory.getLogger(ApiErrors.class).error("데이터베이스 요청 처리 실패 type={}", error.getClass().getSimpleName());
         return Map.of("message","데이터 저장소에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.");
     }
     @ExceptionHandler(MethodArgumentNotValidException.class) @ResponseStatus(HttpStatus.BAD_REQUEST)

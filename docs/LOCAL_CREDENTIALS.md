@@ -2,16 +2,16 @@
 
 ## 현재 연결
 
-현재 앱은 `127.0.0.1:3308`, DB `campuscode`, 전용 계정 `campuscode`로 연결된다. 비밀번호는 Git에서 제외한 `backend/.env.mysql.local`에만 설정한다. `.env.example`은 공유하는 양식이므로 비밀번호를 입력하지 않는다. `.env.example`을 바꿔도 실행 설정은 바뀌지 않는다.
+현재 앱은 `127.0.0.1:3306`, DB `campuscode`, 앱 전용 계정으로 연결된다. 계정 이름과 비밀번호는 Git에서 제외한 `backend/.env.mysql.local`의 `MYSQL_USER`와 `MYSQL_PASSWORD`에서 확인한다. `.env.example`은 공유하는 양식이므로 비밀번호를 입력하지 않는다. `.env.example`을 바꿔도 실행 설정은 바뀌지 않는다.
 
-이번 점검에서는 `.env.example`에 입력된 값을 Git 제외 경로 `.tools/credential-recovery`로 보존하고 예제 파일의 비밀 항목을 비웠다. 입력값은 현재 HEAD와 스테이징에서 발견되지 않았다. 입력한 3306 설정은 `ACCESS_DENIED`였고 기존 3308 연결은 정상이므로 기존 계정과 비밀번호를 교체하지 않았다. 3306 서버의 사용자/비밀번호를 올바르게 맞추기 전까지 앱 설정을 해당 서버로 변경하지 않는다.
+이전 점검에서 예제 파일의 비밀번호를 제거하고 커밋 보호를 적용했다. 2026-12-24에 3306 접속 계정 저장·인증 후 전환했다. 관리자 비밀번호는 앱 설정에 복사하지 않고 전용 앱 계정을 생성했다. 3306에서는 새 데이터로 시작한다는 선택에 따라 기존 3308 데이터는 이전/삭제하지 않았다.
 
 MySQL Workbench에서 새 연결을 만들 때:
 
 - Connection Method: Standard TCP/IP
 - Hostname: `127.0.0.1`
-- Port: **3308**
-- Username: `campuscode`
+- Port: **3306**
+- Username: `backend/.env.mysql.local`의 `MYSQL_USER` 값
 - Password: `backend/.env.mysql.local`의 `MYSQL_PASSWORD` 값. Workbench의 로컬 암호 저장 기능을 사용하고 공유 파일에 적지 않는다.
 - Default Schema: `campuscode`
 
@@ -23,7 +23,7 @@ SELECT version, description, success FROM flyway_schema_history ORDER BY install
 SELECT id, display_name FROM app_users ORDER BY id DESC LIMIT 5;
 ```
 
-생성 확인 테이블은 `app_users`, `bookmarks`, `notes`, `submissions`, `support_inquiries`, `flyway_schema_history`다. Flyway V1~V3가 적용돼 있다. 실제 가입 API→MySQL 저장 검사도 통과했다. 검증 계정 1개가 추가됐고 기존 데이터는 삭제하지 않았다.
+테이블은 `app_users`, `bookmarks`, `notes`, `submissions`, `support_inquiries`, `flyway_schema_history`, `managed_problems`, `teaching_assignments`다. Flyway V1~V4가 적용돼 있다. 실제 가입 API→3306 저장 검사도 통과했다. 검증 계정이 추가됐고 기존 데이터는 삭제하지 않았다.
 
 ## GitHub Desktop 커밋 보호
 

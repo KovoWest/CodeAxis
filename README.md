@@ -1,4 +1,4 @@
-# CampusCode
+# CodeAxis
 
 화면과 기능을 어디에서 수정할지 찾으려면 **[코드 수정 안내서](docs/CODE_GUIDE.md)**부터 읽으세요. 각 소스 상단에 역할·수정 위치·연결 흐름 주석을 추가했습니다.
 
@@ -8,11 +8,11 @@
 
 ## 실행
 
-MySQL 비밀번호는 `backend/.env.mysql.local`에만 설정합니다. `.env.example`에는 비밀을 넣지 마세요. 현재 연결은 **127.0.0.1:3308 / campuscode**입니다. Workbench 연결과 커밋 보호 설정은 [로컬 비밀 관리 안내](docs/LOCAL_CREDENTIALS.md)를 참고하세요.
+MySQL 비밀번호는 `backend/.env.mysql.local`에만 설정합니다. `.env.example`에는 비밀을 넣지 마세요. 현재 연결은 **127.0.0.1:3306 / campuscode**입니다. 사용자 선택에 따라 3306에서 새 데이터로 시작하며 이전 3308 데이터는 옮기거나 삭제하지 않았습니다. Workbench 연결과 커밋 보호 설정은 [로컬 비밀 관리 안내](docs/LOCAL_CREDENTIALS.md)를 참고하세요.
 
 외부 서버·도메인이 준비되면 [운영 배포 안내](docs/PRODUCTION_DEPLOYMENT.md)를 따라 HTTPS·백업·상태 점검을 구성합니다. 현재는 배포 준비 파일까지 제공하며 외부 서버에는 배포하지 않았습니다.
 
-현재 개발 PC에서는 로그인 후 `/practice?mode=free&language=C`에서 실제 C 실행을 사용할 수 있습니다. `scanf` 입력은 **실행 입력** 칸에 미리 넣으세요. 코딩테스트 실제 채점은 **1001번/Python**부터 활성화했습니다. Java/C++/Kotlin 등은 아직 추가 실행 검증이 필요합니다. [검증 결과](docs/JUDGE_VERIFICATION.md)를 참고하세요.
+현재 개발 PC에서는 로그인 후 자유 코딩의 C/C++ 실행과 코딩테스트 **1001, 90001~90003**의 검증된 언어 채점을 사용할 수 있습니다. `scanf`/`cin` 입력은 **실행 입력** 칸에 미리 넣으세요. Python/C/C++ 제한 검증을 통과했으며 Java는 현재 환경에서 컴파일 검증에 실패해 비활성화했습니다. [검증 결과](docs/JUDGE_VERIFICATION.md)를 참고하세요.
 
 이 PC에서 자동 시작/종료는 `tools/Start-CodeAxis.ps1`, `tools/Stop-CodeAxis.ps1`을 사용합니다. 현재 사용자 로그인 자동 시작을 등록했습니다. 상태·로그·해제 방법과 운영 배포 범위는 [서비스 운영 안내](docs/SERVICE_OPERATIONS.md)를 참고하세요.
 
@@ -33,12 +33,11 @@ npm.cmd run dev
 http://localhost:5173/auth 에서 가입하세요. 비밀번호는 12자 이상, UTF-8 72바이트 이하입니다. 가입 역할은 학생이며 서버가 강제합니다.
 기본 Java가 8일 수 있으므로 JAVA_HOME을 확인하세요. macOS/Linux는 `npm.cmd`, `mvn.cmd` 대신 `npm`, `mvn`을 사용합니다.
 
-기본 백엔드는 **MySQL**을 사용합니다. 이 PC에서는 설치된 MySQL 8.0.44를 이용해 프로젝트 전용 인스턴스를 `127.0.0.1:3308`에 기동했습니다.
-기존 MySQL80·MariaDB 서비스는 변경하지 않습니다. DB명은 `campuscode`, 계정은 `campuscode`입니다.
+기본 백엔드는 **MySQL**을 사용합니다. 이 PC는 기존 MySQL80 서비스의 `127.0.0.1:3306`에 연결합니다. 서비스 시작/종료 설정은 변경하지 않습니다. DB명은 `campuscode`, 앱 전용 계정 이름은 로컬 설정의 `MYSQL_USER`에서 확인합니다.
 비밀번호와 JDBC URL은 Git 제외 파일 `backend/.env.mysql.local`에 저장되며 앱이 자동으로 읽습니다.
-데이터는 `.tools/mysql/data/`에 유지됩니다. MySQL 연결 실패 시 H2로 자동 전환하지 않습니다.
+현재 데이터는 3306 MySQL 서비스가 관리합니다. 이전 3308 데이터 디렉터리 `.tools/mysql/data/`는 보존합니다. MySQL 연결 실패 시 H2나 3308로 자동 전환하지 않습니다.
 H2가 필요할 때만 SPRING_PROFILES_ACTIVE=local을 명시하세요. 기존 H2 계정은 MySQL로 자동 이전되지 않습니다.
-프로젝트 전용 MySQL의 초기화·재실행은 `tools/Start-MySql.ps1`, 함께 백엔드 실행은 `tools/Start-Backend.ps1`입니다.
+`tools/Start-MySql.ps1`은 이전 3308 전용 인스턴스용입니다. 현재 백엔드 실행은 `tools/Start-Backend.ps1`, 전체 자동 감시는 `tools/Start-CodeAxis.ps1`을 사용합니다.
 다른 MySQL 서버를 사용하려면 `backend/.env.example`을 참고해 로컬 설정의 URL·전용 계정을 지정하세요.
 연결과 검증 절차는 [MySQL 안내](docs/MYSQL_SETUP.md)를 참고하세요.
 `.env.local` 없이 실행하거나 `VITE_API_MODE=mock`으로 설정하면 서버 없는 로컬 체험 모드입니다. 체험 데이터는 계정 데이터로 자동 이전되지 않습니다.
@@ -56,7 +55,7 @@ Maven 3.6.3+ (검증 3.10.0), MySQL 8.4, Nginx 1.28 Alpine, Docker Compose v2, G
 ## 구현
 
 - 13개 메뉴, 한국어 UI, 반응형·다크 모드·키보드 초점·Escape 메뉴 닫기
-- 문제 16개 상세 명세: 알고리즘 12개, SQL 1개, 웹 2개, 임베디드 1개
+- 기본 카탈로그 107개: STDIO 15개, 기존 SQL/웹/임베디드 및 교과목 실습. 관리자가 공개한 DB 문제도 목록에 추가
 - 알고리즘은 7개 언어의 전체 프로그램·표준 입출력 계약과 시작 코드, 예제 및 비공개 경계 케이스
 - Spring Security 세션, BCrypt(12), CSRF, 가입·로그인·로그아웃·현재 계정 조회
 - 서버 역할 검사와 사용자별 북마크·메모·제출 영속화, 다른 계정의 제출 원문 접근 차단
@@ -66,7 +65,8 @@ Maven 3.6.3+ (검증 3.10.0), MySQL 8.4, Nginx 1.28 Alpine, Docker Compose v2, G
 - 초안은 사용자별 브라우저 저장소, 로그아웃 시 삭제. 메모는 저장 버튼으로 계정에 저장
 - 코드 원문은 기록을 펼칠 때 소유권 검증 후 별도 조회
 - Judge0 REST 어댑터, DB 작업 큐, 작업 선점, 상태 폴링, 자원 제한, 실행 실패·복구 처리
-- 교수자·관리자 조회 API는 역할별 제한. 관리 카드와 강의·시험·커뮤니티 콘텐츠는 미리보기
+- 교수자 문제/비공개 테스트 편집·관리자 공개 승인·실습 과제 등록/수정/종료와 학생 과제 화면. [관리 기능 안내](docs/TEACHING_MANAGEMENT.md)
+- 교과목·학습 그룹·시험·게시판 등 나머지 관리 카드는 미리보기
 
 ## 실제 평가와 시뮬레이션
 

@@ -21,7 +21,7 @@ class ProblemApiTest {
     @Autowired MockMvc mvc;
     @Test void exposesDemoProblems() throws Exception {
         mvc.perform(get("/api/v1/problems")).andExpect(status().isOk())
-            .andExpect(jsonPath("$[0].id").value(1001)).andExpect(jsonPath("$.length()").value(104));
+            .andExpect(jsonPath("$[0].id").value(1001)).andExpect(jsonPath("$.length()").value(107));
     }
     @Test void executionIsDisabled() throws Exception {
         mvc.perform(get("/api/v1/health")).andExpect(jsonPath("$.codeExecutionEnabled").value(false));
@@ -39,6 +39,8 @@ class ProblemApiTest {
         var coverage = new java.util.HashMap<String, java.util.Map<String,Integer>>();
         for (var problem : catalog) {
             if (problem.path("subject").isNull() || problem.path("subject").isMissingNode()) continue;
+            // 교과목 수동 실습의 주차/난이도 구성을 검사한다. 별도 STDIO 알고리즘은 이 집계에서 제외한다.
+            if (!problem.path("execution").asText().equals("MANUAL")) continue;
             coverage.computeIfAbsent(problem.path("subject").asText(), key -> new java.util.HashMap<>())
                 .merge(problem.path("difficulty").asText(), 1, Integer::sum);
             org.junit.jupiter.api.Assertions.assertEquals("MANUAL", problem.path("execution").asText());

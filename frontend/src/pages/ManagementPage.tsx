@@ -11,6 +11,7 @@ import { PageHeading } from "../components/ui";
 import { useAppState } from "../services/AppState";
 import type { Role } from "../types";
 import InquiryManager from "../components/InquiryManager";
+import TeachingManager from "../components/TeachingManager";
 export default function ManagementPage({
   page,
   role,
@@ -18,7 +19,7 @@ export default function ManagementPage({
   page: string;
   role: Role;
 }) {
-  const { serverMode } = useAppState();
+  const { serverMode, user } = useAppState();
   const [status, setStatus] = useState("");
   const [selection, setSelection] = useState("");
   const allowed = page === "admin" ? role === "ADMIN" : role !== "STUDENT";
@@ -46,8 +47,8 @@ export default function ManagementPage({
         }
         description={
           page === "admin"
-            ? "사용자 문의를 확인하고 답변하세요. 아래의 기타 관리 카드는 미리보기입니다."
-            : "서버에서 역할을 검사하며 관리 기능 카드는 화면 미리보기입니다."
+            ? "문제 공개 승인·과제 관리·사용자 문의 처리를 제공합니다. 나머지 관리 카드는 준비 중입니다."
+            : "문제와 비공개 테스트·실습 과제를 저장하세요. 공개는 관리자 승인이 필요합니다."
         }
       />
       {status && (
@@ -68,11 +69,15 @@ export default function ManagementPage({
       ) : (
         <>
           {page === "admin" && <InquiryManager serverMode={serverMode} />}
+          <TeachingManager
+            key={`${user?.id ?? "demo"}:${page}`}
+            admin={role === "ADMIN"}
+            enabled={serverMode}
+          />
           <div className="subject-grid section">
             {(page === "admin"
               ? [
                   "회원 관리",
-                  "문제 관리",
                   "교과목 관리",
                   "게시판 관리",
                   "신고 관리",
@@ -81,8 +86,6 @@ export default function ManagementPage({
                 ]
               : [
                   "교과목 관리",
-                  "문제 출제 및 수정",
-                  "실습 과제 등록",
                   "학습 그룹 관리",
                   "학생별 학습 현황",
                   "모의시험 관리",
